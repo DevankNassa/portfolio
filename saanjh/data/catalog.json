@@ -1,0 +1,925 @@
+{
+ "fetched": "2026-12-07",
+ "products": [
+  {
+   "id": 9415695270143,
+   "handle": "ash-300-tc-cotton-sateen-duvet-cover",
+   "title": "300 TC 100% Cotton Duvet Cover Ash (Kohra Sa Dil)",
+   "product_type": "Duvet Cover",
+   "options": [
+    {
+     "name": "Size",
+     "values": [
+      "Double"
+     ]
+    },
+    {
+     "name": "TC",
+     "values": [
+      "300"
+     ]
+    },
+    {
+     "name": "Color",
+     "values": [
+      "Ash"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48271040774399,
+     "title": "Double / 300 / Ash",
+     "option1": "Double",
+     "option2": "300",
+     "option3": "Ash",
+     "price": "4999.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/ash_duvet_folded.webp?v=1785248069"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/ash_lifestyle_bedroom.webp?v=1785248112"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/ash_bed_model.webp?v=1785248157"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/Ash_lifestyle_room2.webp?v=1785248193"
+    }
+   ]
+  },
+  {
+   "id": 9415690256639,
+   "handle": "creme-300-tc-cotton-sateen-duvet-cover-copy",
+   "title": "300 TC 100% Cotton Duvet Cover Mint (Baagh)",
+   "product_type": "Duvet Cover",
+   "options": [
+    {
+     "name": "Size",
+     "values": [
+      "Double"
+     ]
+    },
+    {
+     "name": "TC",
+     "values": [
+      "300"
+     ]
+    },
+    {
+     "name": "Color",
+     "values": [
+      "Mint"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48271035597055,
+     "title": "Double / 300 / Mint",
+     "option1": "Double",
+     "option2": "300",
+     "option3": "Mint",
+     "price": "4999.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/mint_bed_model.webp?v=1785232677"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/mint_lifestyle_1.webp?v=1785248331"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/min_duvet_folded.webp?v=1785232677"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/mint_lifestyle_2.webp?v=1785249859"
+    }
+   ]
+  },
+  {
+   "id": 9415507050751,
+   "handle": "saanjh-300tc-cotton-sateen-duvet-cover-creme",
+   "title": "300 TC 100% Cotton Duvet Cover Creme (Aamras)",
+   "product_type": "Duvet Cover",
+   "options": [
+    {
+     "name": "Size",
+     "values": [
+      "Double"
+     ]
+    },
+    {
+     "name": "TC",
+     "values": [
+      "300"
+     ]
+    },
+    {
+     "name": "Color",
+     "values": [
+      "Creme"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48270838235391,
+     "title": "Double / 300 / Creme",
+     "option1": "Double",
+     "option2": "300",
+     "option3": "Creme",
+     "price": "4999.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/creme_duvet_folded.webp?v=1785249952"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/Creme_lifestyle_1.webp?v=1785250154"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/creme_bed_model.webp?v=1785250188"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/creme_lifestyle_2.webp?v=1785250291"
+    }
+   ]
+  },
+  {
+   "id": 9415495909631,
+   "handle": "300tc-cotton-sateen-duvet-cover-petrol",
+   "title": "300 TC 100% Cotton Duvet Cover Petrol (Baagh)",
+   "product_type": "Duvet Cover",
+   "options": [
+    {
+     "name": "Size",
+     "values": [
+      "Double"
+     ]
+    },
+    {
+     "name": "TC",
+     "values": [
+      "300"
+     ]
+    },
+    {
+     "name": "Color",
+     "values": [
+      "Petrol"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48270826799359,
+     "title": "Double / 300 / Petrol",
+     "option1": "Double",
+     "option2": "300",
+     "option3": "Petrol",
+     "price": "4999.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/petrol_duvet_folded_2.webp?v=1785232757"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/11.webp?v=1785235443"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/petrol_bed_model_2.webp?v=1785232757"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/43_39ecffcf-7acd-48ae-8327-2981afbe584a.webp?v=1785235445"
+    }
+   ]
+  },
+  {
+   "id": 9415495450879,
+   "handle": "300tc-cotton-sateen-duvet-cover-lingonberry",
+   "title": "300 TC 100% Cotton Duvet Cover Lingonberry (Pehla Noor)",
+   "product_type": "Duvet Cover",
+   "options": [
+    {
+     "name": "Size",
+     "values": [
+      "Double"
+     ]
+    },
+    {
+     "name": "TC",
+     "values": [
+      "300"
+     ]
+    },
+    {
+     "name": "Color",
+     "values": [
+      "Lingonberry"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48270826373375,
+     "title": "Double / 300 / Lingonberry",
+     "option1": "Double",
+     "option2": "300",
+     "option3": "Lingonberry",
+     "price": "4999.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/lingonberry_bed_model.webp?v=1785232790"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/38.webp?v=1785235711"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/lingonberry_duvet_folded.webp?v=1785232790"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/35.webp?v=1785235711"
+    }
+   ]
+  },
+  {
+   "id": 9415494959359,
+   "handle": "300tc-cotton-sateen-duvet-cover-toast",
+   "title": "300 TC 100% Cotton Duvet Cover Toast (Aamras)",
+   "product_type": "Duvet Cover",
+   "options": [
+    {
+     "name": "Size",
+     "values": [
+      "Double"
+     ]
+    },
+    {
+     "name": "TC",
+     "values": [
+      "300"
+     ]
+    },
+    {
+     "name": "Color",
+     "values": [
+      "Toast"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48270825947391,
+     "title": "Double / 300 / Toast",
+     "option1": "Double",
+     "option2": "300",
+     "option3": "Toast",
+     "price": "4999.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/toast_duvet_folded.webp?v=1785232826"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/August.webp?v=1785236041"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/toast_bed_model.webp?v=1785232826"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/29.webp?v=1785236041"
+    }
+   ]
+  },
+  {
+   "id": 9415494533375,
+   "handle": "300tc-cotton-sateen-duvet-cover-nimbus",
+   "title": "300 TC 100% Cotton Duvet Cover Nimbus (Shaam Sahil)",
+   "product_type": "Duvet Cover",
+   "options": [
+    {
+     "name": "Size",
+     "values": [
+      "Double"
+     ]
+    },
+    {
+     "name": "TC",
+     "values": [
+      "300"
+     ]
+    },
+    {
+     "name": "Color",
+     "values": [
+      "Nimbus"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48270825554175,
+     "title": "Double / 300 / Nimbus",
+     "option1": "Double",
+     "option2": "300",
+     "option3": "Nimbus",
+     "price": "4999.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/nimbus.webp?v=1785233624"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/59.webp?v=1785236299"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/nimbus_bed_model.webp?v=1785232862"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/61.webp?v=1785236300"
+    }
+   ]
+  },
+  {
+   "id": 9415494172927,
+   "handle": "300tc-cotton-sateen-duvet-cover-rosewater",
+   "title": "300 TC 100% Cotton Duvet Cover Rosewater (Pehla Noor)",
+   "product_type": "Duvet Cover",
+   "options": [
+    {
+     "name": "Size",
+     "values": [
+      "Double"
+     ]
+    },
+    {
+     "name": "TC",
+     "values": [
+      "300"
+     ]
+    },
+    {
+     "name": "Color",
+     "values": [
+      "rosewater"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48270825062655,
+     "title": "Double / 300 / rosewater",
+     "option1": "Double",
+     "option2": "300",
+     "option3": "rosewater",
+     "price": "4999.00",
+     "compare_at_price": null,
+     "available": false
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/rosewater_bed_model.webp?v=1785232892"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/64.webp?v=1785236675"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/roseater_duvet_folded.webp?v=1785232892"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/66.webp?v=1785236675"
+    }
+   ]
+  },
+  {
+   "id": 9392963453183,
+   "handle": "300-tc-100-cotton-sateen-fitted-bedsheet-nimbus-shaam-sahil",
+   "title": "300 TC 100% Cotton Fitted Bedsheet - Nimbus (Shaam Sahil)",
+   "product_type": "Bed Sheet",
+   "options": [
+    {
+     "name": "Bedding size",
+     "values": [
+      "Queen 60\" x 78\" + 12\"",
+      "King 72\" x 78\" + 12\""
+     ]
+    },
+    {
+     "name": "TC",
+     "values": [
+      "300"
+     ]
+    },
+    {
+     "name": "Color",
+     "values": [
+      "Nimbus"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48218380566783,
+     "title": "Queen 60\" x 78\" + 12\" / 300 / Nimbus",
+     "option1": "Queen 60\" x 78\" + 12\"",
+     "option2": "300",
+     "option3": "Nimbus",
+     "price": "3949.00",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "id": 48218380599551,
+     "title": "King 72\" x 78\" + 12\" / 300 / Nimbus",
+     "option1": "King 72\" x 78\" + 12\"",
+     "option2": "300",
+     "option3": "Nimbus",
+     "price": "4449.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/nimbus_fitted_folded.webp?v=1785232860"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/56.webp?v=1785236297"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/nimbus_bed_model.webp?v=1785232862"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/nimbus_fitted_sheet.webp?v=1785232861"
+    }
+   ]
+  },
+  {
+   "id": 9392963256575,
+   "handle": "300-tc-100-cotton-sateen-fitted-bedsheet-toast-aamras",
+   "title": "300 TC 100% Cotton Fitted Bedsheet - Toast (Aamras)",
+   "product_type": "Bed Sheet",
+   "options": [
+    {
+     "name": "Bedding size",
+     "values": [
+      "Queen 60\" x 78\" + 12\"",
+      "King 72\" x 78\" + 12\""
+     ]
+    },
+    {
+     "name": "TC",
+     "values": [
+      "300"
+     ]
+    },
+    {
+     "name": "Color",
+     "values": [
+      "Toast"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48218380173567,
+     "title": "Queen 60\" x 78\" + 12\" / 300 / Toast",
+     "option1": "Queen 60\" x 78\" + 12\"",
+     "option2": "300",
+     "option3": "Toast",
+     "price": "3949.00",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "id": 48218380206335,
+     "title": "King 72\" x 78\" + 12\" / 300 / Toast",
+     "option1": "King 72\" x 78\" + 12\"",
+     "option2": "300",
+     "option3": "Toast",
+     "price": "4449.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/toast_fitted_folded.webp?v=1785232826"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/August-1.webp?v=1785236042"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/toast_bed_model.webp?v=1785232826"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/toast_pocket.webp?v=1785232826"
+    }
+   ]
+  },
+  {
+   "id": 9392963059967,
+   "handle": "300-tc-100-cotton-sateen-fitted-bedsheet-creme-aamras",
+   "title": "300 TC 100% Cotton Fitted Bedsheet - Creme (Aamras)",
+   "product_type": "Bed Sheet",
+   "options": [
+    {
+     "name": "Bedding size",
+     "values": [
+      "Queen 60\" x 78\" + 12\"",
+      "King 72\" x 78\" + 12\""
+     ]
+    },
+    {
+     "name": "TC",
+     "values": [
+      "300"
+     ]
+    },
+    {
+     "name": "Color",
+     "values": [
+      "Creme"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48218378928383,
+     "title": "Queen 60\" x 78\" + 12\" / 300 / Creme",
+     "option1": "Queen 60\" x 78\" + 12\"",
+     "option2": "300",
+     "option3": "Creme",
+     "price": "3949.00",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "id": 48218378961151,
+     "title": "King 72\" x 78\" + 12\" / 300 / Creme",
+     "option1": "King 72\" x 78\" + 12\"",
+     "option2": "300",
+     "option3": "Creme",
+     "price": "4449.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/creme-2.webp?v=1785232705"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/82.webp?v=1785234993"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/creme_bed_model.webp?v=1785250188"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/creme-4.webp?v=1785232705"
+    }
+   ]
+  },
+  {
+   "id": 9392961814783,
+   "handle": "300-tc-100-cotton-sateen-fitted-bedsheet-lingonberry-pehla-noor",
+   "title": "300 TC 100% Cotton Fitted Bedsheet - Lingonberry (Pehla Noor)",
+   "product_type": "Bed Sheet",
+   "options": [
+    {
+     "name": "Bedding size",
+     "values": [
+      "Queen 60\" x 78\" + 12\"",
+      "King 72\" x 78\" + 12\""
+     ]
+    },
+    {
+     "name": "TC",
+     "values": [
+      "300"
+     ]
+    },
+    {
+     "name": "Color",
+     "values": [
+      "Lingonberry"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48218371227903,
+     "title": "Queen 60\" x 78\" + 12\" / 300 / Lingonberry",
+     "option1": "Queen 60\" x 78\" + 12\"",
+     "option2": "300",
+     "option3": "Lingonberry",
+     "price": "3949.00",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "id": 48218371260671,
+     "title": "King 72\" x 78\" + 12\" / 300 / Lingonberry",
+     "option1": "King 72\" x 78\" + 12\"",
+     "option2": "300",
+     "option3": "Lingonberry",
+     "price": "4449.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/lingonberry_fitted_folded.webp?v=1785232790"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/lingonberry_bed_model.webp?v=1785232790"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/lingonberry_pocket.webp?v=1785232790"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/lingonberry_fitted_sheet.webp?v=1785232789"
+    }
+   ]
+  },
+  {
+   "id": 9392960536831,
+   "handle": "300-tc-100-cotton-sateen-fitted-bedsheet-petrol-shaam-sahil",
+   "title": "300 TC 100% Cotton Fitted Bedsheet - Petrol (Shaam Sahil)",
+   "product_type": "Bed Sheet",
+   "options": [
+    {
+     "name": "Bedding size",
+     "values": [
+      "Queen 60\" x 78\" + 12\"",
+      "King 72\" x 78\" + 12\""
+     ]
+    },
+    {
+     "name": "TC",
+     "values": [
+      "300"
+     ]
+    },
+    {
+     "name": "Color",
+     "values": [
+      "Petrol"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48218368049407,
+     "title": "Queen 60\" x 78\" + 12\" / 300 / Petrol",
+     "option1": "Queen 60\" x 78\" + 12\"",
+     "option2": "300",
+     "option3": "Petrol",
+     "price": "3949.00",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "id": 48279623106815,
+     "title": "King 72\" x 78\" + 12\" / 300 / Petrol",
+     "option1": "King 72\" x 78\" + 12\"",
+     "option2": "300",
+     "option3": "Petrol",
+     "price": "4499.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/petrol_bed_model_2.webp?v=1785232757"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/42_068b1047-1373-45dd-9aea-f4776b71e6fa.webp?v=1785235445"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/petrol_fitted_folded_2.webp?v=1785232757"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/petrol_pocket_2.webp?v=1785232758"
+    }
+   ]
+  },
+  {
+   "id": 9392955851007,
+   "handle": "300-tc-100-cotton-sateen-fitted-bedsheet-mint-baagh",
+   "title": "300 TC 100% Cotton Fitted Bedsheet - Mint (Baagh)",
+   "product_type": "Bed Sheet",
+   "options": [
+    {
+     "name": "Bedding size",
+     "values": [
+      "Queen 60\" x 78\" + 12\"",
+      "King 72\" x 78\" + 12\""
+     ]
+    },
+    {
+     "name": "TC",
+     "values": [
+      "300"
+     ]
+    },
+    {
+     "name": "Color",
+     "values": [
+      "Mint"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48218351501567,
+     "title": "Queen 60\" x 78\" + 12\" / 300 / Mint",
+     "option1": "Queen 60\" x 78\" + 12\"",
+     "option2": "300",
+     "option3": "Mint",
+     "price": "3949.00",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "id": 48218351534335,
+     "title": "King 72\" x 78\" + 12\" / 300 / Mint",
+     "option1": "King 72\" x 78\" + 12\"",
+     "option2": "300",
+     "option3": "Mint",
+     "price": "4449.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/mint_bed_model.webp?v=1785232677"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/6.webp?v=1785234523"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/mint_fitted_folded.webp?v=1785232677"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/mint_pocket.webp?v=1785232677"
+    }
+   ]
+  },
+  {
+   "id": 9392903651583,
+   "handle": "300-tc-100-cotton-sateen-fitted-bedsheet-rosewater",
+   "title": "300 TC 100% Cotton Fitted Bedsheet - Rosewater (Pehla Noor)",
+   "product_type": "Bed Sheet",
+   "options": [
+    {
+     "name": "Bedding size",
+     "values": [
+      "Queen 60\" x 78\" + 12\"",
+      "King 72\" x 78\" + 12\""
+     ]
+    },
+    {
+     "name": "TC",
+     "values": [
+      "300"
+     ]
+    },
+    {
+     "name": "Color",
+     "values": [
+      "rosewater"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48218160431359,
+     "title": "Queen 60\" x 78\" + 12\" / 300 / rosewater",
+     "option1": "Queen 60\" x 78\" + 12\"",
+     "option2": "300",
+     "option3": "rosewater",
+     "price": "3949.00",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "id": 48218160464127,
+     "title": "King 72\" x 78\" + 12\" / 300 / rosewater",
+     "option1": "King 72\" x 78\" + 12\"",
+     "option2": "300",
+     "option3": "rosewater",
+     "price": "4449.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/rosewater_fitted_folded.webp?v=1785232893"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/rosewater_bed_model.webp?v=1785232892"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/roseater_pocket.webp?v=1785232893"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/rosewater_fitted_sheet.webp?v=1785232894"
+    }
+   ]
+  },
+  {
+   "id": 9392871506175,
+   "handle": "300-tc-100-cotton-sateen-fitted-bedsheet-ash-kohra-sa-dil",
+   "title": "300 TC 100% Cotton Fitted Bedsheet - Ash (Kohra Sa Dil)",
+   "product_type": "Bed Sheet",
+   "options": [
+    {
+     "name": "Bedding size",
+     "values": [
+      "Queen 60\" x 78\" + 12\"",
+      "King 72\" x 78\" + 12\""
+     ]
+    },
+    {
+     "name": "Thread Count",
+     "values": [
+      "300"
+     ]
+    },
+    {
+     "name": "Color",
+     "values": [
+      "Ash"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": 48218088669439,
+     "title": "Queen 60\" x 78\" + 12\" / 300 / Ash",
+     "option1": "Queen 60\" x 78\" + 12\"",
+     "option2": "300",
+     "option3": "Ash",
+     "price": "3949.00",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "id": 48218088702207,
+     "title": "King 72\" x 78\" + 12\" / 300 / Ash",
+     "option1": "King 72\" x 78\" + 12\"",
+     "option2": "300",
+     "option3": "Ash",
+     "price": "4449.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/ash_bed_model.webp?v=1785248157"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/ash_lifestyle_bedroom.webp?v=1785248112"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/ash-3.webp?v=1785232629"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0761/0823/5007/files/ash-4.webp?v=1785232629"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Make Your Bed · Saanjh Homes bundle builder (concept)</title>
+    <meta name="description" content="Pick a size, a fitted sheet set and a duvet cover from Saanjh Homes, and see them on a bed in a room, in morning light, at dusk and at night. A concept by Devank Nassa.">
+    <link rel="canonical" href="https://www.devank.dev/saanjh/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Make your bed: Saanjh Homes bundle builder">
+    <meta property="og:description" content="Pick a sheet set and a duvet cover and see them in a room, in morning light, at dusk and at night. Live prices, real checkout.">
+    <meta property="og:url" content="https://www.devank.dev/saanjh/">
+    <meta property="og:image" content="https://www.devank.dev/saanjh/img/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#f4ede4">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://saanjhhomes.in" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Red+Hat+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script type="importmap">
+    { "imports": { "three": "./vendor/three/build/three.module.min.js" } }
+    </script>
+</head>
+<body>
+    <a class="skip" href="#builder">Skip to the builder</a>
+
+    <div class="concept-bar">
+        <p>A concept by <a href="/">Devank Nassa</a> for Saanjh Homes. Not the official store; checkout happens on <a href="https://saanjhhomes.in">saanjhhomes.in</a>.</p>
+    </div>
+
+    <header class="masthead">
+        <a class="wordmark" href="https://saanjhhomes.in" aria-label="Saanjh Homes store">Saanjh <span>Homes</span></a>
+        <span class="masthead-tag">Bundle builder</span>
+        <a class="masthead-link" href="#about">About this concept</a>
+    </header>
+
+    <main class="layout" id="builder">
+        <section class="stage-wrap" aria-label="3D preview of your bed">
+            <div class="stage" id="stage">
+                <canvas id="room" aria-hidden="true"></canvas>
+
+                <div class="stage-loading" id="loading" role="status">
+                    <div class="loader-ring" aria-hidden="true"><span id="loadPct">0</span></div>
+                    <p>Making the bed…</p>
+                </div>
+
+                <div class="stage-top">
+                    <div class="seg light-seg" role="radiogroup" aria-label="Light in the room" id="lightSeg">
+                        <button type="button" role="radio" data-light="morning" aria-checked="false" title="Morning light">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+                            <span>Morning</span>
+                        </button>
+                        <button type="button" role="radio" data-light="saanjh" aria-checked="true" title="Saanjh, dusk light">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16a7 7 0 0 1 14 0"/><path d="M2.5 16h19M6 19.5h12M12 4.5v3M4.6 8.6l2 1.6M19.4 8.6l-2 1.6"/></svg>
+                            <span>Saanjh</span>
+                        </button>
+                        <button type="button" role="radio" data-light="night" aria-checked="false" title="Night, lamp on">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>
+                            <span>Night</span>
+                        </button>
+                    </div>
+                    <div class="stage-tools">
+                        <div class="seg view-seg" role="radiogroup" aria-label="Camera" id="viewSeg">
+                            <button type="button" role="radio" data-view="room" aria-checked="true">Room</button>
+                            <button type="button" role="radio" data-view="bed" aria-checked="false">Bed</button>
+                            <button type="button" role="radio" data-view="detail" aria-checked="false">Close-up</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-bottom">
+                    <div class="walls" role="radiogroup" aria-label="Wall colour" id="walls"></div>
+                    <p class="stage-caption" id="caption" aria-live="polite"></p>
+                </div>
+                <p class="drag-hint" id="dragHint" aria-hidden="true">Drag to look around</p>
+            </div>
+        </section>
+
+        <section class="panel" aria-label="Choose your bundle">
+            <div class="intro">
+                <h1>Make your bed</h1>
+                <p>Choose a size, a fitted sheet set and a duvet cover. See them together in a room, in morning light, at saanjh and at night.</p>
+            </div>
+
+            <section class="block looks-block" aria-labelledby="looks-h">
+                <div class="block-head">
+                    <h2 id="looks-h"><span class="num">00</span> Start from a look</h2>
+                    <span class="block-meta">or build your own below</span>
+                </div>
+                <div class="looks" id="looks"></div>
+            </section>
+
+            <section class="block" aria-labelledby="size-h">
+                <div class="block-head">
+                    <h2 id="size-h"><span class="num">01</span> Bed size</h2>
+                    <span class="block-meta">Fits mattresses up to 12 in deep</span>
+                </div>
+                <div class="sizes" role="radiogroup" aria-labelledby="size-h" id="sizes"></div>
+            </section>
+
+            <section class="block" aria-labelledby="sheet-h">
+                <div class="block-head">
+                    <h2 id="sheet-h"><span class="num">02</span> Fitted sheet set</h2>
+                    <span class="block-meta" id="sheetMeta"></span>
+                </div>
+                <p class="block-sub">300 TC cotton sateen, with two matching pillowcases.</p>
+                <div class="swatches" role="radiogroup" aria-labelledby="sheet-h" id="sheetSwatches"></div>
+                <div class="pick" id="sheetPick" hidden></div>
+            </section>
+
+            <section class="block" aria-labelledby="duvet-h">
+                <div class="block-head">
+                    <h2 id="duvet-h"><span class="num">03</span> Duvet cover</h2>
+                    <span class="block-meta" id="duvetMeta"></span>
+                </div>
+                <p class="block-sub">300 TC cotton sateen, 90 × 100 in, zip closure.</p>
+                <div class="swatches" role="radiogroup" aria-labelledby="duvet-h" id="duvetSwatches"></div>
+                <div class="pick" id="duvetPick" hidden></div>
+                <p class="harmony" id="harmony" hidden></p>
+            </section>
+
+            <section class="block" aria-labelledby="extra-h">
+                <div class="block-head">
+                    <h2 id="extra-h"><span class="num">04</span> A spare set</h2>
+                    <span class="block-meta">Optional</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="extraToggle">
+                    <span class="switch-track" aria-hidden="true"><span></span></span>
+                    <span class="switch-text">Add a second sheet set for laundry day</span>
+                </label>
+                <div class="extra-body" id="extraBody" hidden>
+                    <div class="mini-sizes" role="radiogroup" aria-label="Spare set size" id="extraSizes"></div>
+                    <div class="swatches" role="radiogroup" aria-label="Spare sheet set colour" id="extraSwatches"></div>
+                    <div class="pick" id="extraPick" hidden></div>
+                </div>
+            </section>
+
+            <section class="summary" id="summary" aria-labelledby="summary-h">
+                <div class="summary-head">
+                    <h2 id="summary-h">Your bed</h2>
+                    <span class="ship">Ships in 24–48 hours</span>
+                </div>
+                <ul class="lines" id="lines"></ul>
+                <div class="offer" id="offer">
+                    <div class="offer-bar"><span id="offerFill"></span></div>
+                    <p id="offerText"></p>
+                </div>
+                <dl class="totals">
+                    <div><dt>Subtotal</dt><dd id="subtotal">₹0</dd></div>
+                    <div class="saving" id="savingRow" hidden><dt>10% off at checkout</dt><dd id="saving"></dd></div>
+                    <div class="grand"><dt>You pay</dt><dd id="total" aria-live="polite">₹0</dd></div>
+                </dl>
+                <a class="cta" id="checkout" href="https://saanjhhomes.in/pages/build-your-bundle" aria-disabled="true">
+                    <span id="ctaText">Pick a sheet set to begin</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                </a>
+                <div class="share-row">
+                    <button type="button" class="ghost" id="shareBtn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+                        Share this bed
+                    </button>
+                    <button type="button" class="ghost" id="photoBtn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>
+                        Save a picture
+                    </button>
+                    <a class="ghost" id="waBtn" href="#" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-3.8A8 8 0 1 1 8 19z"/><path d="M9 9.5c.4 2.3 2.2 4.2 4.6 4.8l1.2-1.2 1.8.9"/></svg>
+                        WhatsApp
+                    </a>
+                </div>
+                <p class="trust">Free shipping · Easy returns · 100% cotton</p>
+                <p class="source" id="source"></p>
+            </section>
+        </section>
+    </main>
+
+    <div class="mobile-bar" id="mobileBar">
+        <button type="button" class="mobile-sum" id="mobileSum">
+            <strong id="mTotal">₹0</strong>
+            <span id="mNote">Pick a sheet set</span>
+        </button>
+        <a class="mobile-cta" id="mCheckout" href="https://saanjhhomes.in/pages/build-your-bundle" aria-disabled="true">Checkout</a>
+    </div>
+
+    <section class="about" id="about" aria-labelledby="about-h">
+        <div class="about-inner">
+            <h2 id="about-h">About this concept</h2>
+            <p class="lede">
+                I rebuilt the Build Your Bundle page of <a href="https://saanjhhomes.in/pages/build-your-bundle">saanjhhomes.in</a>
+                as a concept for Saanjh Homes, a cotton bedding brand. Products, photos, prices and stock load live from
+                their Shopify store, and checkout opens their real cart.
+            </p>
+            <div class="about-grid">
+                <div>
+                    <h3>What's new</h3>
+                    <ul>
+                        <li>The fabric looks like fabric: the weave, the sateen sheen and real light, not flat colour.</li>
+                        <li>A room around the bed, in morning light, at saanjh and at night, with your own wall colour.</li>
+                        <li>King is visibly wider than Queen, so you see what you're buying.</li>
+                        <li>Hover a colour to try it on the bed before you pick it.</li>
+                        <li>Start from a collection's look, or press Surprise me.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Fewer surprises at checkout</h3>
+                    <ul>
+                        <li>The store's 10% off over ₹6,000 shows in the total, with how much is left to unlock it.</li>
+                        <li>Sold-out colours are marked and can't be added.</li>
+                        <li>Share your bed as a link or a picture, on WhatsApp or anywhere else.</li>
+                        <li>The same 3D bed loads as 1.0 MB instead of 6.2 MB.</li>
+                        <li>Plain HTML, CSS and JavaScript with three.js. No build step.</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="fine">
+                Saanjh Homes' names, photos and prices belong to Saanjh Homes. The 3D bed is their model, compressed.
+                Designed and built by <a href="/">Devank Nassa</a>.
+            </p>
+        </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <noscript><p class="noscript">This builder needs JavaScript. You can still <a href="https://saanjhhomes.in/pages/build-your-bundle">build a bundle on saanjhhomes.in</a>.</p></noscript>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
