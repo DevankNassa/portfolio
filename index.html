@@ -69,8 +69,8 @@ setTimeout(function () { if (!window.__loomOK) document.documentElement.classLis
 
 <style>
 :root{
-  --ink:#1c1d26; --ivory:#efe4cf; --madder:#b3302a; --madder-dark:#82211d;
-  --indigo:#24426f; --saffron:#d9a13a; --walnut:#6d4630; --stone:#b9b3a8;
+  --ink:#0e1530; --ivory:#efe6d3; --navy:#16234a; --indigo:#26407e; --blue:#3f64a8;
+  --light:#86a7d4; --pale:#c3d3e8; --walnut:#6d4630; --stone:#b9b3a8;
   --f-title:"Rozha One",Georgia,serif;
   --f-body:"Hind",system-ui,sans-serif;
   --f-label:"Courier Prime","Courier New",monospace;
@@ -81,7 +81,7 @@ body{
   margin:0; color:var(--ink);
   font:400 17px/1.6 var(--f-body);
   background:var(--stone);
-  background-image:radial-gradient(rgba(28,29,38,.07) 1px, transparent 1.4px);
+  background-image:radial-gradient(rgba(14,21,48,.07) 1px, transparent 1.4px);
   background-size:7px 7px;
   -webkit-font-smoothing:antialiased;
 }
@@ -91,11 +91,11 @@ a{color:inherit}
 /* ---------- floor and rug ---------- */
 .floor{display:flex; justify-content:center; padding:84px 40px 170px; overflow-x:clip}
 .rug{
-  --k:5px; --edge:160px; --frame:20px; --over:22px; --gul:220px;
+  --k:5px; --edge:150px; --frame:20px; --over:22px; --gul-w:245px; --gul-h:355px;
   position:relative; width:min(1120px,100%);
   background-color:#e4ddcf;
-  background-image:repeating-linear-gradient(90deg, rgba(28,29,38,.11) 0 1px, transparent 1px var(--k));
-  box-shadow:12px 14px 0 rgba(28,29,38,.22);
+  background-image:repeating-linear-gradient(90deg, rgba(14,21,48,.11) 0 1px, transparent 1px var(--k));
+  box-shadow:12px 14px 0 rgba(14,21,48,.22);
 }
 .rug::before,.rug::after{
   content:""; position:absolute; left:0; right:0; height:36px; pointer-events:none;
@@ -113,19 +113,19 @@ a{color:inherit}
 }
 .reed{
   height:9px; margin:0 var(--over);
-  background:repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px var(--k)), #c49a64;
+  background:repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px var(--k)), #c9a46e;
   border-bottom:2px solid var(--ink);
 }
-.beam{position:relative; height:18px; background:var(--walnut); border:2px solid var(--ink); box-shadow:0 5px 0 rgba(28,29,38,.22)}
+.beam{position:relative; height:18px; background:var(--walnut); border:2px solid var(--ink); box-shadow:0 5px 0 rgba(14,21,48,.22)}
 .beam::before,.beam::after{content:""; position:absolute; top:5px; width:14px; height:22px; background:var(--walnut); border:2px solid var(--ink)}
 .beam::before{left:0}.beam::after{right:0}
 .shuttle{
   position:absolute; top:0; left:var(--over); width:58px; height:14px;
-  background:#c49a64; border:2px solid var(--ink); border-radius:50%; will-change:transform;
+  background:#c9a46e; border:2px solid var(--ink); border-radius:50%; will-change:transform;
 }
-.shuttle::after{content:""; position:absolute; left:20px; right:20px; top:3px; bottom:3px; background:var(--saffron); border:1px solid var(--ink)}
+.shuttle::after{content:""; position:absolute; left:20px; right:20px; top:3px; bottom:3px; background:var(--light); border:1px solid var(--ink)}
 .rug.done .loom{opacity:0}
-.rug.failed .loom,.rug.failed ~ .count{display:none}
+.rug.failed .loom{display:none}
 
 /* ---------- what is woven ---------- */
 .field{
@@ -135,12 +135,12 @@ a{color:inherit}
 }
 .panel{position:relative; padding:calc(var(--frame) + 30px) calc(var(--frame) + 36px)}
 .js .panel{clip-path:inset(0 0 100% 0)}
-.gul{width:var(--gul); height:var(--gul); align-self:center; margin:-8px 0}
-.name{width:100%; height:300px; margin-bottom:10px}
+.gul{width:var(--gul-w); height:var(--gul-h); align-self:center; margin:-14px 0}
+.name{width:100%; height:300px; margin:-6px 0 -10px}
 .year{width:100%; height:40px; margin:6px 0 14px}
 
-.kicker,.contents,.count,.tags a,.tie{font-family:var(--f-label)}
-.kicker{margin:0 0 10px; font-size:14px; line-height:1.45; color:var(--madder-dark)}
+.kicker,.contents,.tags a{font-family:var(--f-label)}
+.kicker{margin:0 0 10px; font-size:14px; line-height:1.45; color:var(--indigo); letter-spacing:.02em}
 h1,h2,h3{font-family:var(--f-title); font-weight:400; margin:0}
 h1{font-size:clamp(26px,3.3vw,38px); line-height:1.12; margin:6px 0 14px}
 h2{font-size:clamp(26px,3vw,34px); line-height:1.1; margin-bottom:4px}
@@ -149,19 +149,19 @@ h3{font-size:22px; line-height:1.2; margin-bottom:6px}
 .panel p:last-child{margin-bottom:0}
 .status{font:400 14px/1.45 var(--f-label); margin-bottom:12px !important}
 .links{display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; margin-top:18px !important; font-weight:600}
-.links a{text-decoration-thickness:2px; text-underline-offset:4px; text-decoration-color:var(--madder)}
-.links a:hover{color:var(--madder-dark)}
+.links a{text-decoration-thickness:2px; text-underline-offset:4px; text-decoration-color:var(--blue)}
+.links a:hover{color:var(--blue)}
 .email{
-  display:inline-block; padding:9px 18px; background:var(--madder); color:var(--ivory);
+  display:inline-block; padding:9px 18px; background:var(--navy); color:var(--ivory);
   text-decoration:none !important; border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink);
 }
-.email:hover{color:var(--ivory) !important; background:var(--madder-dark)}
+.email:hover{color:var(--ivory) !important; background:var(--indigo)}
 
 .contents{
-  margin-top:26px !important; padding-top:16px; border-top:2px solid rgba(28,29,38,.25);
+  margin-top:26px !important; padding-top:16px; border-top:2px solid rgba(14,21,48,.25);
   display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14px;
 }
-.contents span{color:var(--madder-dark)}
+.contents span{color:var(--indigo)}
 .contents a{text-underline-offset:3px}
 
 .work.tall{display:grid; grid-template-columns:auto minmax(0,1fr); gap:40px; align-items:center}
@@ -176,35 +176,20 @@ h3{font-size:22px; line-height:1.2; margin-bottom:6px}
 .pic a{display:block; position:absolute; inset:0; z-index:2}
 
 .minor ul{margin:8px 0 0; padding:0; list-style:none}
-.minor li{padding:12px 0; border-top:2px solid rgba(28,29,38,.18)}
+.minor li{padding:12px 0; border-top:2px solid rgba(14,21,48,.18)}
 .minor li:first-child{border-top:0}
 .minor strong{font-family:var(--f-title); font-weight:400; font-size:20px}
 
 .colophon{text-align:center}
 .colophon .links{justify-content:center}
-.finish{margin-top:22px !important; padding-top:18px; border-top:2px solid rgba(28,29,38,.18); visibility:hidden}
-.done .finish{visibility:visible}
-.tie{
-  font:700 13px var(--f-label); background:var(--ivory); color:var(--ink);
-  border:2px solid var(--ink); padding:8px 14px; cursor:pointer; box-shadow:3px 3px 0 var(--ink);
-}
-.tie:hover{background:var(--saffron)}
 
 /* ---------- fixed tags ---------- */
 .tags{position:fixed; top:14px; right:14px; z-index:20; display:flex; gap:8px}
-.tags a,.count{
-  background:var(--ivory); border:2px solid var(--ink); box-shadow:3px 3px 0 rgba(28,29,38,.35);
+.tags a{
+  background:var(--ivory); border:2px solid var(--ink); box-shadow:3px 3px 0 rgba(14,21,48,.35);
   font-size:13px; padding:6px 10px; text-decoration:none;
 }
-.tags a:hover{background:var(--saffron)}
-.count{
-  position:fixed; left:14px; bottom:14px; z-index:20; margin:0;
-  display:flex; align-items:center; gap:12px; max-width:calc(100% - 28px);
-}
-.count .tie{padding:3px 9px; font-size:12px; box-shadow:none; white-space:nowrap}
-.done ~ .count .tie, .count .tie[hidden]{display:none}
-.count{transition:opacity .8s}
-.done ~ .count{opacity:0; transition:opacity 1s 2.5s; pointer-events:none}
+.tags a:hover{background:var(--pale)}
 
 @media (max-width:1000px){
   .work.tall{grid-template-columns:1fr; gap:26px}
@@ -221,7 +206,6 @@ h3{font-size:22px; line-height:1.2; margin-bottom:6px}
   .pic.poster{width:min(100%,200px)}
   .pic.wide{margin-bottom:20px}
   .links{gap:10px 18px}
-  .count{font-size:11px; left:8px; bottom:8px; padding:5px 8px}
   .tags{top:8px; right:8px}
   .tags a{font-size:12px; padding:5px 8px}
 }
@@ -247,9 +231,10 @@ h3{font-size:22px; line-height:1.2; margin-bottom:6px}
 
   <div class="field" id="field">
 
+    <div class="name" id="name" data-weave="name" aria-hidden="true"></div>
+
     <section class="panel hero" data-weave="panel">
-      <div class="name" id="name" data-weave="name" aria-hidden="true"></div>
-      <p class="kicker">A rug in the Anatolian manner, knotted row by row while you read.</p>
+      <p class="kicker">Product engineer · Delhi</p>
       <h1>I'm Devank Nassa. I build whole products.</h1>
       <p>
         I was a frontend developer for four years. Since the start of 2026 I've built my own
@@ -263,7 +248,7 @@ h3{font-size:22px; line-height:1.2; margin-bottom:6px}
         <a href="plain.html">The plain version</a>
       </p>
       <nav class="contents" aria-label="Work on this page">
-        <span>Woven below:</span>
+        <span>On this rug:</span>
         <a href="#instant-playlist">Instant Playlist</a>
         <a href="#saanjh">Saanjh bundle builder</a>
         <a href="#kosh">Kosh</a>
@@ -286,7 +271,7 @@ h3{font-size:22px; line-height:1.2; margin-bottom:6px}
         </figure>
       </div>
       <div>
-        <p class="kicker">i. The medallion above: three faders, <span data-knots>—</span> knots.</p>
+        <p class="kicker">i. iPhone app</p>
         <h2>Instant Playlist</h2>
         <p class="status">Live on the App Store since November 2026</p>
         <p>
@@ -310,7 +295,7 @@ h3{font-size:22px; line-height:1.2; margin-bottom:6px}
         <img src="img/saanjh-builder.jpg" width="1360" height="812" loading="lazy"
              alt="Bundle builder: a bed with petrol sheets and a blue duvet in a room at dusk, beside colour swatches for sheet sets">
       </figure>
-      <p class="kicker">ii. The medallion above: one made bed, <span data-knots>—</span> knots.</p>
+      <p class="kicker">ii. Website concept</p>
       <h2>Saanjh Homes bundle builder</h2>
       <p class="status">Concept for a bedding brand, December 2026</p>
       <p>
@@ -328,7 +313,7 @@ h3{font-size:22px; line-height:1.2; margin-bottom:6px}
         <img src="img/kosh-morning-review.jpg" width="1360" height="640" loading="lazy"
              alt="Kosh morning review screen with total value, client moves and a list of sample what-if events">
       </figure>
-      <p class="kicker">iii. The medallion above: a kosh, or treasury, <span data-knots>—</span> knots. Sample clients in the picture, not real data.</p>
+      <p class="kicker">iii. Desktop tool · sample clients in the picture, not real data</p>
       <h2>Kosh</h2>
       <p class="status">Independent work. Showcase MVP with a one-click installer, not in production</p>
       <p>
@@ -353,7 +338,7 @@ h3{font-size:22px; line-height:1.2; margin-bottom:6px}
         </figure>
       </div>
       <div>
-        <p class="kicker">iv. The medallion above: a flask with an unknown salt, <span data-knots>—</span> knots.</p>
+        <p class="kicker">iv. Web game</p>
         <h2>Chemistry Game</h2>
         <p class="status">Playable prototype</p>
         <p>
@@ -375,7 +360,7 @@ h3{font-size:22px; line-height:1.2; margin-bottom:6px}
         <img src="img/lottery-job-hunt.jpg" width="1178" height="640" loading="lazy"
              alt="The Job Hunt machine: a tree of application outcomes, from applications sent to interview, offer and hired">
       </figure>
-      <p class="kicker">v. The medallion above: ball number seven, <span data-knots>—</span> knots.</p>
+      <p class="kicker">v. Web toys</p>
       <h2>The Lottery</h2>
       <p class="status">Playable</p>
       <p>
@@ -389,7 +374,7 @@ h3{font-size:22px; line-height:1.2; margin-bottom:6px}
 
     <div class="gul" data-weave="gul" data-motif="bulb" aria-hidden="true"></div>
     <article class="panel work" id="ai-class" data-weave="panel">
-      <p class="kicker">vi. The medallion above: a bulb, switched on, <span data-knots>—</span> knots.</p>
+      <p class="kicker">vi. Service</p>
       <h2>Work with me: AI for your business</h2>
       <p class="status">A hands-on class and one week of setup, for small businesses in India</p>
       <p>
@@ -409,7 +394,7 @@ h3{font-size:22px; line-height:1.2; margin-bottom:6px}
     </section>
 
     <footer class="panel colophon" data-weave="panel">
-      <p class="kicker">Knotted by Devank Nassa in Delhi.</p>
+      <p class="kicker">Made by Devank Nassa in Delhi</p>
       <div class="year" id="year" data-weave="year" aria-hidden="true"></div>
       <h3>Want to talk about a product problem?</h3>
       <p class="links">
@@ -419,19 +404,11 @@ h3{font-size:22px; line-height:1.2; margin-bottom:6px}
         <a href="plain.html">The plain version</a>
       </p>
       <p style="margin-top:16px">I build with AI coding tools, including Claude Code. The commit history shows where.</p>
-      <div class="finish" id="finish">
-        <p>This rug is finished: <span data-total>—</span> knots.</p>
-        <button class="tie" type="button" id="reknot">Knot it again</button>
-      </div>
     </footer>
   </div>
 </main>
-<p class="count" id="count" aria-hidden="true">
-  <span id="count-text">Knotting the rug</span>
-  <button class="tie" type="button" id="tie-rest" tabindex="-1">Tie the rest</button>
-</p>
 </div>
 
-<script src="loom.js?v=3"></script>
+<script src="loom.js?v=7"></script>
 </body>
 </html>
