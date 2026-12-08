@@ -14,7 +14,7 @@ Skills shown in the projects below: React, TypeScript, JavaScript, HTML/CSS, Flu
 
 ## Projects
 
-- [Instant Playlist](https://www.devank.dev/instant-playlist/): iPhone music player for songs you already own. Tag songs, then set Only / Any / No faders to build a playlist; tags are saved in each song file. Flutter. Submitted to the App Store, October 2026. Code: https://github.com/DevankNassa/music_player
+- [Instant Playlist](https://www.devank.dev/instant-playlist/): iPhone music player for songs you already own. Tag songs, then set Only / Any / No faders to build a playlist; tags are saved in each song file. Flutter. Live on the App Store since November 2026: https://apps.apple.com/app/id6827791262. Code: https://github.com/DevankNassa/music_player
 - [Saanjh Homes bundle builder](https://www.devank.dev/saanjh/): concept rebuild of a bedding brand's Build Your Bundle page. Choose a fitted sheet set and a duvet cover and see them on a 3D bed in a room, in morning light, at dusk and at night. Live prices and stock from the brand's Shopify store; checkout opens their real cart. Plain JavaScript, three.js. December 2026.
 - [Kosh](https://github.com/DevankNassa/kosh): portfolio review tool for an independent mutual fund distributor. Client holdings, effect of market moves and news, tax effect of a change before it's made. Imports CAS statements, stores daily AMFI and NSE prices. FastAPI, SQLite, React. Showcase MVP, not in production.
 - [Chemistry Game](https://www.devank.dev/chemistry-game/): daily Wordle-style puzzle built on the CBSE Class 12 chemistry practical. React, TypeScript, Vite. Playable prototype. Code: https://github.com/DevankNassa/salt-analysis
