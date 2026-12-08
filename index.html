@@ -39,6 +39,19 @@
             "seeks": {
                 "@type": "Demand",
                 "name": "Product engineering role, remote or hybrid from Delhi"
+            },
+            "makesOffer": {
+                "@type": "Offer",
+                "url": "https://www.devank.dev/ai-class/",
+                "price": "15000",
+                "priceCurrency": "INR",
+                "itemOffered": {
+                    "@type": "Service",
+                    "@id": "https://www.devank.dev/ai-class/#service",
+                    "name": "AI for your business: a hands-on class, and one week of setup",
+                    "url": "https://www.devank.dev/ai-class/",
+                    "areaServed": { "@type": "Country", "name": "India" }
+                }
             }
         }
     }
@@ -315,6 +328,29 @@
 
         .empty { margin: 0; font-size: 1.25rem; }
 
+        .offer {
+            display: grid;
+            grid-template-columns: 324px minmax(0, 1fr);
+            gap: 64px;
+            align-items: start;
+            margin-top: 64px;
+            padding-top: 40px;
+            border-top: 2px solid var(--ink);
+        }
+
+        .offer-head p { margin: 10px 0 0; color: var(--muted); }
+
+        .offer-card { padding: 28px; border-radius: 28px; background: var(--panel); }
+
+        .offer-card h3 {
+            margin: 0;
+            font-size: 1.75rem;
+            line-height: 1.15;
+            letter-spacing: -0.015em;
+        }
+
+        .offer-card p.about { max-width: 38em; margin: 12px 0 0; }
+
         .foot {
             margin-top: 64px;
             padding: 28px 0 40px;
@@ -330,12 +366,14 @@
             .hero { padding: 32px 0 56px; }
             .intro { font-size: 1.1875rem; }
             .work { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+            .offer { grid-template-columns: minmax(0, 1fr); gap: 24px; }
             .mixer { position: static; }
         }
 
         @media (max-width: 560px) {
             .page { padding: 0 16px; }
             :root { --slot: 48px; }
+            .offer-card { padding: 22px 20px 24px; }
             .with-phone { grid-template-columns: minmax(0, 1fr); }
             .with-phone > video { grid-column: 1; grid-row: 2; max-width: 220px; }
         }
@@ -519,6 +557,24 @@
                         </li>
                     </ul>
                     <p class="empty" id="empty" hidden>No project matches this mix. Move a fader back to Any.</p>
+                </div>
+            </section>
+
+            <section class="offer" aria-labelledby="offer-heading">
+                <div class="offer-head">
+                    <h2 id="offer-heading">Work with me</h2>
+                    <p>For small businesses in India.</p>
+                </div>
+                <div class="offer-card">
+                    <h3>AI for your business: a hands-on class, and one week of setup</h3>
+                    <p class="about">
+                        I set AI up for 2–3 jobs your team does every day, then teach you and your
+                        staff to use it on your own work, in Hindi or English. In person in Delhi NCR,
+                        or on a video call.
+                    </p>
+                    <p class="links">
+                        <a href="ai-class/">See how the week works</a>
+                    </p>
                 </div>
             </section>
         </main>

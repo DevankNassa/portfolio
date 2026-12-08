@@ -8,6 +8,10 @@ LinkedIn: https://www.linkedin.com/in/devank-nassa
 
 Skills shown in the projects below: React, TypeScript, JavaScript, HTML/CSS, Flutter (iOS), Python, FastAPI, SQLite, Node.js, Fastify, Prisma, Redis, BullMQ, Go, d3, Remotion. I build with AI coding tools, including Claude Code; the commit history shows where.
 
+## Services
+
+- [AI for your business: a hands-on class, and one week of setup](https://www.devank.dev/ai-class/): for owner-run businesses in India of about 5–30 people with no IT person. In one week I set AI apps (ChatGPT, Claude or Gemini) up for 2–3 jobs the team does every day, then run a 2–3 hour hands-on class for the owner and staff on their own phones, laptops and work, in Hindi or English, plus a one-page guide and 2 weeks of help on WhatsApp. In person in Delhi NCR or on a video call. ₹15,000 one-time (intro price for the first 3 businesses), no monthly fee, no lock-in. Contact: devanknassa@gmail.com, subject "AI class".
+
 ## Projects
 
 - [Instant Playlist](https://www.devank.dev/instant-playlist/): iPhone music player for songs you already own. Tag songs, then set Only / Any / No faders to build a playlist; tags are saved in each song file. Flutter. Submitted to the App Store, October 2026. Code: https://github.com/DevankNassa/music_player
