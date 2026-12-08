@@ -12,7 +12,7 @@
 <meta property="og:description" content="Four years as a frontend developer. Now building whole products. Looking for product engineering work, remote or hybrid from Delhi.">
 <meta property="og:url" content="https://www.devank.dev/">
 <meta property="og:image" content="https://www.devank.dev/img/kosh-morning-review.jpg">
-<meta name="theme-color" content="#bfbcb6">
+<meta name="theme-color" content="#b9b3a8">
 
 <script type="application/ld+json">
 {
@@ -64,179 +64,163 @@
 
 <style>
 :root{
-  --paper:#f2efee; --concrete:#bfbcb6; --asphalt:#514f4b; --ink:#1e1c1b;
-  --wood:#755038; --cane:#b99876; --red:#bf332b; --indigo:#24507c; --turmeric:#e0ab38;
-  --news:#efd3c3; --warp:#e2ddd2;
+  --ink:#1c1d26; --ivory:#efe4cf; --madder:#b3302a; --madder-dark:#82211d;
+  --indigo:#24426f; --saffron:#d9a13a; --walnut:#6d4630; --stone:#b9b3a8;
   --f-title:"Rozha One",Georgia,serif;
   --f-body:"Hind",system-ui,sans-serif;
   --f-label:"Courier Prime","Courier New",monospace;
 }
 *{box-sizing:border-box}
-html{background:var(--concrete)}
+html{background:var(--stone)}
 body{
   margin:0; color:var(--ink);
-  font:400 17px/1.55 var(--f-body);
-  background:var(--concrete);
-  background-image:radial-gradient(rgba(30,28,27,.07) 1px, transparent 1.4px);
+  font:400 17px/1.6 var(--f-body);
+  background:var(--stone);
+  background-image:radial-gradient(rgba(28,29,38,.07) 1px, transparent 1.4px);
   background-size:7px 7px;
   -webkit-font-smoothing:antialiased;
 }
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ink); outline-offset:3px}
 
-/* ---------- the floor and the rug ---------- */
-.floor{display:flex; justify-content:center; padding:84px 40px 170px}
+/* ---------- floor and rug ---------- */
+.floor{display:flex; justify-content:center; padding:84px 40px 170px; overflow-x:clip}
 .rug{
-  --k:6px; --edge:120px;
+  --k:5px; --edge:160px; --frame:20px; --over:22px; --gul:220px;
   position:relative; width:min(1120px,100%);
-  background-color:var(--warp);
-  background-image:repeating-linear-gradient(90deg, rgba(30,28,27,.11) 0 1px, transparent 1px var(--k));
-  box-shadow:12px 14px 0 rgba(30,28,27,.22);
+  background-color:#e4ddcf;
+  background-image:repeating-linear-gradient(90deg, rgba(28,29,38,.11) 0 1px, transparent 1px var(--k));
+  box-shadow:12px 14px 0 rgba(28,29,38,.22);
 }
-/* fringe: the warp threads left long at both ends */
 .rug::before,.rug::after{
-  content:""; position:absolute; left:0; right:0; height:34px;
-  background-image:repeating-linear-gradient(90deg, #ebe5d8 0 2px, transparent 2px calc(var(--k) * 2));
-  pointer-events:none;
+  content:""; position:absolute; left:0; right:0; height:36px; pointer-events:none;
+  background-image:repeating-linear-gradient(90deg, #efe8da 0 2px, transparent 2px calc(var(--k) * 2));
 }
 .rug::before{bottom:100%}
 .rug::after{top:100%; opacity:0; transition:opacity 1.2s}
 .rug.done::after{opacity:1}
-
 .tiles{position:absolute; inset:0; pointer-events:none}
 .tiles canvas{position:absolute; left:0; display:block}
 
-/* the loom: reed, beam and shuttle, riding on the weaving line */
 .loom{
-  position:absolute; top:0; left:-22px; right:-22px; height:34px;
-  z-index:6; pointer-events:none; transition:opacity .8s;
-  will-change:transform;
+  position:absolute; top:0; left:calc(-1 * var(--over)); right:calc(-1 * var(--over)); height:34px;
+  z-index:6; pointer-events:none; transition:opacity .8s; will-change:transform;
 }
 .reed{
-  height:9px; margin:0 22px;
-  background:repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px var(--k)), var(--cane);
+  height:9px; margin:0 var(--over);
+  background:repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px var(--k)), #c49a64;
   border-bottom:2px solid var(--ink);
 }
-.beam{height:18px; background:var(--wood); border:2px solid var(--ink); box-shadow:0 5px 0 rgba(30,28,27,.22)}
-.beam::before,.beam::after{
-  content:""; position:absolute; top:7px; width:14px; height:22px;
-  background:var(--wood); border:2px solid var(--ink);
-}
+.beam{position:relative; height:18px; background:var(--walnut); border:2px solid var(--ink); box-shadow:0 5px 0 rgba(28,29,38,.22)}
+.beam::before,.beam::after{content:""; position:absolute; top:5px; width:14px; height:22px; background:var(--walnut); border:2px solid var(--ink)}
 .beam::before{left:0}.beam::after{right:0}
 .shuttle{
-  position:absolute; top:12px; left:22px; width:58px; height:14px;
-  background:var(--cane); border:2px solid var(--ink); border-radius:50%;
-  will-change:transform;
+  position:absolute; top:0; left:var(--over); width:58px; height:14px;
+  background:#c49a64; border:2px solid var(--ink); border-radius:50%; will-change:transform;
 }
-.shuttle::after{content:""; position:absolute; left:20px; right:20px; top:3px; bottom:3px; background:var(--turmeric); border:1px solid var(--ink)}
+.shuttle::after{content:""; position:absolute; left:20px; right:20px; top:3px; bottom:3px; background:var(--saffron); border:1px solid var(--ink)}
 .rug.done .loom{opacity:0}
 
-/* ---------- what sits on the rug ---------- */
+/* ---------- what is woven ---------- */
 .field{
   position:relative; z-index:3;
-  padding:calc(var(--edge) + 36px);
-  display:flex; flex-direction:column; gap:64px;
+  padding:calc(var(--edge) + 40px) calc(var(--edge) + 36px);
+  display:flex; flex-direction:column; gap:44px;
 }
-.weave-title{height:336px}
-.weave-date{height:54px}
+.panel{position:relative; padding:calc(var(--frame) + 30px) calc(var(--frame) + 36px)}
+.js .panel{clip-path:inset(0 0 100% 0)}
+.gul{width:var(--gul); height:var(--gul); align-self:center; margin:-8px 0}
+.name{width:100%; height:300px; margin-bottom:10px}
+.year{width:100%; height:40px; margin:6px 0 14px}
 
-.label{
-  position:relative;
-  background-color:var(--news);
-  background-image:radial-gradient(rgba(30,28,27,.07) .8px, transparent 1.1px);
-  background-size:4px 4px;
-  border:2px solid var(--ink);
-  padding:28px 30px 26px;
-  box-shadow:6px 6px 0 rgba(20,14,12,.35);
-  transform:rotate(var(--tilt,0deg));
-}
-.label::before{
-  content:""; position:absolute; inset:6px;
-  border:1.5px dashed rgba(30,28,27,.42); pointer-events:none;
-}
-.js .label{
-  opacity:0;
-  transform:translateY(-12px) rotate(calc(var(--tilt,0deg) + 2.5deg)) scale(.97);
-  transition:opacity .45s, transform .7s cubic-bezier(.2,.8,.2,1);
-}
-.js .label.sewn{opacity:1; transform:rotate(var(--tilt,0deg))}
-
-.kicker,.status,.fig figcaption,.count,.tags a,.tie{font-family:var(--f-label)}
-.kicker{margin:0 0 14px; font-size:14px; line-height:1.45}
+.kicker,.contents,.count,.tags a,.tie{font-family:var(--f-label)}
+.kicker{margin:0 0 10px; font-size:14px; line-height:1.45; color:var(--madder-dark)}
 h1,h2,h3{font-family:var(--f-title); font-weight:400; margin:0}
-h1{font-size:clamp(34px,5vw,56px); line-height:1.04; margin-bottom:18px}
-h2{font-size:clamp(27px,3.2vw,34px); line-height:1.1; margin-bottom:6px}
-h3{font-size:24px; line-height:1.15; margin-bottom:4px}
-.label p{margin:0 0 12px}
-.label p:last-child{margin-bottom:0}
-.status{font-size:14px; margin-bottom:12px !important}
-.links{display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:16px !important; font-weight:600}
-.links a{text-decoration-thickness:2px; text-underline-offset:4px}
-.links a:hover{color:#8f1f19}
+h1{font-size:clamp(26px,3.3vw,38px); line-height:1.12; margin:6px 0 14px}
+h2{font-size:clamp(26px,3vw,34px); line-height:1.1; margin-bottom:4px}
+h3{font-size:22px; line-height:1.2; margin-bottom:6px}
+.panel p{margin:0 0 12px}
+.panel p:last-child{margin-bottom:0}
+.status{font:400 14px/1.45 var(--f-label); margin-bottom:12px !important}
+.links{display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; margin-top:18px !important; font-weight:600}
+.links a{text-decoration-thickness:2px; text-underline-offset:4px; text-decoration-color:var(--madder)}
+.links a:hover{color:var(--madder-dark)}
 .email{
-  display:inline-block; padding:10px 18px; background:var(--red); color:var(--paper);
-  text-decoration:none; border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink);
+  display:inline-block; padding:9px 18px; background:var(--madder); color:var(--ivory);
+  text-decoration:none !important; border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink);
 }
-.email:hover{color:var(--paper) !important; background:#a32a23}
+.email:hover{color:var(--ivory) !important; background:var(--madder-dark)}
 
-.notice{align-self:center; max-width:560px; text-align:center; padding:26px 34px}
-.notice p{font-family:var(--f-title); font-size:23px; line-height:1.25}
+.contents{
+  margin-top:26px !important; padding-top:16px; border-top:2px solid rgba(28,29,38,.25);
+  display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14px;
+}
+.contents span{color:var(--madder-dark)}
+.contents a{text-underline-offset:3px}
 
-.piece{display:grid; grid-template-columns:minmax(0,360px) minmax(0,1fr); gap:44px; align-items:center}
-.piece.flip .fig{order:2}
-.fig{margin:0; display:flex; flex-direction:column; align-items:center; gap:16px}
-.medallion{width:100%; aspect-ratio:1}
-.fig figcaption.label{padding:8px 14px; font-size:13px; line-height:1.3; box-shadow:3px 3px 0 rgba(20,14,12,.35)}
-.fig figcaption.label::before{inset:3px}
+.work.tall{display:grid; grid-template-columns:auto minmax(0,1fr); gap:40px; align-items:center}
+.pics{display:flex; gap:16px; justify-content:center}
+.pic{position:relative; margin:0; aspect-ratio:var(--ar)}
+.pic.phone{width:140px}
+.pic.poster{width:220px}
+.pic.wide{width:100%; margin-bottom:30px}
+.pic img{position:absolute; left:0; top:0; width:100%; height:100%; display:block; object-fit:contain}
+.js .pic img{opacity:0; transition:opacity 1.3s ease .15s}
+.js .pic.developed img{opacity:1}
+.pic a{display:block; position:absolute; inset:0; z-index:2}
 
-.minor ul{margin:10px 0 0; padding:0; list-style:none}
-.minor li{padding:10px 0; border-top:1.5px solid rgba(30,28,27,.35)}
+.minor ul{margin:8px 0 0; padding:0; list-style:none}
+.minor li{padding:12px 0; border-top:2px solid rgba(28,29,38,.18)}
 .minor li:first-child{border-top:0}
 .minor strong{font-family:var(--f-title); font-weight:400; font-size:20px}
 
 .colophon{text-align:center}
 .colophon .links{justify-content:center}
-.finish{margin-top:22px !important; padding-top:18px; border-top:1.5px solid rgba(30,28,27,.35); visibility:hidden}
+.finish{margin-top:22px !important; padding-top:18px; border-top:2px solid rgba(28,29,38,.18); visibility:hidden}
 .done .finish{visibility:visible}
 .tie{
-  font:700 13px var(--f-label); background:var(--paper); color:var(--ink);
+  font:700 13px var(--f-label); background:var(--ivory); color:var(--ink);
   border:2px solid var(--ink); padding:8px 14px; cursor:pointer; box-shadow:3px 3px 0 var(--ink);
 }
-.tie:hover{background:var(--turmeric)}
+.tie:hover{background:var(--saffron)}
 
 /* ---------- fixed tags ---------- */
 .tags{position:fixed; top:14px; right:14px; z-index:20; display:flex; gap:8px}
 .tags a,.count{
-  background:var(--news); border:2px solid var(--ink); box-shadow:3px 3px 0 rgba(20,14,12,.35);
+  background:var(--ivory); border:2px solid var(--ink); box-shadow:3px 3px 0 rgba(28,29,38,.35);
   font-size:13px; padding:6px 10px; text-decoration:none;
 }
-.tags a:hover{background:var(--turmeric)}
+.tags a:hover{background:var(--saffron)}
 .count{
   position:fixed; left:14px; bottom:14px; z-index:20; margin:0;
   display:flex; align-items:center; gap:12px; max-width:calc(100% - 28px);
 }
-.count .tie{padding:4px 10px; font-size:12px; box-shadow:none}
+.count .tie{padding:3px 9px; font-size:12px; box-shadow:none; white-space:nowrap}
 .done ~ .count .tie, .count .tie[hidden]{display:none}
-.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.count{transition:opacity .8s}
+.done ~ .count{opacity:0; transition:opacity 1s 2.5s; pointer-events:none}
 
 @media (max-width:1000px){
-  .piece{grid-template-columns:1fr; gap:22px}
-  .piece.flip .fig{order:0}
-  .medallion{width:min(100%,320px)}
+  .work.tall{grid-template-columns:1fr; gap:26px}
 }
 @media (max-width:719px){
-  body{font-size:16px}
-  .floor{padding:76px 12px 150px}
-  .field{padding:calc(var(--edge) + 22px) calc(var(--edge) + 8px); gap:48px}
-  .field > .label, .piece > .label{margin-inline:calc(8px - var(--edge))}
-  .label{padding:24px 20px 22px}
-  .notice p{font-size:20px}
+  body{font-size:16px; line-height:1.55}
+  .floor{padding:64px 0 120px}
+  .rug{box-shadow:none}
+  .field{padding:calc(var(--edge) + 18px) calc(var(--edge) + 6px); gap:30px}
+  .panel{padding:calc(var(--frame) + 18px) calc(var(--frame) + 14px)}
+  .gul{margin:-4px 0}
+  .pics{gap:12px}
+  .pic.phone{width:calc(50% - 6px); max-width:150px}
+  .pic.poster{width:min(100%,200px)}
+  .pic.wide{margin-bottom:20px}
+  .links{gap:10px 18px}
   .count{font-size:11px; left:8px; bottom:8px; padding:5px 8px}
   .tags{top:8px; right:8px}
   .tags a{font-size:12px; padding:5px 8px}
 }
 @media (prefers-reduced-motion:reduce){
-  .js .label{transition:none}
+  .js .pic img{transition:none}
   .loom{display:none}
 }
 </style>
@@ -256,14 +240,14 @@ h3{font-size:24px; line-height:1.15; margin-bottom:4px}
   </div>
 
   <div class="field" id="field">
-    <div class="weave-title" id="weave-title" data-weave="title" aria-hidden="true"></div>
 
-    <section class="label intro">
-      <p class="kicker">Rug Nº <span data-rug-no>—</span>, <span data-ground>indigo</span> ground. Knotted for you on <span data-today>this day</span>.</p>
-      <h1>I'm Devank. I build whole products.</h1>
+    <section class="panel hero" data-weave="panel">
+      <div class="name" id="name" data-weave="name" aria-hidden="true"></div>
+      <p class="kicker">A rug in the Anatolian manner, knotted row by row while you read.</p>
+      <h1>I'm Devank Nassa. I build whole products.</h1>
       <p>
         I was a frontend developer for four years. Since the start of 2026 I've built my own
-        projects: an iPhone app, a portfolio review tool, a 3D shop page and a daily chemistry
+        products: an iPhone app, a portfolio review tool, a 3D shop page and a daily chemistry
         game. I'm looking for product engineering work, remote or hybrid from Delhi.
       </p>
       <p class="links">
@@ -272,16 +256,31 @@ h3{font-size:24px; line-height:1.15; margin-bottom:4px}
         <a href="https://www.linkedin.com/in/devank-nassa">LinkedIn</a>
         <a href="plain.html">The plain version</a>
       </p>
+      <nav class="contents" aria-label="Work on this page">
+        <span>Woven below:</span>
+        <a href="#instant-playlist">Instant Playlist</a>
+        <a href="#saanjh">Saanjh bundle builder</a>
+        <a href="#kosh">Kosh</a>
+        <a href="#chemistry">Chemistry Game</a>
+        <a href="#lottery">The Lottery</a>
+        <a href="#ai-class">Work with me</a>
+      </nav>
     </section>
 
-    <div class="label notice"><p>This rug is knotted once, for whoever is reading it.</p></div>
-
-    <article class="piece">
-      <figure class="fig">
-        <div class="medallion" data-weave="medallion" data-motif="faders" aria-hidden="true"></div>
-        <figcaption class="label">fig. 1, three faders. <span data-knots>—</span> knots.</figcaption>
-      </figure>
-      <div class="label">
+    <div class="gul" data-weave="gul" data-motif="faders" aria-hidden="true"></div>
+    <article class="panel work tall" id="instant-playlist" data-weave="panel">
+      <div class="pics">
+        <figure class="pic phone" data-weave="pic" style="--ar:836/1744">
+          <img src="instant-playlist/guide/img/mix.png" width="836" height="1744" loading="lazy"
+               alt="Instant Playlist's Mix screen: faders set to road trip only, upbeat and family any, explicit no, with 3 songs matching">
+        </figure>
+        <figure class="pic phone" data-weave="pic" style="--ar:836/1744">
+          <img src="instant-playlist/guide/img/library.png" width="836" height="1744" loading="lazy"
+               alt="Instant Playlist's Library screen: a numbered list of songs with their tags">
+        </figure>
+      </div>
+      <div>
+        <p class="kicker">i. The medallion above: three faders, <span data-knots>—</span> knots.</p>
         <h2>Instant Playlist</h2>
         <p class="status">Live on the App Store since November 2026</p>
         <p>
@@ -298,52 +297,57 @@ h3{font-size:24px; line-height:1.15; margin-bottom:4px}
       </div>
     </article>
 
-    <article class="piece flip">
-      <figure class="fig">
-        <div class="medallion" data-weave="medallion" data-motif="bed" aria-hidden="true"></div>
-        <figcaption class="label">fig. 2, one made bed. <span data-knots>—</span> knots.</figcaption>
+    <div class="gul" data-weave="gul" data-motif="bed" aria-hidden="true"></div>
+    <article class="panel work" id="saanjh" data-weave="panel">
+      <figure class="pic wide framed" data-weave="pic" style="--ar:1360/812">
+        <a href="saanjh/" tabindex="-1" aria-hidden="true"></a>
+        <img src="img/saanjh-builder.jpg" width="1360" height="812" loading="lazy"
+             alt="Bundle builder: a bed with petrol sheets and a blue duvet in a room at dusk, beside colour swatches for sheet sets">
       </figure>
-      <div class="label">
-        <h2>Saanjh Homes bundle builder</h2>
-        <p class="status">Concept for a bedding brand, December 2026</p>
-        <p>
-          A rebuild of the Build Your Bundle page for Saanjh Homes, a cotton bedding brand. Pick
-          a sheet set and a duvet cover and see them on their bed in a room, in morning light,
-          at dusk and at night. Prices and stock load live from their Shopify store, and
-          checkout opens their real cart. Plain JavaScript and three.js.
-        </p>
-        <p class="links"><a href="saanjh/">Make a bed</a></p>
-      </div>
+      <p class="kicker">ii. The medallion above: one made bed, <span data-knots>—</span> knots.</p>
+      <h2>Saanjh Homes bundle builder</h2>
+      <p class="status">Concept for a bedding brand, December 2026</p>
+      <p>
+        A rebuild of the Build Your Bundle page for Saanjh Homes, a cotton bedding brand. Pick a
+        sheet set and a duvet cover and see them on their bed in a room, in morning light, at
+        dusk and at night. Prices and stock load live from their Shopify store, and checkout
+        opens their real cart. Plain JavaScript and three.js.
+      </p>
+      <p class="links"><a href="saanjh/">Make a bed</a></p>
     </article>
 
-    <article class="piece">
-      <figure class="fig">
-        <div class="medallion" data-weave="medallion" data-motif="chest" aria-hidden="true"></div>
-        <figcaption class="label">fig. 3, a kosh, or treasury. <span data-knots>—</span> knots.</figcaption>
+    <div class="gul" data-weave="gul" data-motif="chest" aria-hidden="true"></div>
+    <article class="panel work" id="kosh" data-weave="panel">
+      <figure class="pic wide framed" data-weave="pic" style="--ar:1360/640">
+        <img src="img/kosh-morning-review.jpg" width="1360" height="640" loading="lazy"
+             alt="Kosh morning review screen with total value, client moves and a list of sample what-if events">
       </figure>
-      <div class="label">
-        <h2>Kosh</h2>
-        <p class="status">Independent work. Showcase MVP with a one-click installer, not in production</p>
-        <p>
-          A portfolio review tool for an independent mutual fund distributor. It shows each
-          client's holdings, what market moves and news do to them, and the tax effect of a
-          change before it's made. It imports CAS statements and stores daily AMFI and NSE
-          prices. FastAPI, SQLite and React.
-        </p>
-        <p class="links">
-          <a href="https://github.com/DevankNassa/kosh/releases/latest">Download it</a>
-          <a href="kosh.html">Read more</a>
-          <a href="https://github.com/DevankNassa/kosh">See the code</a>
-        </p>
-      </div>
+      <p class="kicker">iii. The medallion above: a kosh, or treasury, <span data-knots>—</span> knots. Sample clients in the picture, not real data.</p>
+      <h2>Kosh</h2>
+      <p class="status">Independent work. Showcase MVP with a one-click installer, not in production</p>
+      <p>
+        A portfolio review tool for an independent mutual fund distributor. It shows each
+        client's holdings, what market moves and news do to them, and the tax effect of a change
+        before it's made. It imports CAS statements and stores daily AMFI and NSE prices.
+        FastAPI, SQLite and React.
+      </p>
+      <p class="links">
+        <a href="https://github.com/DevankNassa/kosh/releases/latest">Download it</a>
+        <a href="kosh.html">Read more</a>
+        <a href="https://github.com/DevankNassa/kosh">See the code</a>
+      </p>
     </article>
 
-    <article class="piece flip">
-      <figure class="fig">
-        <div class="medallion" data-weave="medallion" data-motif="flask" aria-hidden="true"></div>
-        <figcaption class="label">fig. 4, a flask with an unknown salt. <span data-knots>—</span> knots.</figcaption>
-      </figure>
-      <div class="label">
+    <div class="gul" data-weave="gul" data-motif="flask" aria-hidden="true"></div>
+    <article class="panel work tall" id="chemistry" data-weave="panel">
+      <div class="pics">
+        <figure class="pic poster" data-weave="pic" style="--ar:540/960">
+          <img src="img/saltdle-poster.jpg" width="540" height="960" loading="lazy"
+               alt="Saltdle poster: Want to test your salt analysis? Free, no login, CBSE Class 12 practical">
+        </figure>
+      </div>
+      <div>
+        <p class="kicker">iv. The medallion above: a flask with an unknown salt, <span data-knots>—</span> knots.</p>
         <h2>Chemistry Game</h2>
         <p class="status">Playable prototype</p>
         <p>
@@ -359,25 +363,37 @@ h3{font-size:24px; line-height:1.15; margin-bottom:4px}
       </div>
     </article>
 
-    <article class="piece">
-      <figure class="fig">
-        <div class="medallion" data-weave="medallion" data-motif="ball" aria-hidden="true"></div>
-        <figcaption class="label">fig. 5, ball number seven. <span data-knots>—</span> knots.</figcaption>
+    <div class="gul" data-weave="gul" data-motif="ball" aria-hidden="true"></div>
+    <article class="panel work" id="lottery" data-weave="panel">
+      <figure class="pic wide framed" data-weave="pic" style="--ar:1178/640">
+        <img src="img/lottery-job-hunt.jpg" width="1178" height="640" loading="lazy"
+             alt="The Job Hunt machine: a tree of application outcomes, from applications sent to interview, offer and hired">
       </figure>
-      <div class="label">
-        <h2>The Lottery</h2>
-        <p class="status">Playable</p>
-        <p>
-          Eight machines that show odds you were never going to beat: loot boxes, slots,
-          Powerball, booster packs, the silicon lottery inside a CPU, and a job hunt where every
-          application is a ticket. Where real odds are published, the machines use them. Plain
-          HTML, CSS and JavaScript, with d3 for the globe.
-        </p>
-        <p class="links"><a href="lottery/">Play the lottery</a></p>
-      </div>
+      <p class="kicker">v. The medallion above: ball number seven, <span data-knots>—</span> knots.</p>
+      <h2>The Lottery</h2>
+      <p class="status">Playable</p>
+      <p>
+        Eight machines that show odds you were never going to beat: loot boxes, slots, Powerball,
+        booster packs, the silicon lottery inside a CPU, and a job hunt where every application
+        is a ticket. Where real odds are published, the machines use them. Plain HTML, CSS and
+        JavaScript, with d3 for the globe.
+      </p>
+      <p class="links"><a href="lottery/">Play the lottery</a></p>
     </article>
 
-    <section class="label minor">
+    <div class="gul" data-weave="gul" data-motif="bulb" aria-hidden="true"></div>
+    <article class="panel work" id="ai-class" data-weave="panel">
+      <p class="kicker">vi. The medallion above: a bulb, switched on, <span data-knots>—</span> knots.</p>
+      <h2>Work with me: AI for your business</h2>
+      <p class="status">A hands-on class and one week of setup, for small businesses in India</p>
+      <p>
+        I set AI up for 2–3 jobs your team does every day, then teach you and your staff to use
+        it on your own work, in Hindi or English. In person in Delhi NCR, or on a video call.
+      </p>
+      <p class="links"><a href="ai-class/">See how the week works</a></p>
+    </article>
+
+    <section class="panel minor" data-weave="panel">
       <p class="kicker">Also in the workshop, too small for a medallion.</p>
       <ul>
         <li><strong>mf-backend.</strong> A mutual fund NAV backend with a worker that processes queued jobs. Node.js, Fastify, Prisma, Redis and BullMQ. <a href="https://github.com/DevankNassa/mf-backend">See the code</a></li>
@@ -386,28 +402,11 @@ h3{font-size:24px; line-height:1.15; margin-bottom:4px}
       </ul>
     </section>
 
-    <article class="piece flip">
-      <figure class="fig">
-        <div class="medallion" data-weave="medallion" data-motif="bulb" aria-hidden="true"></div>
-        <figcaption class="label">fig. 6, a bulb, switched on. <span data-knots>—</span> knots.</figcaption>
-      </figure>
-      <div class="label">
-        <p class="kicker">Work with me. For small businesses in India.</p>
-        <h2>AI for your business: a hands-on class, and one week of setup</h2>
-        <p>
-          I set AI up for 2–3 jobs your team does every day, then teach you and your staff to
-          use it on your own work, in Hindi or English. In person in Delhi NCR, or on a video call.
-        </p>
-        <p class="links"><a href="ai-class/">See how the week works</a></p>
-      </div>
-    </article>
-
-    <div class="weave-date" id="weave-date" data-weave="date" aria-hidden="true"></div>
-
-    <footer class="label colophon">
-      <p class="kicker">Knotted by Devank Nassa, Delhi.</p>
+    <footer class="panel colophon" data-weave="panel">
+      <p class="kicker">Knotted by Devank Nassa in Delhi.</p>
+      <div class="year" id="year" data-weave="year" aria-hidden="true"></div>
       <h3>Want to talk about a product problem?</h3>
-      <p class="links" style="justify-content:center">
+      <p class="links">
         <a class="email" href="mailto:devanknassa@gmail.com">Email me</a>
         <a href="https://github.com/DevankNassa">GitHub</a>
         <a href="https://www.linkedin.com/in/devank-nassa">LinkedIn</a>
@@ -416,13 +415,13 @@ h3{font-size:24px; line-height:1.15; margin-bottom:4px}
       <p style="margin-top:16px">I build with AI coding tools, including Claude Code. The commit history shows where.</p>
       <div class="finish" id="finish">
         <p>This rug is finished: <span data-total>—</span> knots.</p>
-        <button class="tie" type="button" id="reknot">Knot a new one</button>
+        <button class="tie" type="button" id="reknot">Knot it again</button>
       </div>
     </footer>
   </div>
 </main>
 <p class="count" id="count" aria-hidden="true">
-  <span id="count-text">Rug Nº —</span>
+  <span id="count-text">Knotting the rug</span>
   <button class="tie" type="button" id="tie-rest" tabindex="-1">Tie the rest</button>
 </p>
 </div>
