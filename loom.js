@@ -10,6 +10,19 @@
   const countText = $('#count-text'), tieRest = $('#tie-rest');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
+  window.__loomOK = true; // the script arrived; from here on, fail() handles errors
+
+  // if anything here breaks, show the page as plain text on the bare warp instead of nothing
+  let failed = false;
+  function fail(e) {
+    if (failed) return;
+    failed = true;
+    console.error('loom:', e);
+    document.documentElement.classList.remove('js');
+    rug.classList.add('failed');
+    document.querySelectorAll('.panel').forEach((el) => (el.style.clipPath = ''));
+  }
+  const safe = (fn) => (...args) => { if (failed) return; try { return fn(...args); } catch (e) { fail(e); } };
 
   // ---------- wool ----------
   const HEX = {
@@ -471,7 +484,8 @@
   }
 
   // ---------- layout ----------
-  function layout() {
+  const layout = safe(layoutInner);
+  function layoutInner() {
     gen++;
     const frontPx = cols ? (tied / cols) * k : 0;
     const vw = document.documentElement.clientWidth;
@@ -523,7 +537,7 @@
       else if (b.type === 'pic') paintPic(b, rr);
     }
     document.querySelectorAll('[data-total]').forEach((e) => (e.textContent = fmt(total)));
-    if (Math.ceil(field.offsetHeight / k) !== rows && !layout.again) { layout.again = true; layout(); layout.again = false; return; }
+    if (Math.ceil(field.offsetHeight / k) !== rows && !layoutInner.again) { layoutInner.again = true; layoutInner(); layoutInner.again = false; return; }
 
     panels = [...field.querySelectorAll('.panel')].map((el) => {
       const b = el.getBoundingClientRect();
@@ -556,6 +570,11 @@
 
   let last = performance.now();
   function frame(now) {
+    if (failed) return;
+    try { step(now); } catch (e) { fail(e); return; }
+    requestAnimationFrame(frame);
+  }
+  function step(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     updateLive();
     if (tied < total) {
@@ -572,7 +591,6 @@
         place();
       }
     }
-    requestAnimationFrame(frame);
   }
 
   // ---------- controls ----------
@@ -585,7 +603,7 @@
     layout();
   });
 
-  addEventListener('scroll', () => { if (tiles.length) updateLive(); }, { passive: true });
+  addEventListener('scroll', safe(() => { if (tiles.length) updateLive(); }), { passive: true });
 
   let lastW = document.documentElement.clientWidth, timer = 0;
   addEventListener('resize', () => {
@@ -609,6 +627,6 @@
       clearTimeout(rt);
       rt = setTimeout(() => { const h = field.offsetHeight; if (h !== lastH) { lastH = h; layout(); lastH = field.offsetHeight; } }, 60);
     }).observe(field);
-    if (reduce) { tieRest.hidden = true; place(); } else requestAnimationFrame(frame);
+    if (reduce) { tieRest.hidden = true; safe(place)(); } else requestAnimationFrame(frame);
   });
 })();

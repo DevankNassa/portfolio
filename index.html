@@ -58,6 +58,11 @@
 }
 </script>
 
+<script>
+/* Hide the text until the rug knots it. If the rug script hasn't started in 4 s, show everything. */
+document.documentElement.classList.add('js');
+setTimeout(function () { if (!window.__loomOK) document.documentElement.classList.remove('js'); }, 4000);
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Hind:wght@400;600&family=Rozha+One&display=swap" rel="stylesheet">
@@ -120,6 +125,7 @@ a{color:inherit}
 }
 .shuttle::after{content:""; position:absolute; left:20px; right:20px; top:3px; bottom:3px; background:var(--saffron); border:1px solid var(--ink)}
 .rug.done .loom{opacity:0}
+.rug.failed .loom,.rug.failed ~ .count{display:none}
 
 /* ---------- what is woven ---------- */
 .field{
@@ -426,6 +432,6 @@ h3{font-size:22px; line-height:1.2; margin-bottom:6px}
 </p>
 </div>
 
-<script src="loom.js"></script>
+<script src="loom.js?v=3"></script>
 </body>
 </html>
