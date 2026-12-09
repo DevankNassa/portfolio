@@ -25,4 +25,5 @@ Skills shown in the projects below: React, TypeScript, JavaScript, HTML/CSS, Flu
 
 ## Optional
 
-- [Home page](https://www.devank.dev/): the same information as HTML.
+- [Home page](https://www.devank.dev/): the same information as HTML, shown as a rug that is knotted while you scroll.
+- [Plain version](https://www.devank.dev/plain.html): the same information as a plain page with screenshots and demo videos.
