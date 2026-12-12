@@ -13,7 +13,11 @@ import re
 
 HERE = pathlib.Path(__file__).resolve().parent
 SRC = HERE / "src"
-BLOBS = {"fe819e4661d1d23d3fc74b809c6c07f3": "img/mix.png"}
+BLOBS = {
+    "fe819e4661d1d23d3fc74b809c6c07f3": "img/mix.png",
+    "72cd5c98e56b4fb6e474716d741044f3": "img/qr-github.png",
+    "cc3cf5e8e537a1357e00667683aafc18": "img/qr-appstore.png",
+}
 
 deck = json.loads((SRC / "deck.json").read_text())
 css = (SRC / "deck.css").read_text()

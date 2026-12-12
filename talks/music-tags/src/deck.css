@@ -53,3 +53,10 @@ section p{margin:0;}
 .rise{animation:rise .5s ease-out both;}
 .d1{animation-delay:.15s;}.d2{animation-delay:.3s;}.d3{animation-delay:.45s;}
 @keyframes rise{from{opacity:0;transform:translateY(16px);}}
+.finds{display:flex;gap:48px;margin-top:48px;}
+.find{flex:1;background:var(--surface);border-radius:24px;padding:40px;display:flex;flex-direction:column;}
+.find img{width:340px;height:340px;object-fit:contain;border-radius:12px;}
+.find h3{font-size:40px;font-weight:700;margin:28px 0 8px 0;}
+.find-url{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;color:var(--accent);font-weight:700;}
+.find-search{font-size:30px;line-height:1.4;color:var(--soft);margin-top:12px;}
+.find-search b{color:var(--ink);}
