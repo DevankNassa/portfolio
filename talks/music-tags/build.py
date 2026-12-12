@@ -18,6 +18,7 @@ BLOBS = {
     "72cd5c98e56b4fb6e474716d741044f3": "img/qr-github.png",
     "cc3cf5e8e537a1357e00667683aafc18": "img/qr-appstore.png",
     "1f11dbf9a8e6ea4bd4d0c4271f4ad115": "img/app-icon.png",
+    "6527b2fc4e5ee1d1967f1c1df52a8f96": "img/mix-demo.webp",
 }
 
 deck = json.loads((SRC / "deck.json").read_text())
@@ -71,6 +72,7 @@ const stage=document.getElementById('stage');
 let i=Math.min(Math.max(parseInt(location.hash.slice(1))||1,1),slides.length)-1;
 function fit(){{const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${{k}})`;}}
 function show(n){{i=Math.min(Math.max(n,0),slides.length-1);slides.forEach((s,j)=>s.classList.toggle('on',j===i));
+slides[i].querySelectorAll('img[src$=".webp"]').forEach(im=>{{const u=im.getAttribute('src');im.src='';im.src=u;}});
 document.getElementById('count').textContent=`${{i+1}} / ${{slides.length}}`;
 document.getElementById('live').textContent=slides[i].getAttribute('aria-label');history.replaceState(null,'','#'+(i+1));}}
 function frags(n){{return [...slides[n].querySelectorAll('.fragment')];}}
