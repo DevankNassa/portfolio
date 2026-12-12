@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tags inside your music files · Devank Nassa</title>
-<meta name="description" content="Slides for a PyDelhi lightning talk: labels inside your music files, read and written with mutagen, added by yt-dlp and synced with Syncthing.">
+<meta name="description" content="Slides for a PyDelhi lightning talk: labels inside your music files, added by yt-dlp, synced with Syncthing and turned into playlists with set logic.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400..700&amp;display=swap">
@@ -178,12 +178,12 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 </head>
 <body>
 <main id="stage">
-<section aria-roledescription="slide" aria-label="Slide 1 of 11" id="cover" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 1 of 10" id="cover" data-transition="fade">
 <p class="eyebrow">PyDelhi lightning talk · 5 minutes</p>
 <div class="top">
 <div class="top-text">
 <h1 class="rise">Tags that live inside your music files</h1>
-<p class="lead rise d1" style="margin-top:44px">yt-dlp, mutagen and Syncthing: label a song once, and the label goes everywhere the file goes.</p>
+<p class="lead rise d1" style="margin-top:44px">yt-dlp and Syncthing: label a song once, and the label goes everywhere the file goes.</p>
 </div>
 <div class="file rise d2" aria-label="A song file with its details: title Sunroof Down, artist The Long Drive, genre road trip;sing-along">
 <p class="file-name">Sunroof Down.opus</p>
@@ -195,9 +195,9 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <div class="spacer"></div>
 <p class="byline">Devank Nassa</p>
 <p class="byline-sub">github.com/DevankNassa</p>
-<aside>About 15 seconds. Hi everyone, I’m Devank. Five minutes on one idea: put your own labels inside your music files, like the genre line on the right, then let Python tools and Syncthing do the rest.</aside>
+<aside>About 15 seconds. Hi everyone, I’m Devank. Five minutes on one idea: put your own labels inside your music files, like the genre line on the right, then let yt-dlp and Syncthing do the rest.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 2 of 11" id="problem" class="statement" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 2 of 10" id="problem" class="statement" data-transition="fade">
 <h2 class="rise">A playlist is a guess you made last month.</h2>
 <div class="want rise d1">
 <div class="plist" aria-label="A playlist called Road trip mix, made last month, with four songs. One of them, Last Rep, is explicit.">
@@ -216,7 +216,7 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 </div>
 <aside>About 25 seconds. Quick show of hands: who has a playlist they never play any more? Here’s my road trip mix from last month. Today my parents are in the car, and there’s an explicit song sitting in the middle of it. What I actually want is three rules: only road trip, any sing-along, no explicit. So instead of making playlists, I label songs once and ask for a mix.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 3 of 11" id="files" class="paper" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 3 of 10" id="files" class="paper" data-transition="fade">
 <p class="eyebrow">The idea</p>
 <h2 class="rise">Put the labels in the file itself</h2>
 <div class="anatomy rise d1" aria-label="Diagram of song.mp3: a tag block at the start holding title, artist and genre, followed by the audio">
@@ -234,39 +234,7 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 </div>
 <aside>About 35 seconds. Every music file has a small block of details before the audio: title, artist, genre. I use the genre field for my own labels, separated by semicolons. Here ffprobe reads them straight out of an MP3. No database, so copying or syncing the file carries the labels with it. One catch for Opus files: ffprobe shows the same tags under stream_tags instead of format_tags.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 4 of 11" id="python" data-transition="fade">
-<p class="eyebrow">Python</p>
-<h2 class="rise">Read and write them with mutagen</h2>
-<div class="split" style="margin-top:48px;gap:64px">
-<div class="split-text">
-<div class="code code-sm rise d1" style="margin-top:0">from mutagen import File<br><br>song = File("song.opus", easy=True)<br>tags = set(song["genre"][0].split(";"))<br>song["genre"] = ";".join(tags | {"late night"})<br>song.save()</div>
-<p class="note rise d2"><b>easy=True</b> gives the same keys for MP3, FLAC, Opus and M4A.</p>
-</div>
-<div class="steps rise d2" aria-label="What happens to the genre text: the string road trip;sing-along is split into a set, late night is added with a union, and the set is joined back into one string">
-<p class="step">"road trip;sing-along"</p>
-<p class="step-op">↓ split(";") → set</p>
-<p class="step">{"road trip", "sing-along"}</p>
-<p class="step-op">↓ | {"late night"}</p>
-<p class="step">{"road trip", "sing-along", "late night"}</p>
-<p class="step-op">↓ ";".join → save()</p>
-<p class="step step-last">"late night;road trip;sing-along"</p>
-</div>
-</div>
-<aside>About 35 seconds. mutagen is a pure Python library for audio metadata, pip install mutagen. Open the file with easy equals True and you get a dictionary-like object with the same keys across formats. On the right is what happens to the text: split on semicolons into a set, add a label with a union, join it back and save. Sets have no order, so the labels may come back in a different order. Trade-off: whatever genre was there before becomes a label too.</aside>
-</section>
-<section aria-roledescription="slide" aria-label="Slide 5 of 11" id="mix" data-transition="fade">
-<div class="split">
-<div class="split-text">
-<p class="eyebrow">Example: a player that reads them</p>
-<h2 class="rise">Picking songs is set logic</h2>
-<div class="code code-sm rise d1">def plays(tags, only, any_, never):<br>&nbsp;&nbsp;&nbsp;&nbsp;return (only &lt;= tags<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and (not any_ or any_ &amp; tags)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and not never &amp; tags)</div>
-<p class="note rise d2"><b>Only:</b> must have it. <b>Any:</b> at least one of these. <b>No:</b> never.</p>
-</div>
-<img class="shot rise d1" src="img/mix.png" alt="Mix screen of the Instant Playlist app: road trip set to Only, sing-along to Any, explicit to No. The app reads it back as: Play songs tagged road trip and any of sing-along but never explicit. 3 songs match." style="width:578px">
-</div>
-<aside>About 40 seconds. Once labels are sets, picking songs is three set operations. Only: the song’s tags must include every Only label, that’s subset. Any: at least one overlap. No: no overlap. On the right is the player I built around this, Instant Playlist. Each switch has three positions and it reads the rule back in plain English: road trip, any sing-along, never explicit. The app is in Flutter, but the logic is exactly these three lines.</aside>
-</section>
-<section aria-roledescription="slide" aria-label="Slide 6 of 11" id="pipeline" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 4 of 10" id="pipeline" data-transition="fade">
 <p class="eyebrow">Bring your own files</p>
 <h2 class="rise">My music pipeline</h2>
 <div class="flow rise d1">
@@ -282,7 +250,7 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <div class="types rise d3"><span class="types-label">Formats:</span><span class="chip">mp3</span><span class="chip">flac</span><span class="chip">m4a</span><span class="chip">aac</span><span class="chip">ogg</span><span class="chip">opus</span><span class="chip">wav</span></div>
 <aside>About 30 seconds. Where do the files come from? Ripped CDs, Bandcamp downloads, or yt-dlp, which is also a Python program. Mine drops songs into one folder, Syncthing copies that folder to my phone, and the player on both ends reads the labels. Because labels live in the files, a label added on the phone syncs back to the laptop. The player handles MP3, FLAC, M4A, AAC, OGG, Opus and WAV.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 7 of 11" id="ytdlp" class="paper" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 5 of 10" id="ytdlp" class="paper" data-transition="fade">
 <p class="eyebrow">yt-dlp, a Python tool</p>
 <h2 class="rise">A playlist name becomes a tag</h2>
 <div class="code code-sm rise d1"><span class="prompt">$</span> yt-dlp -x --embed-metadata \<br>&nbsp;&nbsp;--parse-metadata "playlist_title:%(genre)s" \<br>&nbsp;&nbsp;-o "~/Music/Sync/%(title)s.%(ext)s" \<br>&nbsp;&nbsp;"&lt;playlist URL&gt;"</div>
@@ -294,7 +262,7 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <p class="note rise d3"><b>Only download what you have the right to:</b> your own uploads, Creative Commons, artists who allow it.</p>
 <aside>About 40 seconds. yt-dlp is written in Python, and --parse-metadata copies one field into another. Here it copies the playlist title into genre, so every song from a playlist called road trip lands already labelled, as in the picture. Minus x keeps only the audio, usually Opus, without re-encoding. And the honest bit: YouTube’s terms don’t allow downloading most videos, so use this for music you have the right to keep.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 8 of 11" id="syncthing" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 6 of 10" id="syncthing" data-transition="fade">
 <p class="eyebrow">Syncthing</p>
 <h2 class="rise">The file carries the tags</h2>
 <div class="sync-map rise d1" aria-label="Diagram: the laptop and the phone each hold the same synced music folder; Syncthing copies files between them directly, with no cloud. The same song file with its tags appears on both.">
@@ -313,19 +281,31 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 </div>
 <aside>About 35 seconds. Syncthing copies the folder directly between my laptop and phone, no cloud, and it only sees files, which is exactly why labels in the file work. When you open the player it rescans, so songs that arrived in the background show up. On Android, files Syncthing created can’t be written by path, so the player writes through the folder permission you granted. One catch, at the bottom: label the same song on two devices before they sync and Syncthing keeps both, renaming one to sync-conflict with the date and a device ID. So label on one device at a time.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 9 of 11" id="try" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 7 of 10" id="mix" data-transition="fade">
+<div class="split">
+<div class="split-text">
+<p class="eyebrow">Making the playlist</p>
+<h2 class="rise">Picking songs is set logic</h2>
+<div class="code code-sm rise d1">def plays(tags, only, any_, never):<br>&nbsp;&nbsp;&nbsp;&nbsp;return (only &lt;= tags<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and (not any_ or any_ &amp; tags)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and not never &amp; tags)</div>
+<p class="note rise d2"><b>Only:</b> must have it. <b>Any:</b> at least one of these. <b>No:</b> never.</p>
+</div>
+<img class="shot rise d1" src="img/mix.png" alt="Mix screen of the Instant Playlist app: road trip set to Only, sing-along to Any, explicit to No. The app reads it back as: Play songs tagged road trip and any of sing-along but never explicit. 3 songs match." style="width:578px">
+</div>
+<aside>About 40 seconds. Now the payoff: making the playlist. Split the genre field on semicolons and each song’s labels are a Python set, so picking songs is three set operations. Only: the song’s tags must include every Only label, that’s subset. Any: at least one overlap. No: no overlap. On the right is the player I built around this, Instant Playlist. Each switch has three positions and it reads the rule back in plain English: road trip, any sing-along, never explicit. The app is in Flutter, but the logic is exactly these three lines.</aside>
+</section>
+<section aria-roledescription="slide" aria-label="Slide 8 of 10" id="try" data-transition="fade">
 <p class="eyebrow">Take home</p>
 <h2 class="rise">Try it on your own files</h2>
 <div class="tiles rise d1">
 <div class="tile"><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Tag icon"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><p class="tile-text">Labels in genre travel with the file</p></div>
-<div class="tile"><p class="tile-glyph" aria-label="Python set braces">{ }</p><p class="tile-text">mutagen turns them into a Python set</p></div>
+<div class="tile"><p class="tile-glyph" aria-label="Python set braces">{ }</p><p class="tile-text">Only, Any, No: three set operations</p></div>
 <div class="tile"><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Download icon"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><p class="tile-text">yt-dlp labels songs as they download</p></div>
 <div class="tile"><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Sync icon"><path d="M20 12a8 8 0 0 1-14 5"/><path d="M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4"/><path d="M6 21v-4h4"/></svg><p class="tile-text">Syncthing moves them. Tag on one device at a time</p></div>
 </div>
-<p class="links rise d2" style="margin-top:40px"><b>Docs:</b> mutagen.readthedocs.io · github.com/yt-dlp/yt-dlp · syncthing.net</p>
-<aside>About 20 seconds. Four things to take home: labels in the genre field travel with the file; mutagen turns them into a Python set; yt-dlp can label songs as they download; Syncthing moves files and labels, just tag on one device at a time.</aside>
+<p class="links rise d2" style="margin-top:40px"><b>Docs:</b> github.com/yt-dlp/yt-dlp · syncthing.net</p>
+<aside>About 20 seconds. Four things to take home: labels in the genre field travel with the file; picking songs is three set operations, Only, Any and No; yt-dlp can label songs as they download; Syncthing moves files and labels, just tag on one device at a time.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 10 of 11" id="next" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 9 of 10" id="next" data-transition="fade">
 <div class="head">
 <img class="app-icon" src="img/app-icon.png" alt="Instant Playlist app icon: a pale green record with a cream tag on an orange background">
 <div class="head-text"><p class="eyebrow">Planned, not built yet</p><h2 class="rise">What’s next for the player</h2></div>
@@ -354,7 +334,7 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 </div>
 <aside>About 25 seconds. Where this goes next. None of this is built yet. Suggested tags: Apple’s on-device AI can analyse tempo, energy and vocals, and suggest labels like calm or instrumental. It only suggests; nothing is written to your file until you accept. Ask for a mix: type what you want in plain words and the app sets the switches, so you can see and change what it picked. Siri and Shortcuts: say it out loud. And on Linux, MPRIS media keys, which is where I’d love help. I’m looking for your suggestions: what would you tag, and what should it do next?</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 11 of 11" id="links" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 10 of 10" id="links" data-transition="fade">
 <p class="eyebrow">Find it</p>
 <h2 class="rise">Scan, or search for it</h2>
 <div class="finds rise d1">

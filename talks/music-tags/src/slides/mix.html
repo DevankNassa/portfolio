@@ -1,12 +1,12 @@
 <section id="mix" data-transition="fade">
 <div class="split">
 <div class="split-text">
-<p class="eyebrow">Example: a player that reads them</p>
+<p class="eyebrow">Making the playlist</p>
 <h2 class="rise">Picking songs is set logic</h2>
 <div class="code code-sm rise d1">def plays(tags, only, any_, never):<br>&nbsp;&nbsp;&nbsp;&nbsp;return (only &lt;= tags<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and (not any_ or any_ &amp; tags)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and not never &amp; tags)</div>
 <p class="note rise d2"><b>Only:</b> must have it. <b>Any:</b> at least one of these. <b>No:</b> never.</p>
 </div>
 <img class="shot rise d1" src="/_blob/fe819e4661d1d23d3fc74b809c6c07f3" alt="Mix screen of the Instant Playlist app: road trip set to Only, sing-along to Any, explicit to No. The app reads it back as: Play songs tagged road trip and any of sing-along but never explicit. 3 songs match." style="width:578px">
 </div>
-<aside>About 40 seconds. Once labels are sets, picking songs is three set operations. Only: the song’s tags must include every Only label, that’s subset. Any: at least one overlap. No: no overlap. On the right is the player I built around this, Instant Playlist. Each switch has three positions and it reads the rule back in plain English: road trip, any sing-along, never explicit. The app is in Flutter, but the logic is exactly these three lines.</aside>
+<aside>About 40 seconds. Now the payoff: making the playlist. Split the genre field on semicolons and each song’s labels are a Python set, so picking songs is three set operations. Only: the song’s tags must include every Only label, that’s subset. Any: at least one overlap. No: no overlap. On the right is the player I built around this, Instant Playlist. Each switch has three positions and it reads the rule back in plain English: road trip, any sing-along, never explicit. The app is in Flutter, but the logic is exactly these three lines.</aside>
 </section>

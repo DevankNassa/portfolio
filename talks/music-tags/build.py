@@ -44,7 +44,7 @@ page = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(deck["title"])} · Devank Nassa</title>
-<meta name="description" content="Slides for a PyDelhi lightning talk: labels inside your music files, read and written with mutagen, added by yt-dlp and synced with Syncthing.">
+<meta name="description" content="Slides for a PyDelhi lightning talk: labels inside your music files, added by yt-dlp, synced with Syncthing and turned into playlists with set logic.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {fonts}<style>
