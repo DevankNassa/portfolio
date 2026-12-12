@@ -1,0 +1,8 @@
+<section id="ytdlp" class="paper" data-transition="fade">
+<p class="eyebrow">yt-dlp, a Python tool</p>
+<h2 class="rise">A playlist name becomes a tag</h2>
+<div class="code rise d1"><span class="prompt">$</span> yt-dlp -x --embed-metadata \<br>&nbsp;&nbsp;--parse-metadata "playlist_title:%(genre)s" \<br>&nbsp;&nbsp;-o "~/Music/Sync/%(title)s.%(ext)s" \<br>&nbsp;&nbsp;"&lt;playlist URL&gt;"</div>
+<p class="note rise d2"><b>-x</b> keeps the best audio (usually Opus, no re-encode). The playlist’s name goes into genre, so a playlist called “road trip” arrives already tagged <b>road trip</b>.</p>
+<p class="note rise d3"><b>Only download what you have the right to:</b> your own uploads, Creative Commons, artists who allow it.</p>
+<aside>About 40 seconds. yt-dlp is written in Python, and --parse-metadata copies one field into another. Here it copies the playlist title into genre, so every song from a playlist called road trip lands already labelled. Minus x extracts audio only, usually Opus, without re-encoding. And the honest bit: YouTube’s terms don’t allow downloading most videos, so use this for music you have the right to keep.</aside>
+</section>

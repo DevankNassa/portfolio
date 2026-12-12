@@ -1,0 +1,16 @@
+<section id="pipeline" data-transition="fade">
+<p class="eyebrow">Bring your own files</p>
+<h2 class="rise">My music pipeline</h2>
+<div class="flow rise d1">
+<div class="node"><span class="node-name">yt-dlp</span><span class="node-job">downloads songs and labels them</span></div>
+<div class="arrow">→</div>
+<div class="node"><span class="node-name">~/Music/Sync</span><span class="node-job">one plain folder on the laptop</span></div>
+<div class="arrow">→</div>
+<div class="node"><span class="node-name">Syncthing</span><span class="node-job">copies it to every device, no cloud</span></div>
+<div class="arrow">→</div>
+<div class="node"><span class="node-name">The player</span><span class="node-job">reads the labels on phone and laptop</span></div>
+</div>
+<p class="loop rise d2">↺ Label a song on the phone, and the label goes back to the laptop inside the file</p>
+<div class="types rise d3"><span class="types-label">Formats:</span><span class="chip">mp3</span><span class="chip">flac</span><span class="chip">m4a</span><span class="chip">aac</span><span class="chip">ogg</span><span class="chip">opus</span><span class="chip">wav</span></div>
+<aside>About 30 seconds. Where do the files come from? Ripped CDs, Bandcamp downloads, or yt-dlp, which is also a Python program. Mine drops songs into one folder, Syncthing copies that folder to my phone, and the player on both ends reads the labels. Because labels live in the files, a label added on the phone syncs back to the laptop. The player handles MP3, FLAC, M4A, AAC, OGG, Opus and WAV.</aside>
+</section>
