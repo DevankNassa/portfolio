@@ -110,6 +110,20 @@ section p{margin:0;}
 .dev b{color:var(--accent);}
 .files-out{display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;color:var(--ink);}
 .files-out .dupe{color:var(--accent);font-weight:700;}
+.head{display:flex;align-items:center;gap:40px;}
+.app-icon{width:144px;height:144px;border-radius:32px;object-fit:cover;}
+.head-text{display:flex;flex-direction:column;}
+.head-text .eyebrow{margin-bottom:16px;}
+.nexts{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;}
+.next{background:var(--surface);border-radius:24px;padding:28px 36px;display:flex;flex-direction:column;gap:10px;}
+.next h3{font-size:36px;font-weight:700;margin:0;color:var(--ink);}
+.next-body{font-size:30px;line-height:1.35;color:var(--soft);}
+.next-body b{color:var(--ink);}
+.ask-band{margin-top:32px;background:var(--fill);border-radius:24px;padding:28px 36px;display:flex;flex-direction:column;gap:8px;}
+.ask-band-title{font-size:38px;font-weight:700;color:var(--ink);}
+.ask-band-body{font-size:30px;color:var(--ink);}
+.qr-row{display:flex;align-items:center;gap:32px;}
+.qr-row .app-icon{width:120px;height:120px;border-radius:27px;}
 
 html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
 #stage{cursor:pointer;}
@@ -123,7 +137,7 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 </head>
 <body>
 <main id="stage">
-<section aria-roledescription="slide" aria-label="Slide 1 of 10" id="cover" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 1 of 11" id="cover" data-transition="fade">
 <p class="eyebrow">PyDelhi lightning talk · 5 minutes</p>
 <div class="top">
 <div class="top-text">
@@ -142,13 +156,13 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <p class="byline-sub">github.com/DevankNassa</p>
 <aside>About 15 seconds. Hi everyone, I’m Devank. Five minutes on one idea: put your own labels inside your music files, like the genre line on the right, then let Python tools and Syncthing do the rest.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 2 of 10" id="problem" class="statement" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 2 of 11" id="problem" class="statement" data-transition="fade">
 <h2 class="rise">A playlist is a guess you made last month.</h2>
 <p class="lead rise d1">Today I want road-trip songs I can sing along to, with nothing explicit, because my parents are in the car.</p>
 <div class="asks rise d2"><span class="ask">road trip <b>Only</b></span><span class="ask">sing-along <b>Any</b></span><span class="ask">explicit <b>No</b></span></div>
 <aside>About 25 seconds. Quick show of hands: who has a playlist they never play any more? Playlists are frozen. What I want changes every time I press play. That sentence is really three rules: only road trip, any sing-along, no explicit. So instead of making playlists, I label songs once and ask for a mix.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 3 of 10" id="files" class="paper" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 3 of 11" id="files" class="paper" data-transition="fade">
 <p class="eyebrow">The idea</p>
 <h2 class="rise">Put the labels in the file itself</h2>
 <div class="anatomy rise d1" aria-label="Diagram of song.mp3: a tag block at the start holding title, artist and genre, followed by the audio">
@@ -166,7 +180,7 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 </div>
 <aside>About 35 seconds. Every music file has a small block of details before the audio: title, artist, genre. I use the genre field for my own labels, separated by semicolons. Here ffprobe reads them straight out of an MP3. No database, so copying or syncing the file carries the labels with it. One catch for Opus files: ffprobe shows the same tags under stream_tags instead of format_tags.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 4 of 10" id="python" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 4 of 11" id="python" data-transition="fade">
 <p class="eyebrow">Python</p>
 <h2 class="rise">Read and write them with mutagen</h2>
 <div class="split" style="margin-top:48px;gap:64px">
@@ -186,7 +200,7 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 </div>
 <aside>About 35 seconds. mutagen is a pure Python library for audio metadata, pip install mutagen. Open the file with easy equals True and you get a dictionary-like object with the same keys across formats. On the right is what happens to the text: split on semicolons into a set, add a label with a union, join it back and save. Sets have no order, so the labels may come back in a different order. Trade-off: whatever genre was there before becomes a label too.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 5 of 10" id="mix" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 5 of 11" id="mix" data-transition="fade">
 <div class="split">
 <div class="split-text">
 <p class="eyebrow">Example: a player that reads them</p>
@@ -198,7 +212,7 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 </div>
 <aside>About 40 seconds. Once labels are sets, picking songs is three set operations. Only: the song’s tags must include every Only label, that’s subset. Any: at least one overlap. No: no overlap. On the right is the player I built around this, Instant Playlist. Each switch has three positions and it reads the rule back in plain English: road trip, any sing-along, never explicit. The app is in Flutter, but the logic is exactly these three lines.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 6 of 10" id="pipeline" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 6 of 11" id="pipeline" data-transition="fade">
 <p class="eyebrow">Bring your own files</p>
 <h2 class="rise">My music pipeline</h2>
 <div class="flow rise d1">
@@ -214,7 +228,7 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <div class="types rise d3"><span class="types-label">Formats:</span><span class="chip">mp3</span><span class="chip">flac</span><span class="chip">m4a</span><span class="chip">aac</span><span class="chip">ogg</span><span class="chip">opus</span><span class="chip">wav</span></div>
 <aside>About 30 seconds. Where do the files come from? Ripped CDs, Bandcamp downloads, or yt-dlp, which is also a Python program. Mine drops songs into one folder, Syncthing copies that folder to my phone, and the player on both ends reads the labels. Because labels live in the files, a label added on the phone syncs back to the laptop. The player handles MP3, FLAC, M4A, AAC, OGG, Opus and WAV.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 7 of 10" id="ytdlp" class="paper" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 7 of 11" id="ytdlp" class="paper" data-transition="fade">
 <p class="eyebrow">yt-dlp, a Python tool</p>
 <h2 class="rise">A playlist name becomes a tag</h2>
 <div class="code code-sm rise d1"><span class="prompt">$</span> yt-dlp -x --embed-metadata \<br>&nbsp;&nbsp;--parse-metadata "playlist_title:%(genre)s" \<br>&nbsp;&nbsp;-o "~/Music/Sync/%(title)s.%(ext)s" \<br>&nbsp;&nbsp;"&lt;playlist URL&gt;"</div>
@@ -226,7 +240,7 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <p class="note rise d3"><b>Only download what you have the right to:</b> your own uploads, Creative Commons, artists who allow it.</p>
 <aside>About 40 seconds. yt-dlp is written in Python, and --parse-metadata copies one field into another. Here it copies the playlist title into genre, so every song from a playlist called road trip lands already labelled, as in the picture. Minus x keeps only the audio, usually Opus, without re-encoding. And the honest bit: YouTube’s terms don’t allow downloading most videos, so use this for music you have the right to keep.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 8 of 10" id="syncthing" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 8 of 11" id="syncthing" data-transition="fade">
 <p class="eyebrow">Syncthing</p>
 <h2 class="rise">The file carries the tags</h2>
 <div class="stack rise d1">
@@ -245,7 +259,7 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 </div>
 <aside>About 35 seconds. Syncthing is peer to peer, no cloud, and it only sees files, which is exactly why labels in the file work. When you come back to the player it rescans, so songs that arrived in the background show up. On Android, files Syncthing created can’t be written by path, so the player writes through the folder permission you granted. One catch, shown at the bottom: label the same song on two devices before they sync and Syncthing keeps both, renaming one to sync-conflict with the date and a device ID. So label on one device at a time.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 9 of 10" id="try" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 9 of 11" id="try" data-transition="fade">
 <p class="eyebrow">Take home</p>
 <h2 class="rise">Try it on your own files</h2>
 <ul class="takeaways rise d1">
@@ -259,7 +273,24 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <p class="byline">Devank Nassa · ask me about MPRIS on Linux</p>
 <aside>About 20 seconds. Four things to take home. The player’s code is on GitHub. And if you’ve ever added MPRIS media-key support to a Linux app, come find me: that’s the one thing my player is missing on Linux. Thanks, everyone!</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 10 of 10" id="links" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 10 of 11" id="next" data-transition="fade">
+<div class="head">
+<img class="app-icon" src="img/app-icon.png" alt="Instant Playlist app icon: a pale green record with a cream tag on an orange background">
+<div class="head-text"><p class="eyebrow">Planned, not built yet</p><h2 class="rise">What’s next for the player</h2></div>
+</div>
+<div class="nexts rise d1">
+<div class="next"><h3>Suggested tags</h3><p class="next-body">On-device AI listens to the song and suggests <b>calm</b>, <b>fast</b> or <b>instrumental</b>. You tap to accept.</p></div>
+<div class="next"><h3>Ask for a mix</h3><p class="next-body">Type “something calm for studying, no Hindi” and it sets the Only, Any and No switches for you.</p></div>
+<div class="next"><h3>Siri and Shortcuts</h3><p class="next-body">“Play my road trip songs without the explicit ones.” Also from the Action button.</p></div>
+<div class="next"><h3>Linux and Android</h3><p class="next-body">MPRIS for media keys and playerctl. A Google Play release.</p></div>
+</div>
+<div class="ask-band rise d2">
+<p class="ask-band-title">Looking for your suggestions</p>
+<p class="ask-band-body">What would you tag? What should it do next? Tell me after the talk, or open an issue on GitHub.</p>
+</div>
+<aside>About 25 seconds. Where this goes next. None of this is built yet. Suggested tags: Apple’s on-device AI can analyse tempo, energy and vocals, and suggest labels like calm or instrumental. It only suggests; nothing is written to your file until you accept. Ask for a mix: type what you want in plain words and the app sets the switches, so you can see and change what it picked. Siri and Shortcuts: say it out loud. And on Linux, MPRIS, which is where I’d love help. I’m looking for your suggestions: what would you tag, and what should it do next?</aside>
+</section>
+<section aria-roledescription="slide" aria-label="Slide 11 of 11" id="links" data-transition="fade">
 <p class="eyebrow">Find it</p>
 <h2 class="rise">Scan, or search for it</h2>
 <div class="finds rise d1">
@@ -270,7 +301,7 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <p class="find-search">Search GitHub for <b>DevankNassa music_player</b></p>
 </div>
 <div class="find">
-<img src="img/qr-appstore.png" alt="QR code linking to Instant Playlist on the App Store">
+<div class="qr-row"><img src="img/qr-appstore.png" alt="QR code linking to Instant Playlist on the App Store"><img class="app-icon" src="img/app-icon.png" alt="Instant Playlist app icon"></div>
 <h3>iPhone app</h3>
 <p class="find-url">apps.apple.com/app/id6827791262</p>
 <p class="find-search">Search the App Store for <b>Instant Playlist</b></p>
