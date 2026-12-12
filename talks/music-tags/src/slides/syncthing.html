@@ -1,10 +1,10 @@
 <section id="syncthing" data-transition="fade">
 <p class="eyebrow">Syncthing</p>
 <h2 class="rise">The file carries the tags</h2>
-<div class="stack rise d1">
-<div class="layer"><span class="layer-name">One shared folder</span><span class="layer-job">every device points its player at it</span></div>
-<div class="layer"><span class="layer-name">New songs</span><span class="layer-job">the player rescans when you come back</span></div>
-<div class="layer"><span class="layer-name">Android</span><span class="layer-job">writes through the folder you picked</span></div>
+<div class="sync-map rise d1" aria-label="Diagram: the laptop and the phone each hold the same synced music folder; Syncthing copies files between them directly, with no cloud. The same song file with its tags appears on both.">
+<div class="device"><p class="device-name"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Laptop icon"><rect x="4" y="5" width="16" height="10" rx="1"/><path d="M2 19h20"/></svg> Laptop</p><p class="file-chip">Sunroof Down.opus <b>road trip</b></p><p class="device-note">~/Music/Sync</p></div>
+<div class="link"><span class="link-arrows">⇄</span><span class="link-label">Syncthing</span><span class="link-sub">peer to peer, no cloud</span></div>
+<div class="device"><p class="device-name"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Phone icon"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Phone</p><p class="file-chip">Sunroof Down.opus <b>road trip</b></p><p class="device-note">player rescans when you open it</p></div>
 </div>
 <div class="conflict rise d2" aria-label="If the same song is tagged on the laptop and the phone before they sync, Syncthing keeps both versions: the original file and a copy named with sync-conflict">
 <p class="conflict-title">Tag one song on two devices before they sync, and you get two files:</p>
@@ -15,5 +15,5 @@
 <div class="files-out"><span>Sunroof Down.opus</span><span class="dupe">Sunroof Down.sync-conflict-20261212-101500-ABCDEFG.opus</span></div>
 </div>
 </div>
-<aside>About 35 seconds. Syncthing is peer to peer, no cloud, and it only sees files, which is exactly why labels in the file work. When you come back to the player it rescans, so songs that arrived in the background show up. On Android, files Syncthing created can’t be written by path, so the player writes through the folder permission you granted. One catch, shown at the bottom: label the same song on two devices before they sync and Syncthing keeps both, renaming one to sync-conflict with the date and a device ID. So label on one device at a time.</aside>
+<aside>About 35 seconds. Syncthing copies the folder directly between my laptop and phone, no cloud, and it only sees files, which is exactly why labels in the file work. When you open the player it rescans, so songs that arrived in the background show up. On Android, files Syncthing created can’t be written by path, so the player writes through the folder permission you granted. One catch, at the bottom: label the same song on two devices before they sync and Syncthing keeps both, renaming one to sync-conflict with the date and a device ID. So label on one device at a time.</aside>
 </section>

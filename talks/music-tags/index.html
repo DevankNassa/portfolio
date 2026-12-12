@@ -124,6 +124,33 @@ section p{margin:0;}
 .ask-band-body{font-size:30px;color:var(--ink);}
 .qr-row{display:flex;align-items:center;gap:32px;}
 .qr-row .app-icon{width:120px;height:120px;border-radius:27px;}
+.icon-lg{width:64px;height:64px;}
+.tiles{display:flex;gap:24px;margin-top:48px;}
+.tile{flex:1;background:var(--surface);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:20px;}
+.tile-glyph{font-family:'JetBrains Mono','Courier New',monospace;font-size:52px;font-weight:700;color:var(--accent);line-height:64px;height:64px;}
+.tile-text{font-size:34px;line-height:1.35;color:var(--ink);font-weight:700;}
+.next-card{background:var(--surface);border-radius:24px;padding:24px 28px;display:flex;gap:28px;align-items:center;}
+.viz{width:250px;height:140px;background:var(--bg);border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;flex-shrink:0;}
+.viz-row{display:flex;align-items:center;gap:8px;}
+.wave{display:flex;align-items:center;gap:5px;height:44px;}
+.wave span{width:8px;background:var(--soft);border-radius:4px;}
+.mini{font-size:22px;font-weight:700;padding:4px 14px;border-radius:999px;color:var(--ink);}
+.mini-g{background:var(--green);}.mini-a{background:var(--grey);}.mini-o{background:var(--fill);}
+.bubble{font-size:22px;white-space:nowrap;color:var(--ink);background:var(--surface);border:2px solid var(--soft);border-radius:16px 16px 16px 4px;padding:6px 14px;}
+.keys{display:flex;gap:10px;}
+.key{width:56px;height:48px;border:2px solid var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--ink);}
+.next-text{display:flex;flex-direction:column;gap:6px;}
+.next-text h3{font-size:34px;font-weight:700;margin:0;color:var(--ink);}
+.sync-map{display:flex;align-items:center;gap:24px;margin-top:40px;}
+.device{flex:1;background:var(--surface);border-radius:24px;padding:24px 28px;display:flex;flex-direction:column;gap:12px;}
+.device-name{display:flex;align-items:center;gap:14px;font-size:32px;font-weight:700;color:var(--ink);}
+.device-note{font-size:28px;color:var(--soft);}
+.file-chip{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;color:var(--ink);background:var(--bg);border-radius:10px;padding:8px 14px;}
+.file-chip b{background:var(--green);padding:2px 8px;border-radius:6px;}
+.link{display:flex;flex-direction:column;align-items:center;gap:6px;width:250px;}
+.link-arrows{font-size:56px;color:var(--accent);line-height:1;}
+.link-label{font-size:26px;font-weight:700;color:var(--ink);text-align:center;}
+.link-sub{font-size:24px;color:var(--soft);text-align:center;}
 
 html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
 #stage{cursor:pointer;}
@@ -243,10 +270,10 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <section aria-roledescription="slide" aria-label="Slide 8 of 11" id="syncthing" data-transition="fade">
 <p class="eyebrow">Syncthing</p>
 <h2 class="rise">The file carries the tags</h2>
-<div class="stack rise d1">
-<div class="layer"><span class="layer-name">One shared folder</span><span class="layer-job">every device points its player at it</span></div>
-<div class="layer"><span class="layer-name">New songs</span><span class="layer-job">the player rescans when you come back</span></div>
-<div class="layer"><span class="layer-name">Android</span><span class="layer-job">writes through the folder you picked</span></div>
+<div class="sync-map rise d1" aria-label="Diagram: the laptop and the phone each hold the same synced music folder; Syncthing copies files between them directly, with no cloud. The same song file with its tags appears on both.">
+<div class="device"><p class="device-name"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Laptop icon"><rect x="4" y="5" width="16" height="10" rx="1"/><path d="M2 19h20"/></svg> Laptop</p><p class="file-chip">Sunroof Down.opus <b>road trip</b></p><p class="device-note">~/Music/Sync</p></div>
+<div class="link"><span class="link-arrows">⇄</span><span class="link-label">Syncthing</span><span class="link-sub">peer to peer, no cloud</span></div>
+<div class="device"><p class="device-name"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Phone icon"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Phone</p><p class="file-chip">Sunroof Down.opus <b>road trip</b></p><p class="device-note">player rescans when you open it</p></div>
 </div>
 <div class="conflict rise d2" aria-label="If the same song is tagged on the laptop and the phone before they sync, Syncthing keeps both versions: the original file and a copy named with sync-conflict">
 <p class="conflict-title">Tag one song on two devices before they sync, and you get two files:</p>
@@ -257,21 +284,19 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <div class="files-out"><span>Sunroof Down.opus</span><span class="dupe">Sunroof Down.sync-conflict-20261212-101500-ABCDEFG.opus</span></div>
 </div>
 </div>
-<aside>About 35 seconds. Syncthing is peer to peer, no cloud, and it only sees files, which is exactly why labels in the file work. When you come back to the player it rescans, so songs that arrived in the background show up. On Android, files Syncthing created can’t be written by path, so the player writes through the folder permission you granted. One catch, shown at the bottom: label the same song on two devices before they sync and Syncthing keeps both, renaming one to sync-conflict with the date and a device ID. So label on one device at a time.</aside>
+<aside>About 35 seconds. Syncthing copies the folder directly between my laptop and phone, no cloud, and it only sees files, which is exactly why labels in the file work. When you open the player it rescans, so songs that arrived in the background show up. On Android, files Syncthing created can’t be written by path, so the player writes through the folder permission you granted. One catch, at the bottom: label the same song on two devices before they sync and Syncthing keeps both, renaming one to sync-conflict with the date and a device ID. So label on one device at a time.</aside>
 </section>
 <section aria-roledescription="slide" aria-label="Slide 9 of 11" id="try" data-transition="fade">
 <p class="eyebrow">Take home</p>
 <h2 class="rise">Try it on your own files</h2>
-<ul class="takeaways rise d1">
-<li>Labels in the genre field travel with the file</li>
-<li>mutagen turns them into a Python set</li>
-<li>yt-dlp can label songs as they download</li>
-<li>Syncthing moves files and labels: tag on one device at a time</li>
-</ul>
-<p class="links rise d2"><b>Code:</b> github.com/DevankNassa/music_player · <b>Docs:</b> mutagen.readthedocs.io · syncthing.net</p>
-<div class="spacer"></div>
-<p class="byline">Devank Nassa · ask me about MPRIS on Linux</p>
-<aside>About 20 seconds. Four things to take home. The player’s code is on GitHub. And if you’ve ever added MPRIS media-key support to a Linux app, come find me: that’s the one thing my player is missing on Linux. Thanks, everyone!</aside>
+<div class="tiles rise d1">
+<div class="tile"><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Tag icon"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><p class="tile-text">Labels in genre travel with the file</p></div>
+<div class="tile"><p class="tile-glyph" aria-label="Python set braces">{ }</p><p class="tile-text">mutagen turns them into a Python set</p></div>
+<div class="tile"><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Download icon"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><p class="tile-text">yt-dlp labels songs as they download</p></div>
+<div class="tile"><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Sync icon"><path d="M20 12a8 8 0 0 1-14 5"/><path d="M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4"/><path d="M6 21v-4h4"/></svg><p class="tile-text">Syncthing moves them. Tag on one device at a time</p></div>
+</div>
+<p class="links rise d2" style="margin-top:40px"><b>Docs:</b> mutagen.readthedocs.io · github.com/yt-dlp/yt-dlp · syncthing.net</p>
+<aside>About 20 seconds. Four things to take home: labels in the genre field travel with the file; mutagen turns them into a Python set; yt-dlp can label songs as they download; Syncthing moves files and labels, just tag on one device at a time.</aside>
 </section>
 <section aria-roledescription="slide" aria-label="Slide 10 of 11" id="next" data-transition="fade">
 <div class="head">
@@ -279,16 +304,28 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <div class="head-text"><p class="eyebrow">Planned, not built yet</p><h2 class="rise">What’s next for the player</h2></div>
 </div>
 <div class="nexts rise d1">
-<div class="next"><h3>Suggested tags</h3><p class="next-body">On-device AI listens to the song and suggests <b>calm</b>, <b>fast</b> or <b>instrumental</b>. You tap to accept.</p></div>
-<div class="next"><h3>Ask for a mix</h3><p class="next-body">Type “something calm for studying, no Hindi” and it sets the Only, Any and No switches for you.</p></div>
-<div class="next"><h3>Siri and Shortcuts</h3><p class="next-body">“Play my road trip songs without the explicit ones.” Also from the Action button.</p></div>
-<div class="next"><h3>Linux and Android</h3><p class="next-body">MPRIS for media keys and playerctl. A Google Play release.</p></div>
+<div class="next-card">
+<div class="viz" aria-label="Sound wave turning into suggested tags calm and instrumental"><div class="wave"><span style="height:18px"></span><span style="height:36px"></span><span style="height:26px"></span><span style="height:44px"></span><span style="height:22px"></span><span style="height:34px"></span><span style="height:14px"></span><span style="height:30px"></span></div><div class="viz-row"><span class="mini mini-g">calm</span><span class="mini mini-g">instrumental</span></div></div>
+<div class="next-text"><h3>Suggested tags</h3><p class="next-body">On-device AI listens and suggests. You tap to accept.</p></div>
+</div>
+<div class="next-card">
+<div class="viz" aria-label="A typed request, calm, no Hindi, setting the switches"><span class="bubble">“calm, no Hindi”</span><div class="viz-row"><span class="mini mini-g">calm</span><span class="mini mini-o">hindi No</span></div></div>
+<div class="next-text"><h3>Ask for a mix</h3><p class="next-body">Type what you want. It sets the switches.</p></div>
+</div>
+<div class="next-card">
+<div class="viz" aria-label="Microphone and a spoken request: play road trip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Microphone icon"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></svg><span class="bubble">“play road trip”</span></div>
+<div class="next-text"><h3>Siri and Shortcuts</h3><p class="next-body">Say it, or press the Action button.</p></div>
+</div>
+<div class="next-card">
+<div class="viz" aria-label="Media keys: previous, play or pause, next"><div class="keys"><span class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="26" height="26" aria-label="Previous"><path d="M6 5v14"/><path d="M18 5l-9 7 9 7z"/></svg></span><span class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="26" height="26" aria-label="Play or pause"><path d="M4 5l8 7-8 7z"/><path d="M16 5v14"/><path d="M20 5v14"/></svg></span><span class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="26" height="26" aria-label="Next"><path d="M18 5v14"/><path d="M6 5l9 7-9 7z"/></svg></span></div><span class="mini mini-a">MPRIS</span></div>
+<div class="next-text"><h3>Linux and Android</h3><p class="next-body">Media keys on Linux. Google Play on Android.</p></div>
+</div>
 </div>
 <div class="ask-band rise d2">
 <p class="ask-band-title">Looking for your suggestions</p>
-<p class="ask-band-body">What would you tag? What should it do next? Tell me after the talk, or open an issue on GitHub.</p>
+<p class="ask-band-body">What would you tag? What should it do next? Tell me after, or open a GitHub issue.</p>
 </div>
-<aside>About 25 seconds. Where this goes next. None of this is built yet. Suggested tags: Apple’s on-device AI can analyse tempo, energy and vocals, and suggest labels like calm or instrumental. It only suggests; nothing is written to your file until you accept. Ask for a mix: type what you want in plain words and the app sets the switches, so you can see and change what it picked. Siri and Shortcuts: say it out loud. And on Linux, MPRIS, which is where I’d love help. I’m looking for your suggestions: what would you tag, and what should it do next?</aside>
+<aside>About 25 seconds. Where this goes next. None of this is built yet. Suggested tags: Apple’s on-device AI can analyse tempo, energy and vocals, and suggest labels like calm or instrumental. It only suggests; nothing is written to your file until you accept. Ask for a mix: type what you want in plain words and the app sets the switches, so you can see and change what it picked. Siri and Shortcuts: say it out loud. And on Linux, MPRIS media keys, which is where I’d love help. I’m looking for your suggestions: what would you tag, and what should it do next?</aside>
 </section>
 <section aria-roledescription="slide" aria-label="Slide 11 of 11" id="links" data-transition="fade">
 <p class="eyebrow">Find it</p>
