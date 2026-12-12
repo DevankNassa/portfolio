@@ -1,12 +1,22 @@
 <section id="mix" data-transition="fade">
-<div class="split">
-<div class="split-text">
-<p class="eyebrow">Making the playlist</p>
-<h2 class="rise">Picking songs is set logic</h2>
-<div class="code code-sm rise d1">def plays(tags, only, any_, never):<br>&nbsp;&nbsp;&nbsp;&nbsp;return (only &lt;= tags<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and (not any_ or any_ &amp; tags)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and not never &amp; tags)</div>
-<p class="note rise d2"><b>Only:</b> must have it. <b>Any:</b> at least one of these. <b>No:</b> never.</p>
+<div class="head">
+<img class="app-icon" src="/_blob/1f11dbf9a8e6ea4bd4d0c4271f4ad115" alt="Instant Playlist app icon" style="width:120px;height:120px;border-radius:27px">
+<div class="head-text"><p class="eyebrow">My app: Instant Playlist</p><h2 class="rise">Flip three switches, get a playlist</h2></div>
 </div>
-<img class="shot rise d1" src="/_blob/fe819e4661d1d23d3fc74b809c6c07f3" alt="Mix screen of the Instant Playlist app: road trip set to Only, sing-along to Any, explicit to No. The app reads it back as: Play songs tagged road trip and any of sing-along but never explicit. 3 songs match." style="width:578px">
+<div class="demo" aria-label="Animated Mix screen: the road trip switch moves up to Only, sing-along stays on Any, explicit moves down to No. Then Sunroof Down and Campfire Song play; Open Highway, Heart Rate and Last Rep are skipped.">
+<div class="sws">
+<div class="sw"><div class="track"><div class="knob knob-only"></div></div><p class="sw-tag">road trip</p><p class="sw-pos sw-pos-1">Only</p></div>
+<div class="sw"><div class="track"><div class="knob knob-any"></div></div><p class="sw-tag">sing-along</p><p class="sw-pos sw-pos-2">Any</p></div>
+<div class="sw"><div class="track"><div class="knob knob-no"></div></div><p class="sw-tag">explicit</p><p class="sw-pos sw-pos-3">No</p></div>
 </div>
-<aside>About 40 seconds. Now the payoff: making the playlist. Split the genre field on semicolons and each song’s labels are a Python set, so picking songs is three set operations. Only: the song’s tags must include every Only label, that’s subset. Any: at least one overlap. No: no overlap. On the right is the player I built around this, Instant Playlist. Each switch has three positions and it reads the rule back in plain English: road trip, any sing-along, never explicit. The app is in Flutter, but the logic is exactly these three lines.</aside>
+<div class="songs">
+<div class="song"><p class="song-name">Sunroof Down</p><p class="song-tags">road trip · sing-along · summer</p><span class="verdict v-plays">plays</span></div>
+<div class="song"><p class="song-name">Campfire Song</p><p class="song-tags">road trip · sing-along · family</p><span class="verdict v-plays">plays</span></div>
+<div class="song song-skip"><p class="song-name">Open Highway</p><p class="song-tags">road trip · upbeat</p><span class="verdict v-skip">skipped</span></div>
+<div class="song song-skip"><p class="song-name">Heart Rate</p><p class="song-tags">upbeat · workout</p><span class="verdict v-skip">skipped</span></div>
+<div class="song song-skip"><p class="song-name">Last Rep</p><p class="song-tags">explicit · workout</p><span class="verdict v-skip">skipped</span></div>
+</div>
+</div>
+<div class="code code-sm fragment" style="margin-top:28px">def plays(tags, only, any_, never):<br>&nbsp;&nbsp;&nbsp;&nbsp;return only &lt;= tags and (not any_ or any_ &amp; tags) and not never &amp; tags</div>
+<aside>About 45 seconds. This is my app, Instant Playlist. Each label gets a switch with three positions. Watch: road trip goes up to Only, so the song must have it. Sing-along stays on Any: at least one of the Any labels. Explicit goes down to No: never. Sunroof Down and Campfire Song play. Open Highway is skipped because it has no sing-along, Heart Rate has no road trip, and Last Rep is explicit. [Click] Under the hood it’s three set operations in Python: subset, overlap, no overlap. The app is Flutter, but this is the whole logic.</aside>
 </section>

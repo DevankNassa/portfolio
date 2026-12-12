@@ -165,6 +165,35 @@ section p{margin:0;}
 .fact .icon{display:block;margin-bottom:12px;}
 .find h3{display:flex;align-items:center;gap:16px;}
 .find h3 .icon{width:44px;height:44px;}
+.demo{display:flex;gap:40px;margin-top:36px;background:var(--surface);border-radius:28px;padding:28px 36px;}
+.sws{display:flex;gap:36px;}
+.sw{display:flex;flex-direction:column;align-items:center;gap:8px;width:150px;}
+.track{position:relative;width:72px;height:180px;border-radius:36px;background:var(--bg);border:2px solid var(--line);}
+.knob{position:absolute;left:6px;top:58px;width:56px;height:56px;border-radius:50%;background:var(--grey);border:2px solid var(--soft);}
+.knob-only{background:var(--green);transform:translateY(-54px);animation:knob-up .6s ease-in-out .5s both;}
+.knob-any{background:var(--grey);animation:knob-pulse .6s ease-in-out 1s both;}
+.knob-no{background:var(--fill);transform:translateY(54px);animation:knob-down .6s ease-in-out 1.4s both;}
+@keyframes knob-up{from{transform:translateY(0);background-color:#D9CFBE;}}
+@keyframes knob-down{from{transform:translateY(0);background-color:#D9CFBE;}}
+@keyframes knob-pulse{from{transform:scale(1);}50%{transform:scale(1.15);}}
+.sw-tag{font-size:26px;color:var(--ink);text-align:center;}
+.sw-pos{font-size:26px;font-weight:700;color:var(--ink);}
+.sw-pos-1{animation:fadein .3s ease-out 1.1s both;}
+.sw-pos-2{animation:fadein .3s ease-out 1.5s both;}
+.sw-pos-3{animation:fadein .3s ease-out 2s both;}
+@keyframes fadein{from{opacity:0;}}
+.songs{flex:1;display:flex;flex-direction:column;gap:6px;}
+.song{display:flex;align-items:center;gap:20px;background:var(--bg);border-radius:14px;padding:6px 18px;}
+.song .verdict{margin-left:auto;}
+.song-name{white-space:nowrap;font-size:28px;font-weight:700;color:var(--ink);}
+.song-tags{font-size:22px;color:var(--soft);}
+.verdict{font-size:22px;font-weight:700;padding:4px 14px;border-radius:999px;color:var(--ink);animation:fadein .3s ease-out 2.4s both;}
+.v-plays{background:var(--green);}
+.v-skip{background:var(--grey);}
+.song-skip{opacity:.7;animation:dim .5s ease-out 2.4s both;}
+@keyframes dim{from{opacity:1;}}
+.fragment{opacity:0;transition:opacity .4s ease-out;}
+.fragment.visible{opacity:1;}
 
 html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
 #stage{cursor:pointer;}
@@ -173,7 +202,7 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 #stage section.on{display:flex;}
 #stage aside{display:none;}
 #help{position:fixed;bottom:12px;right:16px;font:14px Verdana,sans-serif;color:#D9CFBE;opacity:.8;}
-@media print{html,body{overflow:visible;background:none;}#stage{position:static;transform:none!important;}#stage section{display:flex;position:relative;page-break-after:always;}#help{display:none;}@page{size:1920px 1080px;margin:0;}}
+@media print{html,body{overflow:visible;background:none;}#stage{position:static;transform:none!important;}#stage section{display:flex;position:relative;page-break-after:always;}#help{display:none;}.fragment{opacity:1!important;}#stage *{animation:none!important;}@page{size:1920px 1080px;margin:0;}}
 </style>
 </head>
 <body>
@@ -234,7 +263,29 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 </div>
 <aside>About 35 seconds. Every music file has a small block of details before the audio: title, artist, genre. I use the genre field for my own labels, separated by semicolons. Here ffprobe reads them straight out of an MP3. No database, so copying or syncing the file carries the labels with it. One catch for Opus files: ffprobe shows the same tags under stream_tags instead of format_tags.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 4 of 10" id="pipeline" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 4 of 10" id="mix" data-transition="fade">
+<div class="head">
+<img class="app-icon" src="img/app-icon.png" alt="Instant Playlist app icon" style="width:120px;height:120px;border-radius:27px">
+<div class="head-text"><p class="eyebrow">My app: Instant Playlist</p><h2 class="rise">Flip three switches, get a playlist</h2></div>
+</div>
+<div class="demo" aria-label="Animated Mix screen: the road trip switch moves up to Only, sing-along stays on Any, explicit moves down to No. Then Sunroof Down and Campfire Song play; Open Highway, Heart Rate and Last Rep are skipped.">
+<div class="sws">
+<div class="sw"><div class="track"><div class="knob knob-only"></div></div><p class="sw-tag">road trip</p><p class="sw-pos sw-pos-1">Only</p></div>
+<div class="sw"><div class="track"><div class="knob knob-any"></div></div><p class="sw-tag">sing-along</p><p class="sw-pos sw-pos-2">Any</p></div>
+<div class="sw"><div class="track"><div class="knob knob-no"></div></div><p class="sw-tag">explicit</p><p class="sw-pos sw-pos-3">No</p></div>
+</div>
+<div class="songs">
+<div class="song"><p class="song-name">Sunroof Down</p><p class="song-tags">road trip · sing-along · summer</p><span class="verdict v-plays">plays</span></div>
+<div class="song"><p class="song-name">Campfire Song</p><p class="song-tags">road trip · sing-along · family</p><span class="verdict v-plays">plays</span></div>
+<div class="song song-skip"><p class="song-name">Open Highway</p><p class="song-tags">road trip · upbeat</p><span class="verdict v-skip">skipped</span></div>
+<div class="song song-skip"><p class="song-name">Heart Rate</p><p class="song-tags">upbeat · workout</p><span class="verdict v-skip">skipped</span></div>
+<div class="song song-skip"><p class="song-name">Last Rep</p><p class="song-tags">explicit · workout</p><span class="verdict v-skip">skipped</span></div>
+</div>
+</div>
+<div class="code code-sm fragment" style="margin-top:28px">def plays(tags, only, any_, never):<br>&nbsp;&nbsp;&nbsp;&nbsp;return only &lt;= tags and (not any_ or any_ &amp; tags) and not never &amp; tags</div>
+<aside>About 45 seconds. This is my app, Instant Playlist. Each label gets a switch with three positions. Watch: road trip goes up to Only, so the song must have it. Sing-along stays on Any: at least one of the Any labels. Explicit goes down to No: never. Sunroof Down and Campfire Song play. Open Highway is skipped because it has no sing-along, Heart Rate has no road trip, and Last Rep is explicit. [Click] Under the hood it’s three set operations in Python: subset, overlap, no overlap. The app is Flutter, but this is the whole logic.</aside>
+</section>
+<section aria-roledescription="slide" aria-label="Slide 5 of 10" id="pipeline" data-transition="fade">
 <p class="eyebrow">Bring your own files</p>
 <h2 class="rise">My music pipeline</h2>
 <div class="flow rise d1">
@@ -250,7 +301,7 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <div class="types rise d3"><span class="types-label">Formats:</span><span class="chip">mp3</span><span class="chip">flac</span><span class="chip">m4a</span><span class="chip">aac</span><span class="chip">ogg</span><span class="chip">opus</span><span class="chip">wav</span></div>
 <aside>About 30 seconds. Where do the files come from? Ripped CDs, Bandcamp downloads, or yt-dlp, which is also a Python program. Mine drops songs into one folder, Syncthing copies that folder to my phone, and the player on both ends reads the labels. Because labels live in the files, a label added on the phone syncs back to the laptop. The player handles MP3, FLAC, M4A, AAC, OGG, Opus and WAV.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 5 of 10" id="ytdlp" class="paper" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 6 of 10" id="ytdlp" class="paper" data-transition="fade">
 <p class="eyebrow">yt-dlp, a Python tool</p>
 <h2 class="rise">A playlist name becomes a tag</h2>
 <div class="code code-sm rise d1"><span class="prompt">$</span> yt-dlp -x --embed-metadata \<br>&nbsp;&nbsp;--parse-metadata "playlist_title:%(genre)s" \<br>&nbsp;&nbsp;-o "~/Music/Sync/%(title)s.%(ext)s" \<br>&nbsp;&nbsp;"&lt;playlist URL&gt;"</div>
@@ -262,7 +313,7 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <p class="note rise d3"><b>Only download what you have the right to:</b> your own uploads, Creative Commons, artists who allow it.</p>
 <aside>About 40 seconds. yt-dlp is written in Python, and --parse-metadata copies one field into another. Here it copies the playlist title into genre, so every song from a playlist called road trip lands already labelled, as in the picture. Minus x keeps only the audio, usually Opus, without re-encoding. And the honest bit: YouTube’s terms don’t allow downloading most videos, so use this for music you have the right to keep.</aside>
 </section>
-<section aria-roledescription="slide" aria-label="Slide 6 of 10" id="syncthing" data-transition="fade">
+<section aria-roledescription="slide" aria-label="Slide 7 of 10" id="syncthing" data-transition="fade">
 <p class="eyebrow">Syncthing</p>
 <h2 class="rise">The file carries the tags</h2>
 <div class="sync-map rise d1" aria-label="Diagram: the laptop and the phone each hold the same synced music folder; Syncthing copies files between them directly, with no cloud. The same song file with its tags appears on both.">
@@ -280,18 +331,6 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 </div>
 </div>
 <aside>About 35 seconds. Syncthing copies the folder directly between my laptop and phone, no cloud, and it only sees files, which is exactly why labels in the file work. When you open the player it rescans, so songs that arrived in the background show up. On Android, files Syncthing created can’t be written by path, so the player writes through the folder permission you granted. One catch, at the bottom: label the same song on two devices before they sync and Syncthing keeps both, renaming one to sync-conflict with the date and a device ID. So label on one device at a time.</aside>
-</section>
-<section aria-roledescription="slide" aria-label="Slide 7 of 10" id="mix" data-transition="fade">
-<div class="split">
-<div class="split-text">
-<p class="eyebrow">Making the playlist</p>
-<h2 class="rise">Picking songs is set logic</h2>
-<div class="code code-sm rise d1">def plays(tags, only, any_, never):<br>&nbsp;&nbsp;&nbsp;&nbsp;return (only &lt;= tags<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and (not any_ or any_ &amp; tags)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and not never &amp; tags)</div>
-<p class="note rise d2"><b>Only:</b> must have it. <b>Any:</b> at least one of these. <b>No:</b> never.</p>
-</div>
-<img class="shot rise d1" src="img/mix.png" alt="Mix screen of the Instant Playlist app: road trip set to Only, sing-along to Any, explicit to No. The app reads it back as: Play songs tagged road trip and any of sing-along but never explicit. 3 songs match." style="width:578px">
-</div>
-<aside>About 40 seconds. Now the payoff: making the playlist. Split the genre field on semicolons and each song’s labels are a Python set, so picking songs is three set operations. Only: the song’s tags must include every Only label, that’s subset. Any: at least one overlap. No: no overlap. On the right is the player I built around this, Instant Playlist. Each switch has three positions and it reads the rule back in plain English: road trip, any sing-along, never explicit. The app is in Flutter, but the logic is exactly these three lines.</aside>
 </section>
 <section aria-roledescription="slide" aria-label="Slide 8 of 10" id="try" data-transition="fade">
 <p class="eyebrow">Take home</p>
@@ -364,16 +403,19 @@ function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.tr
 function show(n){i=Math.min(Math.max(n,0),slides.length-1);slides.forEach((s,j)=>s.classList.toggle('on',j===i));
 document.getElementById('count').textContent=`${i+1} / ${slides.length}`;
 document.getElementById('live').textContent=slides[i].getAttribute('aria-label');history.replaceState(null,'','#'+(i+1));}
-addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();show(i+1);}
-else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();show(i-1);}
+function frags(n){return [...slides[n].querySelectorAll('.fragment')];}
+function next(){const h=frags(i).filter(f=>!f.classList.contains('visible'));if(h.length)h[0].classList.add('visible');else if(i<slides.length-1){show(i+1);frags(i).forEach(f=>f.classList.remove('visible'));}}
+function prev(){const v=frags(i).filter(f=>f.classList.contains('visible'));if(v.length)v[v.length-1].classList.remove('visible');else if(i>0){show(i-1);frags(i).forEach(f=>f.classList.add('visible'));}}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();next();}
+else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();prev();}
 else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
 else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}});
 let sx=null,sy=null;
 addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;});
 addEventListener('pointercancel',()=>{sx=null;});
 addEventListener('pointerup',e=>{if(sx===null||e.target.closest('a'))return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
-if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){show(dx<0?i+1:i-1);return;}
-if(Math.abs(dx)<15&&Math.abs(dy)<15)show(e.clientX<innerWidth/3?i-1:i+1);});
+if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev();return;}
+if(Math.abs(dx)<15&&Math.abs(dy)<15)(e.clientX<innerWidth/3?prev:next)();});
 addEventListener('resize',fit);addEventListener('hashchange',()=>show((parseInt(location.hash.slice(1))||1)-1));
 fit();show(i);
 </script>

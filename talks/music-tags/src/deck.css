@@ -153,3 +153,32 @@ section p{margin:0;}
 .fact .icon{display:block;margin-bottom:12px;}
 .find h3{display:flex;align-items:center;gap:16px;}
 .find h3 .icon{width:44px;height:44px;}
+.demo{display:flex;gap:40px;margin-top:36px;background:var(--surface);border-radius:28px;padding:28px 36px;}
+.sws{display:flex;gap:36px;}
+.sw{display:flex;flex-direction:column;align-items:center;gap:8px;width:150px;}
+.track{position:relative;width:72px;height:180px;border-radius:36px;background:var(--bg);border:2px solid var(--line);}
+.knob{position:absolute;left:6px;top:58px;width:56px;height:56px;border-radius:50%;background:var(--grey);border:2px solid var(--soft);}
+.knob-only{background:var(--green);transform:translateY(-54px);animation:knob-up .6s ease-in-out .5s both;}
+.knob-any{background:var(--grey);animation:knob-pulse .6s ease-in-out 1s both;}
+.knob-no{background:var(--fill);transform:translateY(54px);animation:knob-down .6s ease-in-out 1.4s both;}
+@keyframes knob-up{from{transform:translateY(0);background-color:#D9CFBE;}}
+@keyframes knob-down{from{transform:translateY(0);background-color:#D9CFBE;}}
+@keyframes knob-pulse{from{transform:scale(1);}50%{transform:scale(1.15);}}
+.sw-tag{font-size:26px;color:var(--ink);text-align:center;}
+.sw-pos{font-size:26px;font-weight:700;color:var(--ink);}
+.sw-pos-1{animation:fadein .3s ease-out 1.1s both;}
+.sw-pos-2{animation:fadein .3s ease-out 1.5s both;}
+.sw-pos-3{animation:fadein .3s ease-out 2s both;}
+@keyframes fadein{from{opacity:0;}}
+.songs{flex:1;display:flex;flex-direction:column;gap:6px;}
+.song{display:flex;align-items:center;gap:20px;background:var(--bg);border-radius:14px;padding:6px 18px;}
+.song .verdict{margin-left:auto;}
+.song-name{white-space:nowrap;font-size:28px;font-weight:700;color:var(--ink);}
+.song-tags{font-size:22px;color:var(--soft);}
+.verdict{font-size:22px;font-weight:700;padding:4px 14px;border-radius:999px;color:var(--ink);animation:fadein .3s ease-out 2.4s both;}
+.v-plays{background:var(--green);}
+.v-skip{background:var(--grey);}
+.song-skip{opacity:.7;animation:dim .5s ease-out 2.4s both;}
+@keyframes dim{from{opacity:1;}}
+.fragment{opacity:0;transition:opacity .4s ease-out;}
+.fragment.visible{opacity:1;}

@@ -56,7 +56,7 @@ html,body{{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:
 #stage section.on{{display:flex;}}
 #stage aside{{display:none;}}
 #help{{position:fixed;bottom:12px;right:16px;font:14px Verdana,sans-serif;color:#D9CFBE;opacity:.8;}}
-@media print{{html,body{{overflow:visible;background:none;}}#stage{{position:static;transform:none!important;}}#stage section{{display:flex;position:relative;page-break-after:always;}}#help{{display:none;}}@page{{size:1920px 1080px;margin:0;}}}}
+@media print{{html,body{{overflow:visible;background:none;}}#stage{{position:static;transform:none!important;}}#stage section{{display:flex;position:relative;page-break-after:always;}}#help{{display:none;}}.fragment{{opacity:1!important;}}#stage *{{animation:none!important;}}@page{{size:1920px 1080px;margin:0;}}}}
 </style>
 </head>
 <body>
@@ -73,16 +73,19 @@ function fit(){{const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.t
 function show(n){{i=Math.min(Math.max(n,0),slides.length-1);slides.forEach((s,j)=>s.classList.toggle('on',j===i));
 document.getElementById('count').textContent=`${{i+1}} / ${{slides.length}}`;
 document.getElementById('live').textContent=slides[i].getAttribute('aria-label');history.replaceState(null,'','#'+(i+1));}}
-addEventListener('keydown',e=>{{if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){{e.preventDefault();show(i+1);}}
-else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){{e.preventDefault();show(i-1);}}
+function frags(n){{return [...slides[n].querySelectorAll('.fragment')];}}
+function next(){{const h=frags(i).filter(f=>!f.classList.contains('visible'));if(h.length)h[0].classList.add('visible');else if(i<slides.length-1){{show(i+1);frags(i).forEach(f=>f.classList.remove('visible'));}}}}
+function prev(){{const v=frags(i).filter(f=>f.classList.contains('visible'));if(v.length)v[v.length-1].classList.remove('visible');else if(i>0){{show(i-1);frags(i).forEach(f=>f.classList.add('visible'));}}}}
+addEventListener('keydown',e=>{{if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){{e.preventDefault();next();}}
+else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){{e.preventDefault();prev();}}
 else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
 else if(e.key==='f'||e.key==='F'){{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}}}});
 let sx=null,sy=null;
 addEventListener('pointerdown',e=>{{sx=e.clientX;sy=e.clientY;}});
 addEventListener('pointercancel',()=>{{sx=null;}});
 addEventListener('pointerup',e=>{{if(sx===null||e.target.closest('a'))return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
-if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){{show(dx<0?i+1:i-1);return;}}
-if(Math.abs(dx)<15&&Math.abs(dy)<15)show(e.clientX<innerWidth/3?i-1:i+1);}});
+if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){{dx<0?next():prev();return;}}
+if(Math.abs(dx)<15&&Math.abs(dy)<15)(e.clientX<innerWidth/3?prev:next)();}});
 addEventListener('resize',fit);addEventListener('hashchange',()=>show((parseInt(location.hash.slice(1))||1)-1));
 fit();show(i);
 </script>
