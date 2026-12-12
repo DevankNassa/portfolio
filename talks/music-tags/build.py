@@ -48,7 +48,8 @@ page = f"""<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {fonts}<style>
 {css}
-html,body{{margin:0;height:100%;background:#1F1B16;overflow:hidden;}}
+html,body{{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}}
+#stage{{cursor:pointer;}}
 #stage{{position:absolute;top:50%;left:50%;width:1920px;height:1080px;transform-origin:center center;}}
 #stage section{{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;display:none;}}
 #stage section.on{{display:flex;}}
@@ -61,7 +62,7 @@ html,body{{margin:0;height:100%;background:#1F1B16;overflow:hidden;}}
 <main id="stage">
 {chr(10).join(slides)}
 </main>
-<p id="help">Arrow keys or click to move · F for full screen · <span id="count"></span></p>
+<p id="help">Tap, swipe or use arrow keys · F for full screen · <span id="count"></span></p>
 <div id="live" aria-live="polite" style="position:absolute;left:-9999px"></div>
 <script>
 const slides=[...document.querySelectorAll('#stage section')];
@@ -75,7 +76,12 @@ addEventListener('keydown',e=>{{if(['ArrowRight','PageDown',' ','ArrowDown'].inc
 else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){{e.preventDefault();show(i-1);}}
 else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
 else if(e.key==='f'||e.key==='F'){{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}}}});
-addEventListener('click',e=>{{if(e.target.closest('a'))return;show(e.clientX<innerWidth/3?i-1:i+1);}});
+let sx=null,sy=null;
+addEventListener('pointerdown',e=>{{sx=e.clientX;sy=e.clientY;}});
+addEventListener('pointercancel',()=>{{sx=null;}});
+addEventListener('pointerup',e=>{{if(sx===null||e.target.closest('a'))return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){{show(dx<0?i+1:i-1);return;}}
+if(Math.abs(dx)<15&&Math.abs(dy)<15)show(e.clientX<innerWidth/3?i-1:i+1);}});
 addEventListener('resize',fit);addEventListener('hashchange',()=>show((parseInt(location.hash.slice(1))||1)-1));
 fit();show(i);
 </script>
