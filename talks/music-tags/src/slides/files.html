@@ -1,11 +1,18 @@
 <section id="files" class="paper" data-transition="fade">
 <p class="eyebrow">The idea</p>
 <h2 class="rise">Put the labels in the file itself</h2>
-<div class="code rise d1"><span class="prompt">$</span> ffprobe -v quiet -show_entries format_tags=genre \<br>&nbsp;&nbsp;-of csv=p=0 song.mp3<br><span class="out">road trip;sing-along;summer</span></div>
-<div class="facts rise d2">
+<div class="anatomy rise d1" aria-label="Diagram of song.mp3: a tag block at the start holding title, artist and genre, followed by the audio">
+<p class="anatomy-label">song.mp3</p>
+<div class="bar">
+<div class="seg-tag"><span class="seg-title">Tag block</span><span class="seg-sub">genre=road trip;sing-along</span></div>
+<div class="seg-audio"><span class="seg-title">Audio</span><span class="seg-sub">the sound itself, untouched</span></div>
+</div>
+</div>
+<div class="code rise d2"><span class="prompt">$</span> ffprobe -v quiet -show_entries format_tags=genre \<br>&nbsp;&nbsp;-of csv=p=0 song.mp3<br><span class="out">road trip;sing-along;summer</span></div>
+<div class="facts rise d3">
 <p class="fact">No database, no account</p>
 <p class="fact">Survives cp, rsync and Syncthing</p>
 <p class="fact">Any tag editor can read it</p>
 </div>
-<aside>About 35 seconds. Every music file already has a metadata block: title, artist, genre. I use the genre field for my own labels, separated by semicolons. Here ffprobe reads them straight out of an MP3. No database, so copying or syncing the file carries the labels with it. One catch for Opus files: ffprobe shows the same tags under stream_tags instead of format_tags.</aside>
+<aside>About 35 seconds. Every music file has a small block of details before the audio: title, artist, genre. I use the genre field for my own labels, separated by semicolons. Here ffprobe reads them straight out of an MP3. No database, so copying or syncing the file carries the labels with it. One catch for Opus files: ffprobe shows the same tags under stream_tags instead of format_tags.</aside>
 </section>

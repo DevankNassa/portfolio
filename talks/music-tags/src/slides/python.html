@@ -1,7 +1,20 @@
 <section id="python" data-transition="fade">
 <p class="eyebrow">Python</p>
 <h2 class="rise">Read and write them with mutagen</h2>
-<div class="code code-sm rise d1">from mutagen import File<br><br>song = File("song.opus", easy=True)<br>tags = set(song["genre"][0].split(";"))<br>song["genre"] = ";".join(tags | {"late night"})<br>song.save()</div>
-<p class="note rise d2"><b>easy=True</b> gives the same keys for MP3, FLAC, Opus and M4A, so one script handles the whole library.</p>
-<aside>About 35 seconds. mutagen is a pure Python library for audio metadata, pip install mutagen. Open the file with easy equals True and you get a dictionary-like object with the same keys across formats. Split genre on semicolons and you have a Python set. Add a label, join, save. Trade-off: whatever genre was there before becomes a label too. I tested this exact snippet on MP3, FLAC and Opus.</aside>
+<div class="split" style="margin-top:48px;gap:64px">
+<div class="split-text">
+<div class="code code-sm rise d1" style="margin-top:0">from mutagen import File<br><br>song = File("song.opus", easy=True)<br>tags = set(song["genre"][0].split(";"))<br>song["genre"] = ";".join(tags | {"late night"})<br>song.save()</div>
+<p class="note rise d2"><b>easy=True</b> gives the same keys for MP3, FLAC, Opus and M4A.</p>
+</div>
+<div class="steps rise d2" aria-label="What happens to the genre text: the string road trip;sing-along is split into a set, late night is added with a union, and the set is joined back into one string">
+<p class="step">"road trip;sing-along"</p>
+<p class="step-op">↓ split(";") → set</p>
+<p class="step">{"road trip", "sing-along"}</p>
+<p class="step-op">↓ | {"late night"}</p>
+<p class="step">{"road trip", "sing-along", "late night"}</p>
+<p class="step-op">↓ ";".join → save()</p>
+<p class="step step-last">"late night;road trip;sing-along"</p>
+</div>
+</div>
+<aside>About 35 seconds. mutagen is a pure Python library for audio metadata, pip install mutagen. Open the file with easy equals True and you get a dictionary-like object with the same keys across formats. On the right is what happens to the text: split on semicolons into a set, add a label with a union, join it back and save. Sets have no order, so the labels may come back in a different order. Trade-off: whatever genre was there before becomes a label too.</aside>
 </section>

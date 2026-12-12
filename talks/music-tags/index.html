@@ -72,6 +72,44 @@ section p{margin:0;}
 .find-url{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;color:var(--accent);font-weight:700;}
 .find-search{font-size:30px;line-height:1.4;color:var(--soft);margin-top:12px;}
 .find-search b{color:var(--ink);}
+.top{display:flex;gap:96px;align-items:center;}
+.top-text{flex:1;display:flex;flex-direction:column;}
+.file{width:640px;background:var(--surface);border-radius:28px;padding:40px 44px;display:flex;flex-direction:column;gap:14px;font-family:'JetBrains Mono','Courier New',monospace;}
+.file-name{font-size:32px;font-weight:700;color:var(--accent);margin-bottom:8px;}
+.meta{display:flex;gap:24px;align-items:baseline;font-size:28px;color:var(--ink);padding:10px 16px;border-radius:12px;}
+.meta-key{width:130px;color:var(--soft);font-size:26px;}
+.meta-hot{background:var(--green);font-weight:700;}
+.meta-hot .meta-key{color:var(--ink);}
+.asks{display:flex;gap:24px;margin-top:56px;flex-wrap:wrap;}
+.ask{font-size:32px;padding:14px 32px;border-radius:999px;color:var(--ink);background:var(--bg);}
+.ask b{margin-left:8px;}
+.anatomy{display:flex;flex-direction:column;margin-top:48px;}
+.anatomy-label{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;font-weight:700;color:var(--ink);margin-bottom:12px;}
+.bar{display:flex;height:120px;border-radius:16px;overflow:hidden;border:3px solid var(--ink);}
+.seg-tag{width:46%;background:var(--green);padding:16px 24px;display:flex;flex-direction:column;justify-content:center;gap:4px;border-right:3px solid var(--ink);}
+.seg-audio{flex:1;background:var(--bg);padding:16px 24px;display:flex;flex-direction:column;justify-content:center;gap:4px;}
+.seg-title{font-size:30px;font-weight:700;color:var(--ink);}
+.seg-sub{font-size:26px;color:var(--ink);font-family:'JetBrains Mono','Courier New',monospace;}
+.seg-audio .seg-sub{color:var(--soft);font-family:'Lexend',Verdana,sans-serif;}
+.steps{width:640px;display:flex;flex-direction:column;align-items:flex-start;}
+.step{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;line-height:1.35;background:var(--surface);color:var(--ink);padding:16px 22px;border-radius:14px;}
+.step-last{background:var(--green);font-weight:700;}
+.step-op{font-family:'JetBrains Mono','Courier New',monospace;font-size:26px;color:var(--accent);font-weight:700;padding:10px 0 10px 22px;}
+.icon{width:52px;height:52px;color:var(--accent);}
+.yt{display:flex;align-items:center;gap:32px;margin-top:44px;}
+.yt-card{background:var(--bg);border-radius:20px;padding:24px 32px;display:flex;flex-direction:column;gap:8px;}
+.yt-title{font-size:30px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.yt-row{font-size:26px;color:var(--soft);}
+.yt-file{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;color:var(--ink);}
+.yt-file b{background:var(--green);padding:2px 10px;border-radius:8px;}
+.yt-arrow{font-size:56px;color:var(--soft);}
+.conflict{margin-top:36px;background:var(--surface);border-radius:24px;padding:28px 36px;display:flex;flex-direction:column;gap:20px;}
+.conflict-title{font-size:32px;font-weight:700;color:var(--ink);}
+.conflict-row{display:flex;align-items:center;gap:28px;}
+.dev{font-size:28px;color:var(--ink);background:var(--bg);padding:12px 22px;border-radius:14px;}
+.dev b{color:var(--accent);}
+.files-out{display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;color:var(--ink);}
+.files-out .dupe{color:var(--accent);font-weight:700;}
 
 html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
 #stage{cursor:pointer;}
@@ -87,35 +125,66 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <main id="stage">
 <section aria-roledescription="slide" aria-label="Slide 1 of 10" id="cover" data-transition="fade">
 <p class="eyebrow">PyDelhi lightning talk · 5 minutes</p>
+<div class="top">
+<div class="top-text">
 <h1 class="rise">Tags that live inside your music files</h1>
-<p class="lead rise d1" style="margin-top:44px;max-width:1400px">yt-dlp, mutagen and Syncthing: label a song once, and the label goes everywhere the file goes.</p>
+<p class="lead rise d1" style="margin-top:44px">yt-dlp, mutagen and Syncthing: label a song once, and the label goes everywhere the file goes.</p>
+</div>
+<div class="file rise d2" aria-label="A song file with its details: title Sunroof Down, artist The Long Drive, genre road trip;sing-along">
+<p class="file-name">Sunroof Down.opus</p>
+<p class="meta"><span class="meta-key">title</span>Sunroof Down</p>
+<p class="meta"><span class="meta-key">artist</span>The Long Drive</p>
+<p class="meta meta-hot"><span class="meta-key">genre</span>road trip;sing-along</p>
+</div>
+</div>
 <div class="spacer"></div>
 <p class="byline">Devank Nassa</p>
 <p class="byline-sub">github.com/DevankNassa</p>
-<aside>About 15 seconds. Hi everyone, I’m Devank. Five minutes on one idea: put your own labels inside your music files, then let Python tools and Syncthing do the rest.</aside>
+<aside>About 15 seconds. Hi everyone, I’m Devank. Five minutes on one idea: put your own labels inside your music files, like the genre line on the right, then let Python tools and Syncthing do the rest.</aside>
 </section>
 <section aria-roledescription="slide" aria-label="Slide 2 of 10" id="problem" class="statement" data-transition="fade">
 <h2 class="rise">A playlist is a guess you made last month.</h2>
 <p class="lead rise d1">Today I want road-trip songs I can sing along to, with nothing explicit, because my parents are in the car.</p>
-<aside>About 25 seconds. Quick show of hands: who has a playlist they never play any more? Playlists are frozen. What I want changes every time I press play. So instead of making playlists, I label songs once and ask for a mix.</aside>
+<div class="asks rise d2"><span class="ask">road trip <b>Only</b></span><span class="ask">sing-along <b>Any</b></span><span class="ask">explicit <b>No</b></span></div>
+<aside>About 25 seconds. Quick show of hands: who has a playlist they never play any more? Playlists are frozen. What I want changes every time I press play. That sentence is really three rules: only road trip, any sing-along, no explicit. So instead of making playlists, I label songs once and ask for a mix.</aside>
 </section>
 <section aria-roledescription="slide" aria-label="Slide 3 of 10" id="files" class="paper" data-transition="fade">
 <p class="eyebrow">The idea</p>
 <h2 class="rise">Put the labels in the file itself</h2>
-<div class="code rise d1"><span class="prompt">$</span> ffprobe -v quiet -show_entries format_tags=genre \<br>&nbsp;&nbsp;-of csv=p=0 song.mp3<br><span class="out">road trip;sing-along;summer</span></div>
-<div class="facts rise d2">
+<div class="anatomy rise d1" aria-label="Diagram of song.mp3: a tag block at the start holding title, artist and genre, followed by the audio">
+<p class="anatomy-label">song.mp3</p>
+<div class="bar">
+<div class="seg-tag"><span class="seg-title">Tag block</span><span class="seg-sub">genre=road trip;sing-along</span></div>
+<div class="seg-audio"><span class="seg-title">Audio</span><span class="seg-sub">the sound itself, untouched</span></div>
+</div>
+</div>
+<div class="code rise d2"><span class="prompt">$</span> ffprobe -v quiet -show_entries format_tags=genre \<br>&nbsp;&nbsp;-of csv=p=0 song.mp3<br><span class="out">road trip;sing-along;summer</span></div>
+<div class="facts rise d3">
 <p class="fact">No database, no account</p>
 <p class="fact">Survives cp, rsync and Syncthing</p>
 <p class="fact">Any tag editor can read it</p>
 </div>
-<aside>About 35 seconds. Every music file already has a metadata block: title, artist, genre. I use the genre field for my own labels, separated by semicolons. Here ffprobe reads them straight out of an MP3. No database, so copying or syncing the file carries the labels with it. One catch for Opus files: ffprobe shows the same tags under stream_tags instead of format_tags.</aside>
+<aside>About 35 seconds. Every music file has a small block of details before the audio: title, artist, genre. I use the genre field for my own labels, separated by semicolons. Here ffprobe reads them straight out of an MP3. No database, so copying or syncing the file carries the labels with it. One catch for Opus files: ffprobe shows the same tags under stream_tags instead of format_tags.</aside>
 </section>
 <section aria-roledescription="slide" aria-label="Slide 4 of 10" id="python" data-transition="fade">
 <p class="eyebrow">Python</p>
 <h2 class="rise">Read and write them with mutagen</h2>
-<div class="code code-sm rise d1">from mutagen import File<br><br>song = File("song.opus", easy=True)<br>tags = set(song["genre"][0].split(";"))<br>song["genre"] = ";".join(tags | {"late night"})<br>song.save()</div>
-<p class="note rise d2"><b>easy=True</b> gives the same keys for MP3, FLAC, Opus and M4A, so one script handles the whole library.</p>
-<aside>About 35 seconds. mutagen is a pure Python library for audio metadata, pip install mutagen. Open the file with easy equals True and you get a dictionary-like object with the same keys across formats. Split genre on semicolons and you have a Python set. Add a label, join, save. Trade-off: whatever genre was there before becomes a label too. I tested this exact snippet on MP3, FLAC and Opus.</aside>
+<div class="split" style="margin-top:48px;gap:64px">
+<div class="split-text">
+<div class="code code-sm rise d1" style="margin-top:0">from mutagen import File<br><br>song = File("song.opus", easy=True)<br>tags = set(song["genre"][0].split(";"))<br>song["genre"] = ";".join(tags | {"late night"})<br>song.save()</div>
+<p class="note rise d2"><b>easy=True</b> gives the same keys for MP3, FLAC, Opus and M4A.</p>
+</div>
+<div class="steps rise d2" aria-label="What happens to the genre text: the string road trip;sing-along is split into a set, late night is added with a union, and the set is joined back into one string">
+<p class="step">"road trip;sing-along"</p>
+<p class="step-op">↓ split(";") → set</p>
+<p class="step">{"road trip", "sing-along"}</p>
+<p class="step-op">↓ | {"late night"}</p>
+<p class="step">{"road trip", "sing-along", "late night"}</p>
+<p class="step-op">↓ ";".join → save()</p>
+<p class="step step-last">"late night;road trip;sing-along"</p>
+</div>
+</div>
+<aside>About 35 seconds. mutagen is a pure Python library for audio metadata, pip install mutagen. Open the file with easy equals True and you get a dictionary-like object with the same keys across formats. On the right is what happens to the text: split on semicolons into a set, add a label with a union, join it back and save. Sets have no order, so the labels may come back in a different order. Trade-off: whatever genre was there before becomes a label too.</aside>
 </section>
 <section aria-roledescription="slide" aria-label="Slide 5 of 10" id="mix" data-transition="fade">
 <div class="split">
@@ -133,13 +202,13 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <p class="eyebrow">Bring your own files</p>
 <h2 class="rise">My music pipeline</h2>
 <div class="flow rise d1">
-<div class="node"><span class="node-name">yt-dlp</span><span class="node-job">downloads songs and labels them</span></div>
+<div class="node"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Download icon"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><span class="node-name">yt-dlp</span><span class="node-job">downloads songs and labels them</span></div>
 <div class="arrow">→</div>
-<div class="node"><span class="node-name">~/Music/Sync</span><span class="node-job">one plain folder on the laptop</span></div>
+<div class="node"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Folder icon"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="node-name">~/Music/Sync</span><span class="node-job">one plain folder on the laptop</span></div>
 <div class="arrow">→</div>
-<div class="node"><span class="node-name">Syncthing</span><span class="node-job">copies it to every device, no cloud</span></div>
+<div class="node"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Sync icon"><path d="M20 12a8 8 0 0 1-14 5"/><path d="M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4"/><path d="M6 21v-4h4"/></svg><span class="node-name">Syncthing</span><span class="node-job">copies it to every device, no cloud</span></div>
 <div class="arrow">→</div>
-<div class="node"><span class="node-name">The player</span><span class="node-job">reads the labels on phone and laptop</span></div>
+<div class="node"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Laptop and phone icon"><rect x="2" y="5" width="13" height="9" rx="1"/><path d="M1 17h15"/><rect x="18" y="8" width="5" height="11" rx="1"/></svg><span class="node-name">The player</span><span class="node-job">reads the labels on phone and laptop</span></div>
 </div>
 <p class="loop rise d2">↺ Label a song on the phone, and the label goes back to the laptop inside the file</p>
 <div class="types rise d3"><span class="types-label">Formats:</span><span class="chip">mp3</span><span class="chip">flac</span><span class="chip">m4a</span><span class="chip">aac</span><span class="chip">ogg</span><span class="chip">opus</span><span class="chip">wav</span></div>
@@ -148,10 +217,14 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <section aria-roledescription="slide" aria-label="Slide 7 of 10" id="ytdlp" class="paper" data-transition="fade">
 <p class="eyebrow">yt-dlp, a Python tool</p>
 <h2 class="rise">A playlist name becomes a tag</h2>
-<div class="code rise d1"><span class="prompt">$</span> yt-dlp -x --embed-metadata \<br>&nbsp;&nbsp;--parse-metadata "playlist_title:%(genre)s" \<br>&nbsp;&nbsp;-o "~/Music/Sync/%(title)s.%(ext)s" \<br>&nbsp;&nbsp;"&lt;playlist URL&gt;"</div>
-<p class="note rise d2"><b>-x</b> keeps the best audio (usually Opus, no re-encode). The playlist’s name goes into genre, so a playlist called “road trip” arrives already tagged <b>road trip</b>.</p>
+<div class="code code-sm rise d1"><span class="prompt">$</span> yt-dlp -x --embed-metadata \<br>&nbsp;&nbsp;--parse-metadata "playlist_title:%(genre)s" \<br>&nbsp;&nbsp;-o "~/Music/Sync/%(title)s.%(ext)s" \<br>&nbsp;&nbsp;"&lt;playlist URL&gt;"</div>
+<div class="yt rise d2" aria-label="A YouTube playlist called road trip with three songs becomes three Opus files, each with genre set to road trip">
+<div class="yt-card"><p class="yt-title">Playlist: road trip</p><p class="yt-row">Sunroof Down</p><p class="yt-row">Campfire Song</p><p class="yt-row">Open Highway</p></div>
+<span class="yt-arrow">→</span>
+<div class="yt-card"><p class="yt-file">Sunroof Down.opus · <b>genre=road trip</b></p><p class="yt-file">Campfire Song.opus · <b>genre=road trip</b></p><p class="yt-file">Open Highway.opus · <b>genre=road trip</b></p></div>
+</div>
 <p class="note rise d3"><b>Only download what you have the right to:</b> your own uploads, Creative Commons, artists who allow it.</p>
-<aside>About 40 seconds. yt-dlp is written in Python, and --parse-metadata copies one field into another. Here it copies the playlist title into genre, so every song from a playlist called road trip lands already labelled. Minus x extracts audio only, usually Opus, without re-encoding. And the honest bit: YouTube’s terms don’t allow downloading most videos, so use this for music you have the right to keep.</aside>
+<aside>About 40 seconds. yt-dlp is written in Python, and --parse-metadata copies one field into another. Here it copies the playlist title into genre, so every song from a playlist called road trip lands already labelled, as in the picture. Minus x keeps only the audio, usually Opus, without re-encoding. And the honest bit: YouTube’s terms don’t allow downloading most videos, so use this for music you have the right to keep.</aside>
 </section>
 <section aria-roledescription="slide" aria-label="Slide 8 of 10" id="syncthing" data-transition="fade">
 <p class="eyebrow">Syncthing</p>
@@ -160,10 +233,17 @@ html,body{margin:0;height:100%;background:#1F1B16;overflow:hidden;touch-action:p
 <div class="layer"><span class="layer-name">One shared folder</span><span class="layer-job">every device points its player at it</span></div>
 <div class="layer"><span class="layer-name">New songs</span><span class="layer-job">the player rescans when you come back</span></div>
 <div class="layer"><span class="layer-name">Android</span><span class="layer-job">writes through the folder you picked</span></div>
-<div class="layer"><span class="layer-name">Same song, two devices</span><span class="layer-job">Syncthing keeps a .sync-conflict copy</span></div>
 </div>
-<p class="wanted rise d2"><b>Rule of thumb:</b> tag on one device at a time.</p>
-<aside>About 35 seconds. Syncthing is peer to peer, no cloud, and it only sees files, which is exactly why labels in the file work. When you come back to the player it rescans, so songs that arrived in the background show up. On Android, files Syncthing created can’t be written by path, so the player writes through the folder permission you granted. One catch: label the same song on two devices before they sync and Syncthing keeps both, renaming one to sync-conflict. So label on one device at a time.</aside>
+<div class="conflict rise d2" aria-label="If the same song is tagged on the laptop and the phone before they sync, Syncthing keeps both versions: the original file and a copy named with sync-conflict">
+<p class="conflict-title">Tag one song on two devices before they sync, and you get two files:</p>
+<div class="conflict-row">
+<span class="dev">Laptop: <b>+ late night</b></span>
+<span class="dev">Phone: <b>+ summer</b></span>
+<span class="yt-arrow">→</span>
+<div class="files-out"><span>Sunroof Down.opus</span><span class="dupe">Sunroof Down.sync-conflict-20261212-101500-ABCDEFG.opus</span></div>
+</div>
+</div>
+<aside>About 35 seconds. Syncthing is peer to peer, no cloud, and it only sees files, which is exactly why labels in the file work. When you come back to the player it rescans, so songs that arrived in the background show up. On Android, files Syncthing created can’t be written by path, so the player writes through the folder permission you granted. One catch, shown at the bottom: label the same song on two devices before they sync and Syncthing keeps both, renaming one to sync-conflict with the date and a device ID. So label on one device at a time.</aside>
 </section>
 <section aria-roledescription="slide" aria-label="Slide 9 of 10" id="try" data-transition="fade">
 <p class="eyebrow">Take home</p>

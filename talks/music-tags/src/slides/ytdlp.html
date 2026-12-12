@@ -1,8 +1,12 @@
 <section id="ytdlp" class="paper" data-transition="fade">
 <p class="eyebrow">yt-dlp, a Python tool</p>
 <h2 class="rise">A playlist name becomes a tag</h2>
-<div class="code rise d1"><span class="prompt">$</span> yt-dlp -x --embed-metadata \<br>&nbsp;&nbsp;--parse-metadata "playlist_title:%(genre)s" \<br>&nbsp;&nbsp;-o "~/Music/Sync/%(title)s.%(ext)s" \<br>&nbsp;&nbsp;"&lt;playlist URL&gt;"</div>
-<p class="note rise d2"><b>-x</b> keeps the best audio (usually Opus, no re-encode). The playlist’s name goes into genre, so a playlist called “road trip” arrives already tagged <b>road trip</b>.</p>
+<div class="code code-sm rise d1"><span class="prompt">$</span> yt-dlp -x --embed-metadata \<br>&nbsp;&nbsp;--parse-metadata "playlist_title:%(genre)s" \<br>&nbsp;&nbsp;-o "~/Music/Sync/%(title)s.%(ext)s" \<br>&nbsp;&nbsp;"&lt;playlist URL&gt;"</div>
+<div class="yt rise d2" aria-label="A YouTube playlist called road trip with three songs becomes three Opus files, each with genre set to road trip">
+<div class="yt-card"><p class="yt-title">Playlist: road trip</p><p class="yt-row">Sunroof Down</p><p class="yt-row">Campfire Song</p><p class="yt-row">Open Highway</p></div>
+<span class="yt-arrow">→</span>
+<div class="yt-card"><p class="yt-file">Sunroof Down.opus · <b>genre=road trip</b></p><p class="yt-file">Campfire Song.opus · <b>genre=road trip</b></p><p class="yt-file">Open Highway.opus · <b>genre=road trip</b></p></div>
+</div>
 <p class="note rise d3"><b>Only download what you have the right to:</b> your own uploads, Creative Commons, artists who allow it.</p>
-<aside>About 40 seconds. yt-dlp is written in Python, and --parse-metadata copies one field into another. Here it copies the playlist title into genre, so every song from a playlist called road trip lands already labelled. Minus x extracts audio only, usually Opus, without re-encoding. And the honest bit: YouTube’s terms don’t allow downloading most videos, so use this for music you have the right to keep.</aside>
+<aside>About 40 seconds. yt-dlp is written in Python, and --parse-metadata copies one field into another. Here it copies the playlist title into genre, so every song from a playlist called road trip lands already labelled, as in the picture. Minus x keeps only the audio, usually Opus, without re-encoding. And the honest bit: YouTube’s terms don’t allow downloading most videos, so use this for music you have the right to keep.</aside>
 </section>
