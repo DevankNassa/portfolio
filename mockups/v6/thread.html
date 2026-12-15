@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devank Nassa · the thread</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f1ea;--ink:#151515;--mute:#6b6760;--red:#d8402c;--serif:"Newsreader",Georgia,serif;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;background:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.stage{position:fixed;inset:0;overflow:hidden}
+.track{position:absolute;left:0;top:0;height:100%;will-change:transform;z-index:1}
+#line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#walker{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.sec{position:absolute;top:0;height:100%}
+.bgword{position:absolute;top:50%;transform:translateY(-58%);font:500 34vh/1 var(--serif);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px rgba(21,21,21,.09);white-space:nowrap;z-index:0;pointer-events:none;will-change:transform}
+.pics,.txt,.deco{position:absolute;z-index:3;will-change:transform}
+.txt{z-index:4}
+.kicker{font:500 12.5px/1.3 var(--mono);color:var(--red);letter-spacing:.02em;margin:0 0 10px}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(46px,7.4vw,118px);line-height:.95}
+h1 em,h2 em{font-style:italic}
+h2{font-size:clamp(36px,4.6vw,68px);line-height:1}
+.short{font:400 italic clamp(19px,1.7vw,25px)/1.3 var(--serif);margin:12px 0 14px}
+.txt p{margin:0 0 10px;max-width:40ch;color:#2b2925}
+.status{font:400 12.5px/1.45 var(--mono) !important;color:var(--mute) !important}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px !important;font-weight:500}
+.links a{text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--red)}
+.links a:hover{color:var(--red)}
+.phone{width:clamp(130px,13vw,210px);aspect-ratio:836/1744;border-radius:22px;background:#111;padding:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.12)}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:17px;display:block}
+.browser{border-radius:12px;background:#fff;box-shadow:0 30px 70px -24px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.1);overflow:hidden;border:1px solid rgba(0,0,0,.08)}
+.browser::before{content:"";display:block;height:22px;background:#ecebe7 radial-gradient(circle at 12px 11px,#ff5f57 4px,transparent 4.5px),#ecebe7;background:radial-gradient(circle at 14px 11px,#ff5f57 4px,transparent 4.5px),radial-gradient(circle at 28px 11px,#febc2e 4px,transparent 4.5px),radial-gradient(circle at 42px 11px,#28c840 4px,transparent 4.5px),#ecebe7}
+.browser img{display:block;width:100%;height:auto}
+.poster img{display:block;width:100%;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -10px}}
+.ball{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ff8a7a 0 8%,#d8402c 30%,#8e1c12 100%);display:grid;place-items:center;box-shadow:0 26px 30px -14px rgba(0,0,0,.4)}
+.ball span{width:46px;height:46px;border-radius:50%;background:#fbf6ea;display:grid;place-items:center;font:600 26px/1 var(--serif)}
+.card{width:min(360px,80vw);padding:22px 22px 20px;background:#fbf8f1;border:1px solid rgba(0,0,0,.12);box-shadow:0 24px 50px -24px rgba(0,0,0,.35);rotate:-3deg}
+.card b{font:400 30px/1.05 var(--serif);display:block;margin-bottom:8px}
+.card span{font:400 12.5px/1.5 var(--mono);color:var(--mute)}
+.top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:16px 22px;font:500 13px/1 var(--sans);pointer-events:none}
+.top > *{pointer-events:auto}
+.top b{font:500 20px/1 var(--serif)}
+.top .sp{flex:1}
+.top a{text-decoration:none}
+.top a:hover{text-decoration:underline}
+.prog{position:fixed;left:22px;right:22px;bottom:18px;height:2px;background:rgba(21,21,21,.08);z-index:20;pointer-events:none}
+.prog i{display:block;height:100%;width:0;background:var(--ink)}
+.hint{position:absolute;font:400 13px/1.4 var(--mono);color:var(--mute)}
+.hint kbd{font:inherit;border:1px solid rgba(0,0,0,.2);border-radius:4px;padding:0 4px}
+.loomwrap{position:absolute;z-index:3}
+#rug{display:block;width:100%;height:auto;image-rendering:pixelated}
+.loombeam{height:16px;background:#6d4630;border:2px solid var(--ink);border-radius:3px;margin:0 -16px 6px}
+.endtxt{position:absolute;z-index:4;opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s}
+.endtxt.on{opacity:1;transform:none}
+.email{display:inline-block;margin-top:6px;padding:12px 20px;background:var(--ink);color:#fff;text-decoration:none !important;border-radius:999px;font:500 15px var(--sans)}
+.email:hover{background:var(--red);color:#fff !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){
+  .top{padding:12px 14px;gap:12px;font-size:12px}.top .hide-s{display:none}
+  .txt p{font-size:15px}
+  .phone{width:min(26vw,15vh);border-radius:14px;padding:4px;margin-top:0 !important}.phone img{border-radius:11px}
+  .pics{display:flex;justify-content:center}
+  h2{font-size:34px}.short{font-size:18px;margin:8px 0 10px}
+  .txt p{font-size:14.5px;line-height:1.5;margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <b>Devank Nassa</b>
+  <span class="sp"></span>
+  <a href="./" class="hide-s">Options</a>
+  <a href="../../plain.html">Plain version</a>
+  <a href="mailto:devanknassa@gmail.com">Email</a>
+</header>
+<div class="stage" id="stage">
+  <canvas id="line" aria-hidden="true"></canvas>
+  <div class="track" id="track"></div>
+  <canvas id="walker" aria-hidden="true"></canvas>
+</div>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<div id="spacer" aria-hidden="true"></div>
+
+<script type="module">
+import { me, projects, esc } from './content.js';
+import { initWreck } from './wreck.js';
+const $ = (s) => document.querySelector(s);
+const track = $('#track'), lineCv = $('#line'), walkCv = $('#walker');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const WORDS = { 'instant-playlist': 'faders', saanjh: 'bedroom', kosh: 'ledger', chemistry: 'salt', lottery: 'odds', 'ai-class': 'together' };
+const NUM = ['i', 'ii', 'iii', 'iv', 'v', 'vi'];
+
+// ---------------------------------------------------------------- build the sections (DOM order = reading order)
+function picsHTML(p) {
+  if (p.id === 'instant-playlist') return p.pics.map((x, i) => `<div class="phone float" style="rotate:${i ? 5 : -6}deg;animation-delay:${i * -2}s;margin-left:${i ? '-14px' : 0};margin-top:${i ? '50px' : 0}"><img src="${x.src}" alt="${esc(x.alt)}" width="${x.w}" height="${x.h}"></div>`).join('');
+  if (p.id === 'chemistry') return `<div class="poster float" style="rotate:4deg"><img src="${p.pics[0].src}" alt="${esc(p.pics[0].alt)}" width="540" height="960"></div>`;
+  if (p.id === 'ai-class') return `<div class="card float"><b>A class, then a week of setup.</b><span>2–3 jobs your team does every day · Hindi or English · Delhi NCR or video call</span></div>`;
+  if (p.id === 'lottery') return `<div class="browser float" style="rotate:-2deg"><img src="${p.pics[0].src}" alt="${esc(p.pics[0].alt)}" width="${p.pics[0].w}" height="${p.pics[0].h}"></div><div class="ball float" style="position:absolute;right:-34px;bottom:-40px;animation-delay:-3s"><span>7</span></div>`;
+  return `<div class="browser float" style="rotate:${p.id === 'kosh' ? 2 : -2}deg"><img src="${p.pics[0].src}" alt="${esc(p.pics[0].alt)}" width="${p.pics[0].w}" height="${p.pics[0].h}"></div>`;
+}
+let html = `<section class="sec" data-k="intro" aria-label="Introduction">
+  <div class="txt" data-role="txt">
+    <p class="kicker">${esc(me.role)}</p>
+    <h1>I build<br><em>whole</em> products.</h1>
+    <p style="margin-top:22px;font-size:17px">${esc(me.intro)}</p>
+    <p class="links"><a href="mailto:${me.email}">Email me</a>${me.links.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join('')}</p>
+  </div>
+  <p class="hint" data-role="hint">Scroll, and I'll walk you through six things I made →</p>
+</section>`;
+projects.forEach((p, i) => {
+  html += `<section class="sec" data-k="${p.id}" id="${p.id}" aria-label="${esc(p.title)}">
+    <div class="bgword" data-depth="0.55" aria-hidden="true">${WORDS[p.id]}</div>
+    <div class="pics" data-role="pics" data-depth="1.06">${picsHTML(p)}</div>
+    <div class="txt" data-role="txt">
+      <p class="kicker">${NUM[i]}. ${esc(p.kind)}</p>
+      <h2>${esc(p.title.replace('Work with me: ', ''))}</h2>
+      <p class="short">${esc(p.short)}</p>
+      <p>${esc(p.text)}</p>
+      <p class="status">${esc(p.status)}</p>
+      <p class="links">${p.links.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join('')}</p>
+    </div>
+  </section>`;
+});
+html += `<section class="sec" data-k="end" aria-label="Get in touch">
+  <div class="loomwrap" data-role="loom"><div class="loombeam"></div><canvas id="rug" width="60" height="78" aria-hidden="true"></canvas></div>
+  <div class="endtxt" data-role="end">
+    <p class="kicker">That's the whole thread</p>
+    <h2>Want to talk about<br>a <em>product problem?</em></h2>
+    <p style="margin:16px 0 8px">I'm looking for product engineering work, remote or hybrid from Delhi.</p>
+    <a class="email" href="mailto:${me.email}">${me.email}</a>
+    <p class="links">${me.links.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join('')}</p>
+  </div>
+</section>`;
+track.insertAdjacentHTML('beforeend', html);
+
+// ---------------------------------------------------------------- layout + the thread's path
+let W, H, mob, secs = [], L = 0, X, Y, NRM, TW = 0, SP = 3;
+function catmull(pts, seg = 28) {
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for (let k = 0; k < seg; k++) {
+      const t = k / seg, t2 = t * t, t3 = t2 * t;
+      out.push([
+        0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+        0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3),
+      ]);
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+function loopPts(cx, cy, r) { return [[cx - r * 0.3, cy + r], [cx + r, cy + r * 0.1], [cx + r * 0.15, cy - r], [cx - r, cy - r * 0.1], [cx - r * 0.1, cy + r * 0.95], [cx + r * 1.4, cy + r * 1.05]]; }
+
+function layout() {
+  W = innerWidth; H = innerHeight; mob = W < 760;
+  const secEls = [...track.querySelectorAll('.sec')];
+  let x = 0; secs = [];
+  const anchors = [];
+  for (const el of secEls) {
+    const k = el.dataset.k;
+    const w = k === 'intro' ? W * (mob ? 1 : 1.05) : k === 'end' ? W * (mob ? 1 : 1.0) : W * (mob ? 1 : 1.2);
+    el.style.left = x + 'px'; el.style.width = w + 'px';
+    const pics = el.querySelector('[data-role=pics]'), txt = el.querySelector('[data-role=txt]');
+    const base = H * (mob ? 0.43 : 0.7);
+    if (k === 'intro') {
+      Object.assign(txt.style, mob ? { left: W * 0.06 + 'px', top: H * 0.1 + 'px', width: W * 0.88 + 'px' } : { left: W * 0.07 + 'px', top: H * 0.13 + 'px', width: Math.min(W * 0.52, 720) + 'px' });
+      const hint = el.querySelector('[data-role=hint]');
+      Object.assign(hint.style, mob ? { left: W * 0.06 + 'px', top: H * 0.86 + 'px' } : { left: W * 0.66 + 'px', top: H * 0.8 + 'px' });
+      anchors.push([W * (mob ? 0.1 : 0.06), base + 20], [W * 0.22, base + 30], [W * 0.5, base - (mob ? -10 : 10)], [W * 0.8, base + 34]);
+    } else if (k === 'end') {
+      const loom = el.querySelector('[data-role=loom]'), end = el.querySelector('[data-role=end]');
+      const lw = mob ? W * 0.5 : Math.min(W * 0.22, 300);
+      Object.assign(loom.style, mob ? { left: W * 0.25 + 'px', top: H * 0.12 + 'px', width: lw + 'px' } : { left: W * 0.12 + 'px', top: H * 0.16 + 'px', width: lw + 'px' });
+      Object.assign(end.style, mob ? { left: W * 0.07 + 'px', top: H * 0.58 + 'px', width: W * 0.86 + 'px' } : { left: W * 0.47 + 'px', top: H * 0.26 + 'px', width: W * 0.44 + 'px' });
+      const lx = mob ? W * 0.25 : W * 0.12;
+      const beamY = H * (mob ? 0.12 : 0.16) - 2;
+      anchors.push([x + W * 0.0, base], [x + lx - W * 0.06, beamY + H * 0.2], [x + lx - 30, beamY + 6], [x + lx + 10, beamY], [x + lx + lw * 0.5, beamY]);
+    } else {
+      const i = projects.findIndex((p) => p.id === k);
+      const tall = k === 'instant-playlist' || k === 'chemistry';
+      if (mob) {
+        Object.assign(pics.style, { left: W * (tall ? 0.18 : 0.07) + 'px', top: H * 0.085 + 'px', width: (tall ? W * 0.64 : W * 0.86) + 'px' });
+        if (k === 'chemistry') Object.assign(pics.style, { width: W * 0.27 + 'px', left: W * 0.36 + 'px' });
+        if (k === 'ai-class') pics.style.width = W * 0.8 + 'px';
+        Object.assign(txt.style, { left: W * 0.07 + 'px', top: H * 0.48 + 'px', width: W * 0.86 + 'px' });
+        anchors.push([x + W * 0.05, base + 8], [x + W * 0.45, base - 6]);
+        if (i % 2 === 0) anchors.push(...loopPts(x + W * 0.72, base - 30, 36));
+        anchors.push([x + W * 0.96, base + 10]);
+      } else {
+        const pw = tall ? (k === 'chemistry' ? W * 0.2 : W * 0.32) : k === 'ai-class' ? W * 0.3 : W * 0.44;
+        const flip = i % 2 === 1;
+        Object.assign(pics.style, { left: (flip ? W * 0.62 : W * 0.08) + (k === 'chemistry' ? W * 0.1 : 0) + 'px', top: H * (tall ? 0.12 : 0.16) + 'px', width: pw + 'px' });
+        Object.assign(txt.style, { left: (flip ? W * 0.12 : W * 0.6) + 'px', top: H * 0.14 + 'px', width: Math.min(W * 0.34, 520) + 'px' });
+        const lc = W * 0.54;
+        anchors.push([x + W * 0.04, base + 10], [x + W * 0.3, base + (flip ? -14 : 26)]);
+        anchors.push(...loopPts(x + lc, base - 60, 52));
+        anchors.push([x + W * 0.85, base + (flip ? 30 : -10)]);
+      }
+      const words = el.querySelector('.bgword');
+      words.style.left = W * 0.1 + 'px';
+    }
+    secs.push({ el, x, w, k });
+    x += w;
+  }
+  TW = x; track.style.width = TW + 'px';
+  // sample the spline, then resample by arc length
+  const raw = catmull(anchors);
+  const pts = [raw[0]]; let acc = 0;
+  for (let i = 1; i < raw.length; i++) {
+    const [ax, ay] = raw[i - 1], [bx, by] = raw[i];
+    let d = Math.hypot(bx - ax, by - ay), t0 = 0;
+    while (acc + d >= SP) { const need = SP - acc; t0 += need / Math.hypot(bx - ax, by - ay); pts.push([ax + (bx - ax) * t0, ay + (by - ay) * t0]); d -= need; acc = 0; }
+    acc += d;
+  }
+  X = Float32Array.from(pts, (p) => p[0]); Y = Float32Array.from(pts, (p) => p[1]);
+  NRM = new Float32Array(X.length * 2);
+  for (let i = 0; i < X.length; i++) {
+    const a = Math.max(0, i - 1), b = Math.min(X.length - 1, i + 1);
+    let tx = X[b] - X[a], ty = Y[b] - Y[a]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+    NRM[i * 2] = -ty; NRM[i * 2 + 1] = tx; // left normal; flip to "down" when the thread runs right
+  }
+  L = (X.length - 1) * SP;
+  // the page scrolls vertically; that drives the walk
+  $('#spacer').style.height = H + L * (mob ? 0.75 : 0.62) + 'px';
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  for (const cv of [lineCv, walkCv]) { cv.width = W * dpr; cv.height = H * dpr; }
+  lineCv.style.width = W + 'px'; lineCv.style.height = H + 'px';
+  lc.setTransform(dpr, 0, 0, dpr, 0, 0); wc.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+const lc = lineCv.getContext('2d'), wc = walkCv.getContext('2d');
+
+// ---------------------------------------------------------------- the end rug (knots)
+const rugCv = $('#rug'), rc = rugCv.getContext('2d');
+const RW = 60, RH = 78, knots = [];
+(() => {
+  const N = '#16234a', I = '#efe6d3', B = '#3f64a8', R = '#b8432f', G = '#c9a46e';
+  for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) {
+    const ex = Math.min(x, RW - 1 - x), ey = Math.min(y, RH - 1 - y), e = Math.min(ex, ey);
+    let c = N;
+    if (e < 2) c = R; else if (e < 3) c = I; else if (e < 8) c = ((x + y) % 6 < 3) ? B : N; else if (e < 9) c = I;
+    else {
+      const cx = x - RW / 2 + 0.5, cy = y - RH / 2 + 0.5;
+      const d = Math.abs(cx) / 14 + Math.abs(cy) / 20;
+      if (d < 1) c = d < 0.55 ? (d < 0.3 ? R : I) : d < 0.62 ? G : B;
+      else c = ((Math.abs(cx) + Math.abs(cy)) % 8 === 0) ? B : N;
+      for (const [qx, qy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const dd = Math.hypot(cx - qx * 18, cy - qy * 26); if (dd < 4) c = dd < 2 ? R : I; }
+    }
+    knots.push(c);
+  }
+})();
+let woven = -1;
+function weave(rows) {
+  rows = Math.max(0, Math.min(RH, Math.round(rows)));
+  if (rows === woven) return;
+  rc.clearRect(0, 0, RW, RH);
+  for (let y = 0; y < rows; y++) for (let x = 0; x < RW; x++) { rc.fillStyle = knots[y * RW + x]; rc.fillRect(x, y, 1, 1); }
+  if (rows < RH) { rc.fillStyle = 'rgba(21,21,21,.25)'; for (let x = 0; x < RW; x += 2) rc.fillRect(x, rows, 1, RH - rows); }
+  woven = rows;
+}
+
+// ---------------------------------------------------------------- motion state
+let s = 70, sv = 0, cam = 0, face = 1, phase = 0, pole = 0, poleV = 0, last = performance.now();
+const plucks = [];
+const IDX = (sv) => Math.max(0, Math.min(X.length - 1, Math.round(sv / SP)));
+function disp(i, t) {
+  // sag under the walker + travelling plucks
+  const si = i * SP;
+  let d = 0;
+  const ds = si - s;
+  const span = mob ? 150 : 220;
+  if (Math.abs(ds) < span) { const k = 1 - (ds / span) ** 2; d += k * k * (14 + Math.min(18, Math.abs(sv) * 0.01)); }
+  if (ds < 0 && !reduced) d += Math.sin(ds * 0.045 + t * 11) * Math.min(8, Math.abs(sv) * 0.004) * Math.exp(ds / 260);
+  for (const p of plucks) {
+    const age = t - p.t; const front = age * 900;
+    const g = Math.exp(-(((Math.abs(si - p.s) - front) / 90) ** 2)) + Math.exp(-(((si - p.s) / 60) ** 2));
+    d += Math.sin(age * 30) * p.a * Math.exp(-age * 2.4) * g;
+  }
+  return d;
+}
+function pointAt(i, t) {
+  const d = disp(i, t);
+  let nx = NRM[i * 2], ny = NRM[i * 2 + 1];
+  return [X[i] + nx * -d, Y[i] + ny * -d];
+}
+
+function drawLine(t) {
+  lc.clearRect(0, 0, W, H);
+  const a = Math.max(0, Math.floor((cam - 80) / SP) - 400), b = Math.min(X.length - 1, Math.ceil((cam + W + 80) / SP) + 400);
+  const wi = IDX(s);
+  // the thread still to walk: faint dashes
+  lc.save(); lc.translate(-cam, 0);
+  lc.strokeStyle = 'rgba(21,21,21,.22)'; lc.lineWidth = 1.2; lc.setLineDash([4, 6]);
+  lc.beginPath();
+  let started = false;
+  for (let i = Math.max(a, wi); i <= b; i++) { if (X[i] < cam - 60 || X[i] > cam + W + 60) { started = false; continue; } const [x, y] = pointAt(i, t); started ? lc.lineTo(x, y) : lc.moveTo(x, y); started = true; }
+  lc.stroke();
+  // the walked thread: solid
+  lc.setLineDash([]); lc.strokeStyle = '#151515'; lc.lineWidth = 2; lc.lineCap = 'round';
+  lc.beginPath(); started = false;
+  for (let i = a; i <= Math.min(b, wi); i++) { if (X[i] < cam - 60 || X[i] > cam + W + 60) { started = false; continue; } const [x, y] = pointAt(i, t); started ? lc.lineTo(x, y) : lc.moveTo(x, y); started = true; }
+  lc.stroke();
+  // spool at the start
+  if (cam < W) {
+    const [sx, sy] = [X[0] - 12, Y[0] - 4];
+    lc.fillStyle = '#c9a46e'; lc.strokeStyle = '#151515'; lc.lineWidth = 2;
+    lc.beginPath(); lc.roundRect(sx - 36, sy - 30, 16, 60, 4); lc.fill(); lc.stroke();
+    lc.fillStyle = '#d8402c'; lc.fillRect(sx - 20, sy - 22, 26, 44); lc.strokeRect(sx - 20, sy - 22, 26, 44);
+    lc.fillStyle = '#c9a46e'; lc.beginPath(); lc.roundRect(sx + 6, sy - 30, 16, 60, 4); lc.fill(); lc.stroke();
+    lc.strokeStyle = 'rgba(0,0,0,.25)'; lc.lineWidth = 1; for (let k = -18; k < 22; k += 4) { lc.beginPath(); lc.moveTo(sx - 20, sy + k); lc.lineTo(sx + 6, sy + k + 2); lc.stroke(); }
+  }
+  // paper tags hanging at each section
+  lc.font = '500 11px "Geist Mono", monospace'; lc.textBaseline = 'middle';
+  secs.forEach((sc, k) => {
+    if (mob || k === 0 || sc.k === "end") return;
+    const tx = sc.x + W * (mob ? 0.2 : 0.18);
+    if (tx < cam - 100 || tx > cam + W + 100) return;
+    let i = 0; let lo = 0, hi = X.length - 1; // first sample at or after tx
+    while (lo < hi) { const m = (lo + hi) >> 1; X[m] < tx ? (lo = m + 1) : (hi = m); } i = lo;
+    const [px, py] = pointAt(i, t);
+    const sw = Math.sin(t * 2 + k) * 0.06 + disp(i, t) * 0.012 * Math.sin(t * 9);
+    const label = `${NUM[k - 1]}. ${projects[k - 1].kind.toLowerCase()}`;
+    lc.save(); lc.translate(px, py); lc.rotate(sw);
+    lc.strokeStyle = '#151515'; lc.lineWidth = 1; lc.beginPath(); lc.moveTo(0, 0); lc.lineTo(0, 26); lc.stroke();
+    const tw = lc.measureText(label).width + 22;
+    lc.fillStyle = '#fbf8f1'; lc.strokeStyle = 'rgba(21,21,21,.5)';
+    lc.beginPath(); lc.moveTo(-tw / 2, 34); lc.lineTo(-tw / 2 + 8, 26); lc.lineTo(tw / 2, 26); lc.lineTo(tw / 2, 46); lc.lineTo(-tw / 2 + 8, 46); lc.closePath(); lc.fill(); lc.stroke();
+    lc.fillStyle = '#151515'; lc.fillText(label, -tw / 2 + 13, 36.5);
+    lc.restore();
+  });
+  lc.restore();
+}
+
+function drawWalker(t, dt) {
+  wc.clearRect(0, 0, W, H);
+  const i = IDX(s);
+  const a = pointAt(Math.max(0, i - 3), t), b = pointAt(Math.min(X.length - 1, i + 3), t), p = pointAt(i, t);
+  let ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  // balance: the pole swings against changes in the slope and speed
+  const target = -Math.max(-0.5, Math.min(0.5, sv * 0.00045)) + Math.sin(t * 1.3) * 0.05;
+  poleV += ((target - pole) * 40 - poleV * 5) * dt; pole += poleV * dt;
+  const moving = Math.abs(sv) > 12;
+  phase += Math.abs(sv) * dt * 0.045;
+  const sc = mob ? 0.85 : 1.2;
+  wc.save();
+  wc.translate(p[0] - cam, p[1]);
+  wc.rotate(ang);
+  wc.scale(sc * face, sc);
+  if (face < 0) wc.scale(1, 1);
+  wc.strokeStyle = '#151515'; wc.fillStyle = '#151515'; wc.lineWidth = 2.6; wc.lineCap = 'round'; wc.lineJoin = 'round';
+  const sw = moving ? Math.sin(phase) * 0.6 : 0.28;
+  // legs
+  wc.beginPath();
+  wc.moveTo(0, -30); wc.lineTo(Math.sin(sw) * 10, -2 + (moving ? Math.max(0, Math.cos(phase)) * -3 : 0));
+  wc.moveTo(0, -30); wc.lineTo(-Math.sin(sw) * 10, -2 + (moving ? Math.max(0, -Math.cos(phase)) * -3 : 0));
+  wc.moveTo(0, -30); wc.lineTo(0, -54);
+  wc.stroke();
+  // head
+  wc.beginPath(); wc.arc(2, -64, 8.5, 0, 7); wc.fill();
+  // scarf, streaming behind
+  wc.strokeStyle = '#d8402c'; wc.lineWidth = 4;
+  wc.beginPath(); wc.moveTo(0, -54);
+  const flow = Math.min(1, 0.35 + Math.abs(sv) * 0.002);
+  for (let k = 1; k <= 6; k++) wc.lineTo(-k * 5 * flow - 2, -54 + k * (1.6 - flow) + Math.sin(t * 9 - k) * 2 * flow);
+  wc.stroke();
+  // pole and arms
+  wc.save(); wc.translate(0, -46); wc.rotate(pole);
+  wc.strokeStyle = '#6d4630'; wc.lineWidth = 3;
+  wc.beginPath(); wc.moveTo(-62, Math.sin(t * 3) * 1.5); wc.quadraticCurveTo(0, 6, 62, -Math.sin(t * 3) * 1.5); wc.stroke();
+  wc.fillStyle = '#151515'; wc.beginPath(); wc.arc(-62, 0, 4, 0, 7); wc.arc(62, 0, 4, 0, 7); wc.fill();
+  wc.strokeStyle = '#151515'; wc.lineWidth = 2.4;
+  wc.beginPath(); wc.moveTo(-14, 3); wc.lineTo(0, -4); wc.lineTo(14, 3); wc.stroke();
+  wc.restore();
+  wc.restore();
+}
+
+// parallax + float for DOM layers
+const layers = () => [...track.querySelectorAll('[data-depth]')].map((el) => ({ el, d: +el.dataset.depth, sec: el.closest('.sec') }));
+let LAY = [];
+
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const t = now / 1000;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const prog = max > 0 ? scrollY / max : 0;
+  const S0 = 70, target = S0 + prog * (L - S0);
+  const prev = s;
+  s += (target - s) * Math.min(1, dt * (reduced ? 20 : 5.5));
+  if (Math.abs(target - s) < 0.3) s = target;
+  sv = (s - prev) / (dt || 1 / 60);
+  if (Math.abs(sv) > 20) face = sv > 0 ? 1 : -1;
+  const i = IDX(s);
+  let camT = Math.max(0, Math.min(TW - W, X[i] - W * 0.4));
+  if (mob) { const sc = secs.findLast((q) => q.x <= X[i] + 1) || secs[0]; camT = Math.min(TW - W, sc.x); }
+  const endB = Math.max(0, Math.min(1, (prog - 0.88) / 0.07));
+  camT += (TW - W - camT) * endB * endB * (3 - 2 * endB);
+  cam += (camT - cam) * Math.min(1, dt * 6);
+  track.style.transform = `translate3d(${-cam}px,0,0)`;
+  for (const l of LAY) { const off = (cam - parseFloat(l.sec.style.left)) * (1 - l.d); l.el.style.translate = `${off}px 0`; }
+  for (let k = plucks.length - 1; k >= 0; k--) if (t - plucks[k].t > 3) plucks.splice(k, 1);
+  drawLine(t); drawWalker(t, dt);
+  // the loom weaves as you arrive
+  weave(Math.max(0, Math.min(1, (prog - 0.93) / 0.055)) * RH);
+  $('[data-role=end]').classList.toggle('on', prog > 0.975);
+  $('#prog').style.width = prog * 100 + '%';
+  requestAnimationFrame(frame);
+}
+
+addEventListener('wreck:hit', (e) => {
+  const { x, y } = e.detail;
+  // pluck the thread if the shot lands near it
+  let best = -1, bd = 1e9;
+  const a = Math.max(0, Math.floor((cam - 80) / SP) - 400), b = Math.min(X.length - 1, Math.ceil((cam + W + 80) / SP) + 400);
+  for (let i = a; i <= b; i += 2) { const d = Math.hypot(X[i] - cam - x, Y[i] - y); if (d < bd) { bd = d; best = i; } }
+  if (best >= 0 && bd < 90) plucks.push({ s: best * SP, a: 26 * (1 - bd / 120), t: performance.now() / 1000 });
+});
+// click on the thread to pluck it
+addEventListener('pointerdown', (e) => {
+  if (document.documentElement.classList.contains('wk-mode') || e.target.closest('a,button')) return;
+  let best = -1, bd = 1e9;
+  for (let i = 0; i < X.length; i += 2) { const px = X[i] - cam; if (px < -20 || px > W + 20) continue; const d = Math.hypot(px - e.clientX, Y[i] - e.clientY); if (d < bd) { bd = d; best = i; } }
+  if (best >= 0 && bd < 40) plucks.push({ s: best * SP, a: 18, t: performance.now() / 1000 });
+});
+// keyboard: arrows left/right also walk
+addEventListener('keydown', (e) => {
+  if (document.documentElement.classList.contains('wk-mode')) return;
+  if (e.key === 'ArrowRight') { scrollBy({ top: innerHeight * 0.6, behavior: 'smooth' }); e.preventDefault(); }
+  if (e.key === 'ArrowLeft') { scrollBy({ top: -innerHeight * 0.6, behavior: 'smooth' }); e.preventDefault(); }
+});
+// links inside the track: bring them on screen when focused
+track.addEventListener('focusin', (e) => {
+  const sec = e.target.closest('.sec'); if (!sec) return;
+  const sx = parseFloat(sec.style.left);
+  let lo = 0, hi = X.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; X[m] < sx + W * 0.45 ? (lo = m + 1) : (hi = m); }
+  const max = document.documentElement.scrollHeight - innerHeight;
+  scrollTo({ top: ((lo * SP) / L) * max, behavior: reduced ? 'auto' : 'smooth' });
+});
+
+await document.fonts.ready;
+layout(); LAY = layers();
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { layout(); LAY = layers(); }, 120); });
+requestAnimationFrame(frame);
+initWreck({ root: document.body, ink: '#151515' });
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home page options, round six</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f1ea;--ink:#151515;--mute:#6b6760;--red:#d8402c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding:56px 24px 80px}
+h1{font:400 clamp(38px,5vw,64px)/1 "Newsreader",Georgia,serif;letter-spacing:-.02em;margin:0 0 14px}
+h1 em{font-style:italic}
+.lede{max-width:60ch;color:#2b2925;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+a.card{display:block;text-decoration:none;color:inherit;background:#fbf8f1;border:1px solid rgba(0,0,0,.1);border-radius:14px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+a.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(0,0,0,.35)}
+a.card:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#ddd}
+.card .b{padding:16px 18px 20px}
+.n{font:400 12.5px "Geist Mono",monospace;color:var(--red);margin:0 0 6px}
+.card h2{font:400 30px/1.05 "Newsreader",Georgia,serif;margin:0 0 8px}
+.card p{margin:0 0 10px;font-size:15px;color:#2b2925}
+.from{font:400 12.5px/1.5 "Geist Mono",monospace !important;color:var(--mute) !important}
+.shared{margin-top:34px;padding:18px 20px;border:1px dashed rgba(0,0,0,.25);border-radius:14px;max-width:780px}
+.shared b{font-weight:600}
+.foot{margin-top:28px;font-size:14px;color:var(--mute)}
+.foot a{color:inherit}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Three home pages, <em>one</em> little figure.</h1>
+  <p class="lede">Each option takes two or three of the six posts and keeps the rest out, so none of them is leaned on too hard. The same ink figure with a red scarf turns up in all three. Open each on the phone too.</p>
+  <div class="grid">
+    <a class="card" href="rug.html">
+      <img src="img/rug.jpg" alt="A red Persian rug with my name in the medallion, lying on a wooden floor, one corner lifted" width="1200" height="750">
+      <div class="b">
+        <p class="n">1 · The rug</p>
+        <h2>Lift the rug</h2>
+        <p>A Persian rug on a wood floor with real cloth physics. My name is woven into the medallion. Grab any part of it and pull: my work lies underneath as objects (the phone, prints, a test tube, ball 7) and they push bumps into the rug.</p>
+        <p class="from">From: Terkel's rug physics, Egor's page printed on fabric.</p>
+      </div>
+    </a>
+    <a class="card" href="field.html">
+      <img src="img/field.jpg" alt="A grassy hill under big clouds, with a small figure in a red scarf on the crest, seen through a glass window that lists my work" width="1200" height="750">
+      <div class="b">
+        <p class="n">2 · The field</p>
+        <h2>Through the glass</h2>
+        <p>A live wallpaper: a hill of grass in the wind, clouds, birds, the figure on the crest. My work sits in a reeded and frosted glass window you can drag. The sky follows the time in Delhi; the menu bar button changes it. Move over the grass to part it.</p>
+        <p class="from">From: the FileOS wallpaper, the three.js reeded glass.</p>
+      </div>
+    </a>
+    <a class="card" href="thread.html">
+      <img src="img/thread.jpg" alt="A stick figure with a balancing pole walking a thread between a phone screenshot and the Instant Playlist text" width="1200" height="750">
+      <div class="b">
+        <p class="n">3 · The thread</p>
+        <h2>Walk the thread</h2>
+        <p>Scrolling moves the page sideways. The figure walks a thread from a spool past each project, balancing with a pole, through loops where it goes upside down. The thread sags under it. At the end the thread runs into a loom and a rug is woven.</p>
+        <p class="from">From: Nidhi's horizontal motion and character.</p>
+      </div>
+    </a>
+  </div>
+  <div class="shared">
+    <b>On all three: "Break this page".</b> The button at the bottom left hands the figure a yarn launcher. Click or tap to fire; A, D and W walk and jump, also on top of headings. Letters fall out of the page and pile up, pictures get holes, the rug jumps, the grass flattens, the thread twangs. "Put it back" flies every letter home. <span style="color:var(--mute)">From: Hugo's stickman.</span>
+  </div>
+  <p class="foot">Mockups only, not linked from the site. The live home page is unchanged: <a href="../../">devank.dev</a>.</p>
+</main>
+</body>
+</html>

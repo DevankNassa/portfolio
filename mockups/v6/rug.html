@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devank Nassa · the rug</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Hind:wght@400;600&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16110d;--paper:#efe6d3;--red:#8f2420;--navy:#1c2544;--f-title:"Rozha One",Georgia,serif;--f-body:"Hind",system-ui,sans-serif;--f-label:"Courier Prime","Courier New",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#7a5a3c;color:var(--ink);font:400 16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#gl.grabbing{cursor:grabbing}
+#gl.point{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tag{background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(22,17,13,.35)}
+.who{position:fixed;left:16px;top:16px;z-index:5;padding:10px 14px 9px;max-width:min(360px,calc(100vw - 32px))}
+.who h1{font:400 26px/1 var(--f-title);margin:0}
+.who p{margin:4px 0 0;font:400 13px/1.35 var(--f-label)}
+.nav{position:fixed;right:16px;top:16px;z-index:5;display:flex;gap:8px}
+.nav a,.nav button,.ctl button{font:400 13px/1 var(--f-label);padding:8px 10px;text-decoration:none;color:var(--ink);cursor:pointer}
+.nav a:hover,.ctl button:hover,.nav button:hover{background:#fff8e8}
+.ctl{position:fixed;right:16px;bottom:16px;z-index:5;display:flex;gap:8px}
+.hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:4;font:400 14px/1.3 var(--f-label);color:#fff6e4;text-shadow:0 1px 2px rgba(0,0,0,.5);text-align:center;transition:opacity 1s;pointer-events:none;white-space:nowrap}
+.hint.dim{opacity:0}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);z-index:20;background:var(--paper);border-left:2px solid var(--ink);box-shadow:-8px 0 0 rgba(22,17,13,.25);transform:translateX(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow:auto;padding:26px 28px 40px}
+.panel.open{transform:none}
+.panel .x{position:sticky;top:0;float:right;font:400 13px/1 var(--f-label);padding:8px 10px;cursor:pointer;color:var(--ink)}
+.panel .kicker{font:400 13px/1.4 var(--f-label);color:var(--red);margin:0 0 6px}
+.panel h2{font:400 32px/1.08 var(--f-title);margin:0 0 6px}
+.panel .status{font:400 13px/1.45 var(--f-label);margin:0 0 14px}
+.panel p{margin:0 0 12px}
+.panel .pics{display:flex;gap:12px;margin:18px 0}
+.panel .pics img{display:block;width:100%;height:auto;border:2px solid var(--ink)}
+.panel .pics.two img{width:calc(50% - 6px)}
+.panel .links{display:flex;flex-direction:column;gap:8px;margin-top:18px;font-weight:600}
+.panel .links a{text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--red)}
+.panel ol{padding:0;margin:14px 0;list-style:none;counter-reset:n}
+.panel ol li{border-top:2px solid rgba(22,17,13,.18)}
+.panel ol button{all:unset;display:block;width:100%;padding:12px 0;cursor:pointer;box-sizing:border-box}
+.panel ol button:focus-visible{outline:3px solid var(--ink)}
+.panel ol strong{font:400 21px/1.2 var(--f-title);display:block}
+.panel ol span{font:400 13px/1.3 var(--f-label)}
+.email{display:inline-block;padding:9px 16px;background:var(--navy);color:#fff !important;text-decoration:none !important;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);align-self:flex-start}
+.loading{position:fixed;inset:0;display:grid;place-items:center;z-index:30;background:#7a5a3c;color:#fff6e4;font:400 14px var(--f-label);transition:opacity .6s}
+.loading.gone{opacity:0;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){
+  .who{left:10px;top:10px;padding:8px 10px 7px}.who h1{font-size:21px}.who p{font-size:12px}
+  .who{right:10px;max-width:none}
+  .nav{left:10px;right:auto;top:auto;bottom:56px}
+  .nav a{padding:6px 8px;font-size:12px}
+  .ctl{right:10px;bottom:10px;gap:6px}
+  .ctl button{padding:7px 8px;font-size:12px}
+  #shake{display:none}
+  .hint{bottom:auto;top:96px;font-size:13px;white-space:normal;width:86vw}
+  .panel{top:auto;height:82vh;width:100vw;border-left:0;border-top:2px solid var(--ink);transform:translateY(105%);box-shadow:0 -8px 0 rgba(22,17,13,.25);padding:18px 18px 40px}
+}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="A Persian rug lying on a wooden floor. Drag it to uncover my projects underneath. The List button shows them as text."></canvas>
+
+<header class="who tag">
+  <h1>Devank Nassa</h1>
+  <p>Product engineer in Delhi. I build whole products.</p>
+</header>
+<nav class="nav" aria-label="Site">
+  <a class="tag" href="./">Options</a>
+  <a class="tag" href="../../plain.html">Plain version</a>
+  <a class="tag" href="mailto:devanknassa@gmail.com">Email</a>
+</nav>
+<div class="ctl">
+  <button class="tag" id="shake" type="button">Shake it</button>
+  <button class="tag" id="flat" type="button">Lay it flat</button>
+  <button class="tag" id="list" type="button">List</button>
+</div>
+<p class="hint" id="hint">Grab the rug anywhere and pull. My work is under it.</p>
+
+<aside class="panel" id="panel" aria-live="polite" tabindex="-1"></aside>
+<div class="loading" id="loading">Unrolling the rug…</div>
+
+<script type="importmap">{"imports":{"three":"../../saanjh/vendor/three/build/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { drawRug, drawBacking, drawFloor } from './rugtex.js';
+import { me, projects, esc } from './content.js';
+import { initWreck } from './wreck.js';
+
+const $ = (s) => document.querySelector(s);
+const canvas = $('#gl');
+const mobile = matchMedia('(pointer:coarse)').matches || innerWidth < 700;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+await Promise.race([
+  Promise.all([document.fonts.load('80px "Rozha One"'), document.fonts.load('20px "Courier Prime"'), document.fonts.load('20px "Hind"')]),
+  new Promise((r) => setTimeout(r, 2500)),
+]);
+
+// ---------------------------------------------------------------- renderer, camera
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 2 : 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#6d4f34');
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+const portrait = innerHeight > innerWidth * 1.05;
+const RW = portrait ? 2.0 : 3.0, RH = portrait ? 3.0 : 2.0;
+
+// ---------------------------------------------------------------- lights
+scene.add(new THREE.HemisphereLight('#fff3e2', '#5b3b22', 1.1));
+const sun = new THREE.DirectionalLight('#fff0da', 2.6);
+sun.position.set(-5.5, 4.2, -3);
+sun.castShadow = true;
+sun.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.015; sun.shadow.radius = 4;
+const sc = sun.shadow.camera; sc.left = -5; sc.right = 5; sc.top = 5; sc.bottom = -5; sc.near = 1; sc.far = 20;
+scene.add(sun);
+// window light: a soft warm patch
+const fill = new THREE.DirectionalLight('#ffd9b0', 0.5); fill.position.set(4, 3, 3); scene.add(fill);
+
+// ---------------------------------------------------------------- floor
+const floorTex = new THREE.CanvasTexture(drawFloor(mobile ? 1024 : 2048));
+floorTex.colorSpace = THREE.SRGBColorSpace; floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping;
+floorTex.repeat.set(40 / 3.4, 40 / 3.4); floorTex.anisotropy = maxAniso;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.62, metalness: 0 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+// ---------------------------------------------------------------- things under the rug
+const P = Object.fromEntries(projects.map((p) => [p.id, p]));
+const loader = new THREE.TextureLoader();
+const texOf = (src) => { const t = loader.load(src); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; return t; };
+
+function printTexture(src, w, h, border = 0.06) {
+  const cv = document.createElement('canvas'); const s = 1024 / Math.max(w, h);
+  cv.width = Math.round(w * s); cv.height = Math.round(h * s);
+  const c = cv.getContext('2d'); c.fillStyle = '#f6f1e7'; c.fillRect(0, 0, cv.width, cv.height);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso;
+  const img = new Image(); img.onload = () => {
+    const b = cv.width * border; c.drawImage(img, b, b, cv.width - b * 2, cv.height - b * 2); t.needsUpdate = true;
+  }; img.src = src;
+  return t;
+}
+function labelTexture(title, sub) {
+  const cv = document.createElement('canvas'); cv.width = 640; cv.height = 160;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#f3ead6'; c.fillRect(0, 0, 640, 160);
+  c.strokeStyle = '#16110d'; c.lineWidth = 6; c.strokeRect(3, 3, 634, 154);
+  c.fillStyle = '#16110d'; c.font = '700 44px "Courier Prime", monospace'; c.textBaseline = 'top';
+  let t = title; while (c.measureText(t).width > 590 && t.length > 4) t = t.slice(0, -2) + '…';
+  c.fillText(t, 24, 24);
+  c.fillStyle = '#8f2420'; c.font = '400 32px "Courier Prime", monospace'; c.fillText(sub, 24, 92);
+  const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = maxAniso; return tx;
+}
+function cardTexture() {
+  const cv = document.createElement('canvas'); cv.width = 840; cv.height = 480;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#f4ecd8'; c.fillRect(0, 0, 840, 480);
+  c.fillStyle = '#1c2544'; c.fillRect(0, 0, 840, 26); c.fillRect(0, 454, 840, 26);
+  c.fillStyle = '#16110d'; c.font = '400 64px "Rozha One", serif'; c.fillText('AI for your business', 48, 170);
+  c.font = '400 34px "Courier Prime", monospace'; c.fillStyle = '#8f2420';
+  c.fillText('A class, then a week of setup.', 50, 250);
+  c.fillStyle = '#16110d'; c.fillText('Hindi or English · Delhi NCR', 50, 310); c.fillText('devank.dev/ai-class', 50, 400);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; return t;
+}
+function ballTexture() {
+  const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#c8302a'; c.fillRect(0, 0, 1024, 512);
+  c.fillStyle = '#fbf6ea'; c.beginPath(); c.ellipse(512, 256, 120, 150, 0, 0, 7); c.fill();
+  c.fillStyle = '#16110d'; c.font = '700 190px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.save(); c.translate(512, 262); c.scale(0.85, 1); c.fillText('7', 0, 0); c.restore();
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+// Item layout in rug fractions (u across the long side, v across the short side), landscape.
+const LAYOUT = [
+  { id: 'instant-playlist', kind: 'phone', u: -0.33, v: -0.12, rot: 0.32, label: [-0.0, 0.42] },
+  { id: 'saanjh', kind: 'print', u: 0.24, v: -0.24, rot: -0.14, w: 0.66, d: 0.4, h: 0.022, src: P.saanjh.pics[0].src, label: [0.05, 0.3] },
+  { id: 'kosh', kind: 'print', u: 0.27, v: 0.22, rot: 0.07, w: 0.74, d: 0.35, h: 0.04, src: P.kosh.pics[0].src, label: [0.1, 0.27] },
+  { id: 'chemistry', kind: 'tube', u: -0.08, v: 0.3, rot: -0.35, label: [0.0, 0.2] },
+  { id: 'lottery', kind: 'ball', u: 0.52, v: -0.04, rot: 0, label: [0.0, 0.2] },
+  { id: 'ai-class', kind: 'cards', u: -0.53, v: 0.28, rot: 0.2, label: [0.0, 0.24] },
+];
+
+const items = [], pickables = [];
+const bumpFns = [];
+function place(L) {
+  // rug-fraction → world (portrait swaps axes)
+  let x = L.u * (portrait ? RH : RW), z = L.v * (portrait ? RW : RH);
+  if (portrait) [x, z] = [-z, x];
+  return { x, z, rot: L.rot + (portrait ? Math.PI / 2 : 0) };
+}
+function boxBump(cx, cz, rot, hw, hd, h, rad = 0.05) {
+  // a little taller and softer than the object, so the bump reads from above
+  h = h * 1.7 + 0.012; rad = Math.max(rad, 0.11);
+  const c = Math.cos(-rot), s = Math.sin(-rot);
+  return (x, z) => {
+    const dx = x - cx, dz = z - cz;
+    const lx = dx * c - dz * s, lz = dx * s + dz * c;
+    const d = Math.max(Math.abs(lx) - hw, Math.abs(lz) - hd);
+    if (d <= 0) return h;
+    if (d < rad) { const t = d / rad; return h * (1 - t * t * (3 - 2 * t)); }
+    return 0;
+  };
+}
+for (const L of LAYOUT) {
+  const { x, z, rot } = place(L);
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = -rot;
+  const proj = P[L.id];
+  if (L.kind === 'phone') {
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.31, 0.035, 0.64), new THREE.MeshStandardMaterial({ color: '#1b1b1e', roughness: 0.35, metalness: 0.4 }));
+    body.position.y = 0.0175; body.castShadow = body.receiveShadow = true; g.add(body);
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.285, 0.6), new THREE.MeshStandardMaterial({ map: texOf(proj.pics[0].src), roughness: 0.25 }));
+    scr.rotation.x = -Math.PI / 2; scr.position.y = 0.0356; g.add(scr);
+    bumpFns.push(boxBump(x, z, rot, 0.155, 0.32, 0.035, 0.05));
+  } else if (L.kind === 'print') {
+    // a small stack of prints
+    for (let k = 0; k < 3; k++) {
+      const top = k === 2;
+      const m = top ? [null, null, new THREE.MeshStandardMaterial({ map: printTexture(L.src, L.w, L.d), roughness: 0.55 }), null, null, null] : null;
+      const side = new THREE.MeshStandardMaterial({ color: L.h > 0.03 ? '#222' : '#efe9dd', roughness: 0.7 });
+      const mats = [side, side, top ? m[2] : new THREE.MeshStandardMaterial({ color: '#f1ece2', roughness: 0.6 }), side, side, side];
+      const hh = L.h / 3;
+      const b = new THREE.Mesh(new THREE.BoxGeometry(L.w, hh, L.d), mats);
+      b.position.set((k - 1) * 0.012, hh * (k + 0.5), (1 - k) * 0.01); b.rotation.y = (k - 2) * 0.04;
+      b.castShadow = b.receiveShadow = true; g.add(b);
+    }
+    bumpFns.push(boxBump(x, z, rot, L.w / 2 + 0.01, L.d / 2 + 0.01, L.h, 0.05));
+  } else if (L.kind === 'tube') {
+    const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.56, 28, 1, true), new THREE.MeshPhysicalMaterial({ color: '#dff1f2', roughness: 0.05, transparent: true, opacity: 0.38, side: THREE.DoubleSide }));
+    glass.rotation.z = Math.PI / 2; glass.position.y = 0.05; g.add(glass);
+    const liquid = new THREE.Mesh(new THREE.CylinderGeometry(0.043, 0.043, 0.3, 24), new THREE.MeshStandardMaterial({ color: '#2b7bd6', roughness: 0.2, emissive: '#0b2a55', emissiveIntensity: 0.4 }));
+    liquid.rotation.z = Math.PI / 2; liquid.position.set(0.11, 0.05, 0); g.add(liquid);
+    const end = new THREE.Mesh(new THREE.SphereGeometry(0.05, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), glass.material);
+    end.rotation.z = -Math.PI / 2; end.position.set(0.28, 0.05, 0); g.add(end);
+    const cork = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.04, 0.07, 20), new THREE.MeshStandardMaterial({ color: '#b8875a', roughness: 0.9 }));
+    cork.rotation.z = Math.PI / 2; cork.position.set(-0.3, 0.05, 0); cork.castShadow = true; g.add(cork);
+    liquid.castShadow = true;
+    const poster = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.008, 0.53), [0, 0, 0, 0, 0, 0].map((_, i) => i === 2 ? new THREE.MeshStandardMaterial({ map: printTexture(proj.pics[0].src, 0.3, 0.53, 0.04), roughness: 0.6 }) : new THREE.MeshStandardMaterial({ color: '#f1ece2' })));
+    poster.position.set(0.05, 0.004, 0.26); poster.rotation.y = 0.5; poster.receiveShadow = true; g.add(poster);
+    const c = Math.cos(-rot), s = Math.sin(-rot);
+    bumpFns.push((px, pz) => {
+      const dx = px - x, dz = pz - z;
+      const lx = dx * c - dz * s, lz = dx * s + dz * c;
+      if (Math.abs(lx) > 0.34) return 0;
+      const d = Math.abs(lz);
+      if (d < 0.05) return 0.05 + Math.sqrt(0.0025 - d * d);
+      if (d < 0.11) { const t = (d - 0.05) / 0.06; return 0.05 * (1 - t * t); }
+      return 0;
+    });
+  } else if (L.kind === 'ball') {
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.1, 40, 24), new THREE.MeshPhysicalMaterial({ map: ballTexture(), roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.1 }));
+    ball.position.y = 0.1; ball.rotation.set(-0.4, 0.3, Math.PI / 2); ball.castShadow = true; g.add(ball);
+    bumpFns.push((px, pz) => {
+      const d = Math.hypot(px - x, pz - z);
+      if (d < 0.1) return 0.1 + Math.sqrt(0.01 - d * d);
+      if (d < 0.2) { const t = (d - 0.1) / 0.1; return 0.1 * (1 - t) * (1 - t); }
+      return 0;
+    });
+  } else if (L.kind === 'cards') {
+    const ct = cardTexture();
+    for (let k = 0; k < 5; k++) {
+      const top = new THREE.MeshStandardMaterial({ map: ct, roughness: 0.7 });
+      const side = new THREE.MeshStandardMaterial({ color: '#efe6d0' });
+      const b = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.006, 0.25), [side, side, top, side, side, side]);
+      b.position.set(Math.sin(k * 2.1) * 0.02, 0.003 + k * 0.006, Math.cos(k * 1.7) * 0.015); b.rotation.y = Math.sin(k * 3.3) * 0.12;
+      b.castShadow = b.receiveShadow = true; g.add(b);
+    }
+    bumpFns.push(boxBump(x, z, rot, 0.24, 0.15, 0.03, 0.04));
+  }
+  // paper label on the floor
+  const lab = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.125), new THREE.MeshStandardMaterial({ map: labelTexture(proj.title.replace('Work with me: ', ''), 'look closer →'), roughness: 0.8 }));
+  lab.rotation.x = -Math.PI / 2; lab.rotation.z = 0; lab.position.set(L.label[0], 0.0015, L.label[1]);
+  lab.receiveShadow = true; g.add(lab);
+  g.traverse((o) => { if (o.isMesh) { o.userData.project = L.id; pickables.push(o); } });
+  scene.add(g); items.push({ g, id: L.id });
+}
+const groundAt = (x, z) => { let h = 0; for (const f of bumpFns) { const v = f(x, z); if (v > h) h = v; } return h; };
+
+// ---------------------------------------------------------------- the rug: verlet cloth
+const NX = mobile ? (portrait ? 26 : 38) : (portrait ? 32 : 48);
+const NY = mobile ? (portrait ? 38 : 26) : (portrait ? 48 : 32);
+const N = NX * NY;
+const dx = RW / (NX - 1), dz = RH / (NY - 1);
+const THK = 0.012, LIFT = 0.5;
+const pos = new Float32Array(N * 3), prev = new Float32Array(N * 3), rest = new Float32Array(N * 3), w = new Float32Array(N).fill(1);
+const idx = (i, j) => j * NX + i;
+for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+  const k = idx(i, j) * 3;
+  rest[k] = -RW / 2 + i * dx; rest[k + 1] = THK; rest[k + 2] = -RH / 2 + j * dz;
+}
+pos.set(rest); prev.set(rest);
+// constraints
+const cons = [];
+const addC = (a, b, s) => { const ka = a * 3, kb = b * 3; cons.push(a, b, Math.hypot(rest[ka] - rest[kb], rest[ka + 2] - rest[kb + 2]), s); };
+for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+  if (i < NX - 1) addC(idx(i, j), idx(i + 1, j), 1);
+  if (j < NY - 1) addC(idx(i, j), idx(i, j + 1), 1);
+  if (i < NX - 1 && j < NY - 1) { addC(idx(i, j), idx(i + 1, j + 1), 0.9); addC(idx(i + 1, j), idx(i, j + 1), 0.9); }
+  if (i < NX - 2) addC(idx(i, j), idx(i + 2, j), 0.28);
+  if (j < NY - 2) addC(idx(i, j), idx(i, j + 2), 0.28);
+}
+const C = new Float32Array(cons);
+const NC = C.length / 4;
+
+let bounds = { x0: -5, x1: 5, z0: -5, z1: 5 };
+function solve() {
+  for (let c = 0; c < NC; c++) {
+    const a = C[c * 4], b = C[c * 4 + 1], r = C[c * 4 + 2], s = C[c * 4 + 3];
+    const wa = w[a], wb = w[b], ws = wa + wb; if (!ws) continue;
+    const ka = a * 3, kb = b * 3;
+    const ex = pos[kb] - pos[ka], ey = pos[kb + 1] - pos[ka + 1], ez = pos[kb + 2] - pos[ka + 2];
+    const len = Math.sqrt(ex * ex + ey * ey + ez * ez) || 1e-6;
+    const f = ((len - r) / (len * ws)) * s;
+    pos[ka] += ex * f * wa; pos[ka + 1] += ey * f * wa; pos[ka + 2] += ez * f * wa;
+    pos[kb] -= ex * f * wb; pos[kb + 1] -= ey * f * wb; pos[kb + 2] -= ez * f * wb;
+  }
+}
+// self-collision: keep folded layers apart (vertical push)
+const cell = Math.max(dx, dz) * 0.9, hash = new Map();
+function selfCollide() {
+  hash.clear();
+  for (let p = 0; p < N; p++) {
+    const k = p * 3, key = (Math.floor(pos[k] / cell) * 73856093) ^ (Math.floor(pos[k + 2] / cell) * 19349663);
+    let a = hash.get(key); if (!a) hash.set(key, (a = [])); a.push(p);
+  }
+  const rc = cell * 0.85, rc2 = rc * rc, gap = THK * 2.1;
+  for (let p = 0; p < N; p++) {
+    const k = p * 3, pi = p % NX, pj = (p / NX) | 0;
+    const gx = Math.floor(pos[k] / cell), gz = Math.floor(pos[k + 2] / cell);
+    for (let ox = -1; ox <= 1; ox++) for (let oz = -1; oz <= 1; oz++) {
+      const a = hash.get(((gx + ox) * 73856093) ^ ((gz + oz) * 19349663)); if (!a) continue;
+      for (const q of a) {
+        if (q <= p) continue;
+        const qi = q % NX, qj = (q / NX) | 0;
+        if (Math.abs(qi - pi) < 3 && Math.abs(qj - pj) < 3) continue;
+        const kq = q * 3;
+        const hx = pos[kq] - pos[k], hz = pos[kq + 2] - pos[k + 2];
+        if (hx * hx + hz * hz > rc2) continue;
+        const hy = pos[kq + 1] - pos[k + 1];
+        if (Math.abs(hy) >= gap) continue;
+        const up = hy >= 0 ? kq : k, dn = hy >= 0 ? k : kq;
+        const mid = (pos[up + 1] + pos[dn + 1]) / 2;
+        if (w[up / 3]) pos[up + 1] = mid + gap / 2;
+        if (w[dn / 3]) pos[dn + 1] = Math.max(mid - gap / 2, THK);
+      }
+    }
+  }
+}
+const G = 15, DT = 1 / 120;
+let grab = null;
+function step() {
+  for (let p = 0; p < N; p++) {
+    if (!w[p]) continue;
+    const k = p * 3;
+    for (let a = 0; a < 3; a++) {
+      const v = (pos[k + a] - prev[k + a]) * 0.992;
+      prev[k + a] = pos[k + a];
+      pos[k + a] += v + (a === 1 ? -G * DT * DT : 0);
+    }
+  }
+  if (grab) {
+    for (const g of grab.set) {
+      const k = g.p * 3;
+      pos[k] += (grab.tx + g.ox - pos[k]) * 0.6;
+      pos[k + 1] += (grab.ty - pos[k + 1]) * 0.6;
+      pos[k + 2] += (grab.tz + g.oz - pos[k + 2]) * 0.6;
+    }
+  }
+  for (let it = 0; it < 12; it++) solve();
+  selfCollide();
+  // ground, friction, walls
+  for (let p = 0; p < N; p++) {
+    const k = p * 3;
+    const gy = groundAt(pos[k], pos[k + 2]) + THK;
+    if (pos[k + 1] <= gy + 0.002) {
+      if (pos[k + 1] < gy) pos[k + 1] = gy;
+      if (w[p]) {
+        const vx = pos[k] - prev[k], vz = pos[k + 2] - prev[k + 2];
+        const sp = Math.hypot(vx, vz);
+        const keep = sp < 0.0015 ? 0 : 0.55;
+        prev[k] = pos[k] - vx * keep; prev[k + 2] = pos[k + 2] - vz * keep;
+        if (prev[k + 1] < pos[k + 1]) prev[k + 1] = pos[k + 1] - (pos[k + 1] - prev[k + 1]) * 0.2;
+      }
+    }
+    if (pos[k] < bounds.x0) { pos[k] = bounds.x0; prev[k] = pos[k]; }
+    if (pos[k] > bounds.x1) { pos[k] = bounds.x1; prev[k] = pos[k]; }
+    if (pos[k + 2] < bounds.z0) { pos[k + 2] = bounds.z0; prev[k + 2] = pos[k + 2]; }
+    if (pos[k + 2] > bounds.z1) { pos[k + 2] = bounds.z1; prev[k + 2] = pos[k + 2]; }
+  }
+}
+
+// geometry
+const geo = new THREE.BufferGeometry();
+const vpos = new THREE.BufferAttribute(new Float32Array(N * 3), 3); vpos.setUsage(THREE.DynamicDrawUsage);
+geo.setAttribute('position', vpos);
+const uv = new Float32Array(N * 2);
+for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const p = idx(i, j); uv[p * 2] = i / (NX - 1); uv[p * 2 + 1] = 1 - j / (NY - 1); }
+geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+const ind = [];
+for (let j = 0; j < NY - 1; j++) for (let i = 0; i < NX - 1; i++) {
+  const a = idx(i, j), b = idx(i + 1, j), c = idx(i, j + 1), d = idx(i + 1, j + 1);
+  ind.push(a, c, b, b, c, d);
+}
+geo.setIndex(ind);
+
+const rugCanvas = drawRug(portrait ? (mobile ? 1200 : 1600) : (mobile ? 1800 : 2400), portrait ? (mobile ? 1800 : 2400) : (mobile ? 1200 : 1600), {
+  seed: 7, title: [me.name, me.line], titleFont: '"Rozha One", Georgia, serif', subFont: '"Courier Prime", monospace',
+});
+const rugTex = new THREE.CanvasTexture(rugCanvas); rugTex.colorSpace = THREE.SRGBColorSpace; rugTex.anisotropy = maxAniso;
+const backTex = new THREE.CanvasTexture(drawBacking(rugCanvas)); backTex.colorSpace = THREE.SRGBColorSpace; backTex.anisotropy = maxAniso;
+const rugFront = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map: rugTex, roughness: 0.92, sheen: 0.7, sheenRoughness: 0.6, sheenColor: new THREE.Color('#ffd7c4'), side: THREE.FrontSide }));
+const rugBack = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: backTex, roughness: 0.95, side: THREE.BackSide }));
+rugFront.castShadow = rugFront.receiveShadow = true; rugBack.castShadow = true; rugBack.receiveShadow = true;
+rugFront.frustumCulled = rugBack.frustumCulled = false;
+scene.add(rugFront, rugBack);
+
+// fringe on the short ends
+const shortAlongI = RW < RH; // portrait: short ends are rows j=0 / j=NY-1
+const edgeLen = shortAlongI ? NX : NY;
+const PER = 3, NF = (edgeLen - 1) * PER * 2;
+const fringeGeo = new THREE.BufferGeometry();
+const fpos = new THREE.BufferAttribute(new Float32Array(NF * 6), 3); fpos.setUsage(THREE.DynamicDrawUsage);
+fringeGeo.setAttribute('position', fpos);
+const fringe = new THREE.LineSegments(fringeGeo, new THREE.LineBasicMaterial({ color: '#efe3c8' }));
+fringe.frustumCulled = false; scene.add(fringe);
+const fJit = Float32Array.from({ length: NF }, () => 0.75 + Math.random() * 0.5);
+function updateFringe() {
+  const a = fpos.array; let n = 0;
+  for (const end of [0, 1]) {
+    for (let e = 0; e < edgeLen - 1; e++) {
+      const e0 = shortAlongI ? idx(e, end ? NY - 1 : 0) : idx(end ? NX - 1 : 0, e);
+      const e1 = shortAlongI ? idx(e + 1, end ? NY - 1 : 0) : idx(end ? NX - 1 : 0, e + 1);
+      const in0 = shortAlongI ? idx(e, end ? NY - 2 : 1) : idx(end ? NX - 2 : 1, e);
+      let ox = pos[e0 * 3] - pos[in0 * 3], oy = pos[e0 * 3 + 1] - pos[in0 * 3 + 1], oz = pos[e0 * 3 + 2] - pos[in0 * 3 + 2];
+      const ol = Math.hypot(ox, oy, oz) || 1; ox /= ol; oy /= ol; oz /= ol;
+      for (let s = 0; s < PER; s++) {
+        const t = (s + 0.5) / PER;
+        const bx = pos[e0 * 3] + (pos[e1 * 3] - pos[e0 * 3]) * t, by = pos[e0 * 3 + 1] + (pos[e1 * 3 + 1] - pos[e0 * 3 + 1]) * t, bz = pos[e0 * 3 + 2] + (pos[e1 * 3 + 2] - pos[e0 * 3 + 2]) * t;
+        const L = 0.085 * fJit[n];
+        let ex = bx + ox * L, ez = bz + oz * L, ey = by + oy * L - 0.04;
+        ey = Math.max(ey, groundAt(ex, ez) + 0.002);
+        a.set([bx, by - 0.004, bz, ex, ey, ez], n * 6); n++;
+      }
+    }
+  }
+  fpos.needsUpdate = true;
+}
+
+function pushGeometry() {
+  vpos.array.set(pos); vpos.needsUpdate = true;
+  geo.computeVertexNormals(); geo.computeBoundingSphere();
+  updateFringe();
+}
+
+// ---------------------------------------------------------------- layout
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
+function rayToPlane(cx, cy, y) {
+  ndc.set((cx / innerWidth) * 2 - 1, -(cy / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera); plane.constant = -y;
+  return ray.ray.intersectPlane(plane, hit) ? hit.clone() : null;
+}
+function resize() {
+  const W = innerWidth, H = innerHeight;
+  renderer.setSize(W, H, false);
+  camera.aspect = W / H;
+  const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 2;
+  const needV = (portrait ? RH : RH) * (W < 700 ? 1.3 : 1.55), needH = RW * (W < 700 ? 1.12 : 1.42);
+  const D = Math.max(needV, needH / camera.aspect) / t;
+  camera.position.set(0, D, D * 0.3);
+  camera.lookAt(0, 0, 0.02 * D);
+  camera.updateProjectionMatrix();
+  const a = rayToPlane(0, 0, 0), b = rayToPlane(W, H, 0), c = rayToPlane(0, H, 0);
+  if (a && b && c) bounds = { x0: Math.max(a.x, c.x) + 0.05, x1: -Math.max(a.x, c.x) - 0.05, z0: a.z + 0.05, z1: b.z - 0.05 };
+}
+resize(); addEventListener('resize', resize);
+
+// settle over the bumps before showing
+for (let i = 0; i < 160; i++) step();
+pushGeometry();
+renderer.render(scene, camera);
+$('#loading').classList.add('gone');
+
+// ---------------------------------------------------------------- interaction
+const hint = $('#hint');
+let moved = 0, hoverRug = false, hoverItem = null;
+function pick(cx, cy) {
+  ndc.set((cx / innerWidth) * 2 - 1, -(cy / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects([rugFront, rugBack, ...pickables], false);
+  return hits[0] || null;
+}
+canvas.addEventListener('pointerdown', (e) => {
+  const h = pick(e.clientX, e.clientY);
+  if (!h) return;
+  if (h.object === rugFront || h.object === rugBack) {
+    // nearest particle to the hit point, plus a small pinch around it
+    let best = 0, bd = 1e9;
+    for (let p = 0; p < N; p++) { const k = p * 3; const d = (pos[k] - h.point.x) ** 2 + (pos[k + 1] - h.point.y) ** 2 + (pos[k + 2] - h.point.z) ** 2; if (d < bd) { bd = d; best = p; } }
+    const bi = best % NX, bj = (best / NX) | 0, set = [];
+    for (let j = Math.max(0, bj - 1); j <= Math.min(NY - 1, bj + 1); j++) for (let i = Math.max(0, bi - 1); i <= Math.min(NX - 1, bi + 1); i++) {
+      const p = idx(i, j); set.push({ p, ox: pos[p * 3] - pos[best * 3], oz: pos[p * 3 + 2] - pos[best * 3 + 2] }); w[p] = 0;
+    }
+    const tp = rayToPlane(e.clientX, e.clientY, LIFT) || h.point;
+    grab = { set, tx: tp.x, ty: LIFT, tz: tp.z, sx: e.clientX, sy: e.clientY };
+    canvas.setPointerCapture(e.pointerId);
+    canvas.classList.add('grabbing');
+  } else if (h.object.userData.project) {
+    openProject(h.object.userData.project);
+  }
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (grab) {
+    const tp = rayToPlane(e.clientX, e.clientY, LIFT);
+    if (tp) { grab.tx = tp.x; grab.tz = tp.z; }
+    moved += Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0);
+    if (moved > 200) hint.classList.add('dim');
+    return;
+  }
+  hoverAt = [e.clientX, e.clientY];
+});
+let hoverAt = null;
+const release = () => {
+  if (!grab) return;
+  for (const g of grab.set) {
+    w[g.p] = 1;
+    const k = g.p * 3; // cap the flick
+    for (let a = 0; a < 3; a++) { const v = pos[k + a] - prev[k + a]; if (Math.abs(v) > 0.04) prev[k + a] = pos[k + a] - Math.sign(v) * 0.04; }
+  }
+  grab = null; canvas.classList.remove('grabbing');
+};
+canvas.addEventListener('pointerup', release);
+canvas.addEventListener('pointercancel', release);
+
+// buttons
+let resetAnim = null;
+$('#flat').onclick = () => { release(); resetAnim = { t: 0, from: pos.slice() }; };
+$('#shake').onclick = () => {
+  const along = RW >= RH;
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+    const p = idx(i, j), k = p * 3;
+    const f = along ? 1 - i / (NX - 1) : 1 - j / (NY - 1);
+    prev[k + 1] -= 0.05 * f * f * f;
+  }
+};
+
+// panel
+const panel = $('#panel');
+let lastFocus = null;
+function showPanel(html) {
+  lastFocus = document.activeElement;
+  panel.innerHTML = `<button class="x tag" type="button">Close</button>` + html;
+  panel.classList.add('open'); panel.scrollTop = 0;
+  panel.querySelector('.x').onclick = closePanel;
+  panel.focus({ preventScroll: true });
+  panel.querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => openProject(b.dataset.open)));
+}
+function closePanel() { panel.classList.remove('open'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanel(); });
+function openProject(id) {
+  const p = P[id];
+  const pics = p.pics.length ? `<div class="pics ${p.pics.length > 1 ? 'two' : ''}">${p.pics.map((x) => `<img src="${x.src}" alt="${esc(x.alt)}" width="${x.w}" height="${x.h}">`).join('')}</div>` : '';
+  showPanel(`<p class="kicker">${esc(p.kind)}</p><h2>${esc(p.title)}</h2><p class="status">${esc(p.status)}</p>${pics}<p>${esc(p.text)}</p>
+    <div class="links">${p.links.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join('')}</div>`);
+}
+$('#list').onclick = () => {
+  showPanel(`<p class="kicker">${esc(me.role)}</p><h2>${esc(me.name)}</h2><p>${esc(me.intro)}</p>
+  <ol>${projects.map((p) => `<li><button type="button" data-open="${p.id}"><strong>${esc(p.title)}</strong><span>${esc(p.kind)} · ${esc(p.short)}</span></button></li>`).join('')}</ol>
+  <div class="links"><a class="email" href="mailto:${me.email}">Email me</a>${me.links.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join('')}</div>`);
+};
+
+// break-the-page hits kick the rug, or leave a burn on the floor
+const scorchTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const c = cv.getContext('2d');
+  const g = c.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, 'rgba(20,10,5,.85)'); g.addColorStop(0.5, 'rgba(40,20,10,.45)'); g.addColorStop(1, 'rgba(40,20,10,0)');
+  c.fillStyle = g; c.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(cv); return t; })();
+addEventListener('wreck:hit', (e) => {
+  const { x, y } = e.detail;
+  const h = pick(x, y);
+  if (h && (h.object === rugFront || h.object === rugBack)) {
+    for (let p = 0; p < N; p++) {
+      const k = p * 3; const d = Math.hypot(pos[k] - h.point.x, pos[k + 2] - h.point.z);
+      if (d < 0.35) { const f = 1 - d / 0.35; prev[k + 1] -= 0.06 * f; prev[k] -= ((pos[k] - h.point.x) / (d || 1)) * 0.02 * f; prev[k + 2] -= ((pos[k + 2] - h.point.z) / (d || 1)) * 0.02 * f; }
+    }
+  } else {
+    const p = rayToPlane(x, y, 0); if (!p) return;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.28), new THREE.MeshBasicMaterial({ map: scorchTex, transparent: true, depthWrite: false }));
+    m.rotation.x = -Math.PI / 2; m.rotation.z = Math.random() * 6; m.position.set(p.x, 0.001, p.z); scene.add(m);
+  }
+});
+initWreck({ root: document.body, ink: '#16110d' });
+
+// ---------------------------------------------------------------- loop
+let acc = 0, last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (resetAnim) {
+    resetAnim.t += dt / 0.9;
+    const t = Math.min(1, resetAnim.t), e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+    for (let p = 0; p < N; p++) {
+      const k = p * 3;
+      for (let a = 0; a < 3; a++) pos[k + a] = resetAnim.from[k + a] + (rest[k + a] - resetAnim.from[k + a]) * e;
+      pos[k + 1] += Math.sin(t * Math.PI) * 0.35 * (1 - Math.abs(pos[k] / RW));
+    }
+    prev.set(pos);
+    if (t >= 1) { resetAnim = null; for (let i = 0; i < 40; i++) step(); }
+  } else {
+    acc += dt;
+    let n = 0;
+    while (acc >= DT && n < 4) { step(); acc -= DT; n++; }
+    if (n === 4) acc = 0;
+  }
+  pushGeometry();
+  if (hoverAt && !grab) {
+    const h = pick(hoverAt[0], hoverAt[1]); hoverAt = null;
+    canvas.classList.toggle('point', !!(h && h.object.userData.project));
+    canvas.style.cursor = h ? '' : 'default';
+  }
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
