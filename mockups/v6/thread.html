@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="intro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,63 +7,104 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Red+Hat+Display:wght@400;500;600&family=Permanent+Marker&family=Inter+Tight:wght@400;500;800&family=IBM+Plex+Mono:wght@400;500&family=Familjen+Grotesk:wght@400;600;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f4f1ea;--ink:#151515;--mute:#6b6760;--red:#d8402c;--serif:"Newsreader",Georgia,serif;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+@font-face{font-family:"Caprasimo";src:url(../../instant-playlist/guide/fonts/Caprasimo-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Figtree";src:url(../../instant-playlist/guide/fonts/Figtree-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url(../../instant-playlist/guide/fonts/Figtree-SemiBold.ttf) format("truetype");font-weight:500 600;font-display:swap}
+/* colours are registered so they can crossfade between product themes */
+@property --bg{syntax:"<color>";inherits:true;initial-value:#f4f1ea}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#151515}
+@property --mute{syntax:"<color>";inherits:true;initial-value:#6b6760}
+@property --accent{syntax:"<color>";inherits:true;initial-value:#d8402c}
+@property --card{syntax:"<color>";inherits:true;initial-value:#fbf8f1}
+:root{--bg:#f4f1ea;--ink:#151515;--mute:#6b6760;--accent:#d8402c;--card:#fbf8f1;
+  --display:"Newsreader",Georgia,serif;--body:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
+  --dw:400;--dtrack:-.02em;--dscale:1;--dstyle:normal;
+  transition:--bg .9s ease,--ink .9s ease,--mute .9s ease,--accent .9s ease,--card .9s ease}
+/* each product's own look, taken from its real site or app */
+:root[data-theme="instant-playlist"]{--bg:#f2e6d0;--ink:#2a1c12;--mute:#80664f;--accent:#d4683a;--card:#fbf3e4;--display:"Caprasimo",Georgia,serif;--body:"Figtree",system-ui,sans-serif;--dtrack:-.01em;--dscale:.92}
+:root[data-theme="saanjh"]{--bg:#f3dccd;--ink:#1f1b17;--mute:#776b5f;--accent:#b4532a;--card:#fbf8f3;--display:"Newsreader",Georgia,serif;--body:"Red Hat Display",system-ui,sans-serif;--dstyle:italic}
+:root[data-theme="kosh"]{--bg:#f5f7fa;--ink:#0f172a;--mute:#64748b;--accent:#2563eb;--card:#ffffff;--display:"Geist",system-ui,sans-serif;--body:"Geist",system-ui,sans-serif;--dw:600;--dtrack:-.04em;--dscale:.9}
+:root[data-theme="chemistry"]{--bg:#fdfbf1;--ink:#1c1c1c;--mute:#6f6a60;--accent:#d0342c;--card:#fff9c4;--display:"Permanent Marker",cursive;--body:"Geist",system-ui,sans-serif;--dtrack:0;--dscale:.86}
+:root[data-theme="lottery"]{--bg:#f3f3f1;--ink:#111111;--mute:#5c5c5c;--accent:#d7261e;--card:#ffffff;--display:"Inter Tight",Helvetica,sans-serif;--body:"Inter Tight",Helvetica,sans-serif;--mono:"IBM Plex Mono",monospace;--dw:800;--dtrack:-.045em;--dscale:.95}
+:root[data-theme="ai-class"]{--bg:#f1f3f9;--ink:#1a2493;--mute:#474f86;--accent:#c91f66;--card:#ffffff;--display:"Familjen Grotesk",sans-serif;--body:"Mukta",system-ui,sans-serif;--dw:700;--dtrack:-.03em;--dscale:.95}
+:root[data-theme="end"]{--bg:#16234a;--ink:#efe6d3;--mute:#a9b4cf;--accent:#c9a46e;--card:#1f2e5c}
 *{box-sizing:border-box}
-html{background:var(--paper)}
-body{margin:0;color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;background:var(--paper)}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;background:var(--bg)}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* background textures, one per theme, crossfaded */
+.fxs{position:fixed;inset:0;pointer-events:none}
+.fx{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+:root[data-theme="intro"] .fx[data-fx="intro"],:root[data-theme="instant-playlist"] .fx[data-fx="instant-playlist"],:root[data-theme="saanjh"] .fx[data-fx="saanjh"],:root[data-theme="kosh"] .fx[data-fx="kosh"],:root[data-theme="chemistry"] .fx[data-fx="chemistry"],:root[data-theme="lottery"] .fx[data-fx="lottery"],:root[data-theme="ai-class"] .fx[data-fx="ai-class"],:root[data-theme="end"] .fx[data-fx="end"]{opacity:1}
+.fx[data-fx="intro"]{background:radial-gradient(rgba(21,21,21,.06) 1px,transparent 1.3px) 0 0/22px 22px}
+.fx[data-fx="instant-playlist"]{background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(42,28,18,.07) 46px 50px,transparent 50px 96px),radial-gradient(circle at 80% 18%,rgba(212,104,58,.22),transparent 40%),radial-gradient(circle at 12% 90%,rgba(108,138,79,.2),transparent 38%)}
+.fx[data-fx="saanjh"]{background:radial-gradient(circle at 70% 115%,rgba(255,170,110,.75) 0 18%,rgba(255,170,110,0) 46%),linear-gradient(#f4ede4 0%,#f3dccd 55%,#eab79a 100%)}
+.fx[data-fx="kosh"]{background:linear-gradient(rgba(15,23,42,.06) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(15,23,42,.06) 1px,transparent 1px) 0 0/28px 28px}
+.fx[data-fx="chemistry"]{background:linear-gradient(90deg,transparent 0 7vw,rgba(208,52,44,.45) 7vw calc(7vw + 2px),transparent calc(7vw + 2px)),repeating-linear-gradient(transparent 0 31px,rgba(70,110,170,.2) 31px 32px)}
+.fx[data-fx="lottery"]{background:radial-gradient(circle at 94% 104%,#d7261e 0 24vh,transparent calc(24vh + 1px)),radial-gradient(rgba(17,17,17,.1) 1.4px,transparent 1.8px) 0 0/14px 14px}
+.fx[data-fx="ai-class"]{background:linear-gradient(rgba(26,36,147,.07) 1px,transparent 1px) 0 0/100% 40px,radial-gradient(circle at 90% 10%,rgba(201,31,102,.12),transparent 35%)}
+.fx[data-fx="end"]{background:repeating-linear-gradient(45deg,rgba(239,230,211,.05) 0 2px,transparent 2px 26px),repeating-linear-gradient(-45deg,rgba(239,230,211,.05) 0 2px,transparent 2px 26px)}
 .stage{position:fixed;inset:0;overflow:hidden}
 .track{position:absolute;left:0;top:0;height:100%;will-change:transform;z-index:1}
 #line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 #walker{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .sec{position:absolute;top:0;height:100%}
-.bgword{position:absolute;top:50%;transform:translateY(-58%);font:500 34vh/1 var(--serif);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px rgba(21,21,21,.09);white-space:nowrap;z-index:0;pointer-events:none;will-change:transform}
+.bgword{position:absolute;top:50%;transform:translateY(-58%);font:var(--dstyle) var(--dw) 34vh/1 var(--display);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px color-mix(in srgb,var(--ink) 10%,transparent);white-space:nowrap;z-index:0;pointer-events:none;will-change:transform}
 .pics,.txt,.deco{position:absolute;z-index:3;will-change:transform}
 .txt{z-index:4}
-.kicker{font:500 12.5px/1.3 var(--mono);color:var(--red);letter-spacing:.02em;margin:0 0 10px}
-h1,h2{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em}
-h1{font-size:clamp(46px,7.4vw,118px);line-height:.95}
+/* pictures hang loose until the needle tacks them down */
+.pics{transition:transform .9s cubic-bezier(.3,1.5,.5,1),filter .9s}
+.pics:not(.tacked){transform:translateY(-22px) rotate(-4deg) scale(.96);filter:saturate(.75)}
+.pics .x{position:absolute;width:26px;height:26px;z-index:6;pointer-events:none}
+.pics .x path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s ease}
+.pics .x path+path{transition-delay:.18s}
+.pics.tacked .x path{stroke-dashoffset:0}
+.pics .x.tl{left:-8px;top:-8px}.pics .x.tr{right:-8px;top:-8px}.pics .x.bl{left:-8px;bottom:-8px}.pics .x.br{right:-8px;bottom:-8px}
+.pics .x.tr path,.pics .x.tr path+path{transition-delay:.25s,.4s}.pics .x.bl path,.pics .x.bl path+path{transition-delay:.5s,.65s}.pics .x.br path,.pics .x.br path+path{transition-delay:.75s,.9s}
+.kicker{font:500 12.5px/1.3 var(--mono);color:var(--accent);letter-spacing:.02em;margin:0 0 10px}
+h1,h2{font-family:var(--display);font-weight:var(--dw);font-style:var(--dstyle);margin:0;letter-spacing:var(--dtrack)}
+h1{font-size:calc(var(--dscale) * clamp(46px,7.4vw,118px));line-height:.95}
 h1 em,h2 em{font-style:italic}
-h2{font-size:clamp(36px,4.6vw,68px);line-height:1}
-.short{font:400 italic clamp(19px,1.7vw,25px)/1.3 var(--serif);margin:12px 0 14px}
-.txt p{margin:0 0 10px;max-width:40ch;color:#2b2925}
+h2{font-size:calc(var(--dscale) * clamp(36px,4.6vw,68px));line-height:1.02}
+.short{font:400 italic clamp(19px,1.7vw,25px)/1.3 "Newsreader",Georgia,serif;margin:12px 0 14px}
+.txt p{margin:0 0 10px;max-width:40ch;color:color-mix(in srgb,var(--ink) 86%,var(--bg))}
 .status{font:400 12.5px/1.45 var(--mono) !important;color:var(--mute) !important}
 .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px !important;font-weight:500}
-.links a{text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--red)}
-.links a:hover{color:var(--red)}
+.links a{text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--accent)}
+.links a:hover{color:var(--accent)}
 .phone{width:clamp(130px,13vw,210px);aspect-ratio:836/1744;border-radius:22px;background:#111;padding:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.12)}
 .phone img{width:100%;height:100%;object-fit:cover;border-radius:17px;display:block}
 .browser{border-radius:12px;background:#fff;box-shadow:0 30px 70px -24px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.1);overflow:hidden;border:1px solid rgba(0,0,0,.08)}
-.browser::before{content:"";display:block;height:22px;background:#ecebe7 radial-gradient(circle at 12px 11px,#ff5f57 4px,transparent 4.5px),#ecebe7;background:radial-gradient(circle at 14px 11px,#ff5f57 4px,transparent 4.5px),radial-gradient(circle at 28px 11px,#febc2e 4px,transparent 4.5px),radial-gradient(circle at 42px 11px,#28c840 4px,transparent 4.5px),#ecebe7}
+.browser::before{content:"";display:block;height:22px;background:radial-gradient(circle at 14px 11px,#ff5f57 4px,transparent 4.5px),radial-gradient(circle at 28px 11px,#febc2e 4px,transparent 4.5px),radial-gradient(circle at 42px 11px,#28c840 4px,transparent 4.5px),#ecebe7}
 .browser img{display:block;width:100%;height:auto}
 .poster img{display:block;width:100%;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
 .float{animation:float 6s ease-in-out infinite}
 @keyframes float{50%{translate:0 -10px}}
 .ball{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ff8a7a 0 8%,#d8402c 30%,#8e1c12 100%);display:grid;place-items:center;box-shadow:0 26px 30px -14px rgba(0,0,0,.4)}
-.ball span{width:46px;height:46px;border-radius:50%;background:#fbf6ea;display:grid;place-items:center;font:600 26px/1 var(--serif)}
-.card{width:min(360px,80vw);padding:22px 22px 20px;background:#fbf8f1;border:1px solid rgba(0,0,0,.12);box-shadow:0 24px 50px -24px rgba(0,0,0,.35);rotate:-3deg}
-.card b{font:400 30px/1.05 var(--serif);display:block;margin-bottom:8px}
+.ball span{width:46px;height:46px;border-radius:50%;background:#fbf6ea;color:#111;display:grid;place-items:center;font:600 26px/1 "Newsreader",serif}
+.card{width:min(360px,80vw);padding:22px 22px 20px;background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);box-shadow:0 24px 50px -24px rgba(0,0,0,.35);rotate:-3deg}
+.card b{font:var(--dw) 30px/1.05 var(--display);letter-spacing:var(--dtrack);display:block;margin-bottom:8px}
 .card span{font:400 12.5px/1.5 var(--mono);color:var(--mute)}
-.top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:16px 22px;font:500 13px/1 var(--sans);pointer-events:none}
+.top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:16px 22px;font:500 13px/1 var(--body);pointer-events:none}
 .top > *{pointer-events:auto}
-.top b{font:500 20px/1 var(--serif)}
+.top b{font:var(--dstyle) var(--dw) 20px/1 var(--display);letter-spacing:var(--dtrack)}
 .top .sp{flex:1}
 .top a{text-decoration:none}
 .top a:hover{text-decoration:underline}
-.prog{position:fixed;left:22px;right:22px;bottom:18px;height:2px;background:rgba(21,21,21,.08);z-index:20;pointer-events:none}
-.prog i{display:block;height:100%;width:0;background:var(--ink)}
+.top .now{font:400 12px/1 var(--mono);color:var(--mute)}
+.prog{position:fixed;left:22px;right:22px;bottom:18px;height:2px;background:color-mix(in srgb,var(--ink) 10%,transparent);z-index:20;pointer-events:none}
+.prog i{display:block;height:100%;width:0;background:var(--accent)}
 .hint{position:absolute;font:400 13px/1.4 var(--mono);color:var(--mute)}
-.hint kbd{font:inherit;border:1px solid rgba(0,0,0,.2);border-radius:4px;padding:0 4px}
 .loomwrap{position:absolute;z-index:3}
-#rug{display:block;width:100%;height:auto;image-rendering:pixelated}
-.loombeam{height:16px;background:#6d4630;border:2px solid var(--ink);border-radius:3px;margin:0 -16px 6px}
+#rug{display:block;width:100%;height:auto;image-rendering:pixelated;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.loombeam{height:16px;background:#6d4630;border:2px solid #151515;border-radius:3px;margin:0 -16px 6px}
 .endtxt{position:absolute;z-index:4;opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s}
 .endtxt.on{opacity:1;transform:none}
-.email{display:inline-block;margin-top:6px;padding:12px 20px;background:var(--ink);color:#fff;text-decoration:none !important;border-radius:999px;font:500 15px var(--sans)}
-.email:hover{background:var(--red);color:#fff !important}
+.email{display:inline-block;margin-top:6px;padding:12px 20px;background:var(--ink);color:var(--bg) !important;text-decoration:none !important;border-radius:999px;font:500 15px var(--body)}
+.email:hover{background:var(--accent)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:760px){
   .top{padding:12px 14px;gap:12px;font-size:12px}.top .hide-s{display:none}
@@ -78,11 +119,13 @@ h2{font-size:clamp(36px,4.6vw,68px);line-height:1}
 <body>
 <header class="top">
   <b>Devank Nassa</b>
+  <span class="now hide-s" id="now" aria-live="polite"></span>
   <span class="sp"></span>
   <a href="./" class="hide-s">Options</a>
   <a href="../../plain.html">Plain version</a>
   <a href="mailto:devanknassa@gmail.com">Email</a>
 </header>
+<div class="fxs" aria-hidden="true"><div class="fx" data-fx="intro"></div><div class="fx" data-fx="instant-playlist"></div><div class="fx" data-fx="saanjh"></div><div class="fx" data-fx="kosh"></div><div class="fx" data-fx="chemistry"></div><div class="fx" data-fx="lottery"></div><div class="fx" data-fx="ai-class"></div><div class="fx" data-fx="end"></div></div>
 <div class="stage" id="stage">
   <canvas id="line" aria-hidden="true"></canvas>
   <div class="track" id="track"></div>
@@ -100,6 +143,10 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const WORDS = { 'instant-playlist': 'faders', saanjh: 'bedroom', kosh: 'ledger', chemistry: 'salt', lottery: 'odds', 'ai-class': 'together' };
 const NUM = ['i', 'ii', 'iii', 'iv', 'v', 'vi'];
+// each product's thread colour; the stitched line keeps it after the figure moves on
+const THREAD = { intro: '#151515', 'instant-playlist': '#d4683a', saanjh: '#b4532a', kosh: '#2563eb', chemistry: '#2f8f3a', lottery: '#d7261e', 'ai-class': '#c91f66', end: '#c9a46e' };
+const NAMES = { intro: '', 'instant-playlist': 'Instant Playlist', saanjh: 'Saanjh Homes', kosh: 'Kosh', chemistry: 'Saltdle', lottery: 'The Lottery', 'ai-class': 'the AI class', end: 'the rug' };
+const XS = ['tl', 'tr', 'bl', 'br'].map((c) => `<svg class="x ${c}" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 5L21 21"/><path d="M21 5L5 21"/></svg>`).join('');
 
 // ---------------------------------------------------------------- build the sections (DOM order = reading order)
 function picsHTML(p) {
@@ -116,12 +163,12 @@ let html = `<section class="sec" data-k="intro" aria-label="Introduction">
     <p style="margin-top:22px;font-size:17px">${esc(me.intro)}</p>
     <p class="links"><a href="mailto:${me.email}">Email me</a>${me.links.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join('')}</p>
   </div>
-  <p class="hint" data-role="hint">Scroll, and I'll walk you through six things I made →</p>
+  <p class="hint" data-role="hint">Scroll, and I'll stitch six things I made together →</p>
 </section>`;
 projects.forEach((p, i) => {
   html += `<section class="sec" data-k="${p.id}" id="${p.id}" aria-label="${esc(p.title)}">
     <div class="bgword" data-depth="0.55" aria-hidden="true">${WORDS[p.id]}</div>
-    <div class="pics" data-role="pics" data-depth="1.06">${picsHTML(p)}</div>
+    <div class="pics" data-role="pics" data-depth="1.06">${picsHTML(p)}${XS}</div>
     <div class="txt" data-role="txt">
       <p class="kicker">${NUM[i]}. ${esc(p.kind)}</p>
       <h2>${esc(p.title.replace('Work with me: ', ''))}</h2>
@@ -145,7 +192,7 @@ html += `<section class="sec" data-k="end" aria-label="Get in touch">
 track.insertAdjacentHTML('beforeend', html);
 
 // ---------------------------------------------------------------- layout + the thread's path
-let W, H, mob, secs = [], L = 0, X, Y, NRM, TW = 0, SP = 3;
+let W, H, mob, secs = [], L = 0, X, Y, NRM, SEC, TW = 0, SP = 3;
 function catmull(pts, seg = 28) {
   const out = [];
   for (let i = 0; i < pts.length - 1; i++) {
@@ -208,10 +255,15 @@ function layout() {
         anchors.push(...loopPts(x + lc, base - 60, 52));
         anchors.push([x + W * 0.85, base + (flip ? 30 : -10)]);
       }
+      // phones and the card: shrink the box to them, so the tack stitches sit on the corners
+      if (k === 'instant-playlist' || k === 'ai-class') {
+        pics.style.width = 'max-content';
+        if (mob) pics.style.left = (W - pics.offsetWidth) / 2 + 'px';
+      }
       const words = el.querySelector('.bgword');
       words.style.left = W * 0.1 + 'px';
     }
-    secs.push({ el, x, w, k });
+    secs.push({ el, x, w, k, pics });
     x += w;
   }
   TW = x; track.style.width = TW + 'px';
@@ -232,6 +284,9 @@ function layout() {
     NRM[i * 2] = -ty; NRM[i * 2 + 1] = tx; // left normal; flip to "down" when the thread runs right
   }
   L = (X.length - 1) * SP;
+  SEC = new Uint8Array(X.length);
+  for (let i = 0, k = 0; i < X.length; i++) { while (k < secs.length - 1 && X[i] >= secs[k + 1].x) k++; SEC[i] = k; }
+  for (const sc of secs) if (sc.pics) sc.tackX = sc.x + sc.pics.offsetLeft + sc.pics.offsetWidth * 0.5;
   // the page scrolls vertically; that drives the walk
   $('#spacer').style.height = H + L * (mob ? 0.75 : 0.62) + 'px';
   const dpr = Math.min(2, devicePixelRatio || 1);
@@ -271,6 +326,8 @@ function weave(rows) {
 }
 
 // ---------------------------------------------------------------- motion state
+const root = document.documentElement, nowEl = $('#now');
+const CV = { ink: '#151515', mute: '#6b6760', bg: '#f4f1ea', card: '#fbf8f1' };
 let s = 70, sv = 0, cam = 0, face = 1, phase = 0, pole = 0, poleV = 0, last = performance.now();
 const plucks = [];
 const IDX = (sv) => Math.max(0, Math.min(X.length - 1, Math.round(sv / SP)));
@@ -299,18 +356,26 @@ function drawLine(t) {
   lc.clearRect(0, 0, W, H);
   const a = Math.max(0, Math.floor((cam - 80) / SP) - 400), b = Math.min(X.length - 1, Math.ceil((cam + W + 80) / SP) + 400);
   const wi = IDX(s);
-  // the thread still to walk: faint dashes
+  // the path still to sew: a faint pencil guide
   lc.save(); lc.translate(-cam, 0);
-  lc.strokeStyle = 'rgba(21,21,21,.22)'; lc.lineWidth = 1.2; lc.setLineDash([4, 6]);
+  lc.strokeStyle = CV.mute; lc.globalAlpha = 0.45; lc.lineWidth = 1; lc.setLineDash([3, 6]);
   lc.beginPath();
   let started = false;
   for (let i = Math.max(a, wi); i <= b; i++) { if (X[i] < cam - 60 || X[i] > cam + W + 60) { started = false; continue; } const [x, y] = pointAt(i, t); started ? lc.lineTo(x, y) : lc.moveTo(x, y); started = true; }
-  lc.stroke();
-  // the walked thread: solid
-  lc.setLineDash([]); lc.strokeStyle = '#151515'; lc.lineWidth = 2; lc.lineCap = 'round';
-  lc.beginPath(); started = false;
-  for (let i = a; i <= Math.min(b, wi); i++) { if (X[i] < cam - 60 || X[i] > cam + W + 60) { started = false; continue; } const [x, y] = pointAt(i, t); started ? lc.lineTo(x, y) : lc.moveTo(x, y); started = true; }
-  lc.stroke();
+  lc.stroke(); lc.globalAlpha = 1;
+  // what's sewn: a running stitch, each stretch in its product's colour
+  lc.lineWidth = 2.6; lc.lineCap = 'round'; lc.setLineDash([11, 7]);
+  let run = -1;
+  const flush = () => { if (run >= 0) lc.stroke(); };
+  for (let i = a; i <= Math.min(b, wi); i++) {
+    if (X[i] < cam - 60 || X[i] > cam + W + 60) { flush(); run = -1; continue; }
+    const [x, y] = pointAt(i, t);
+    if (run !== SEC[i]) {
+      flush(); run = SEC[i];
+      lc.strokeStyle = THREAD[secs[run].k]; lc.lineDashOffset = i * SP; lc.beginPath(); lc.moveTo(x, y);
+    } else lc.lineTo(x, y);
+  }
+  flush(); lc.setLineDash([]);
   // spool at the start
   if (cam < W) {
     const [sx, sy] = [X[0] - 12, Y[0] - 4];
@@ -332,11 +397,11 @@ function drawLine(t) {
     const sw = Math.sin(t * 2 + k) * 0.06 + disp(i, t) * 0.012 * Math.sin(t * 9);
     const label = `${NUM[k - 1]}. ${projects[k - 1].kind.toLowerCase()}`;
     lc.save(); lc.translate(px, py); lc.rotate(sw);
-    lc.strokeStyle = '#151515'; lc.lineWidth = 1; lc.beginPath(); lc.moveTo(0, 0); lc.lineTo(0, 26); lc.stroke();
+    lc.strokeStyle = THREAD[sc.k]; lc.lineWidth = 1.4; lc.beginPath(); lc.moveTo(0, 0); lc.lineTo(0, 26); lc.stroke();
     const tw = lc.measureText(label).width + 22;
-    lc.fillStyle = '#fbf8f1'; lc.strokeStyle = 'rgba(21,21,21,.5)';
+    lc.fillStyle = CV.card; lc.strokeStyle = CV.mute;
     lc.beginPath(); lc.moveTo(-tw / 2, 34); lc.lineTo(-tw / 2 + 8, 26); lc.lineTo(tw / 2, 26); lc.lineTo(tw / 2, 46); lc.lineTo(-tw / 2 + 8, 46); lc.closePath(); lc.fill(); lc.stroke();
-    lc.fillStyle = '#151515'; lc.fillText(label, -tw / 2 + 13, 36.5);
+    lc.fillStyle = CV.ink; lc.fillText(label, -tw / 2 + 13, 36.5);
     lc.restore();
   });
   lc.restore();
@@ -346,42 +411,58 @@ function drawWalker(t, dt) {
   wc.clearRect(0, 0, W, H);
   const i = IDX(s);
   const a = pointAt(Math.max(0, i - 3), t), b = pointAt(Math.min(X.length - 1, i + 3), t), p = pointAt(i, t);
-  let ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
-  // balance: the pole swings against changes in the slope and speed
-  const target = -Math.max(-0.5, Math.min(0.5, sv * 0.00045)) + Math.sin(t * 1.3) * 0.05;
+  const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  // the needle wobbles against changes in speed, like a balancing pole
+  const target = -Math.max(-0.4, Math.min(0.4, sv * 0.0004)) + Math.sin(t * 1.3) * 0.04;
   poleV += ((target - pole) * 40 - poleV * 5) * dt; pole += poleV * dt;
   const moving = Math.abs(sv) > 12;
   phase += Math.abs(sv) * dt * 0.045;
   const sc = mob ? 0.85 : 1.2;
+  const ca = Math.cos(ang), sa = Math.sin(ang);
+  const toG = (lx, ly) => [p[0] - cam + ca * (sc * face * lx) - sa * (sc * ly), p[1] + sa * (sc * face * lx) + ca * (sc * ly)];
+  const ink = CV.ink, thr = THREAD[secs[SEC[i]].k];
+
+  // needle geometry (local: +x is forward)
+  const thrust = moving ? Math.sin(phase * 2) * 6 : Math.sin(t * 2) * 1.5;
+  const na = 0.5 + pole;
+  const dx = Math.cos(na), dy = Math.sin(na), hx = 12, hy = -38;
+  const tip = [hx + dx * (54 + thrust), hy + dy * (54 + thrust)];
+  const eye = [hx - dx * (46 - thrust), hy - dy * (46 - thrust)];
+
+  // thread: from the needle's eye, sagging back to the last stitch
+  const back = pointAt(Math.max(0, i - 14), t), eg = toG(eye[0], eye[1]);
+  wc.strokeStyle = thr; wc.lineWidth = 2; wc.lineCap = 'round';
+  wc.beginPath(); wc.moveTo(eg[0], eg[1]);
+  wc.quadraticCurveTo((eg[0] + back[0] - cam) / 2, Math.max(eg[1], back[1]) + 22, back[0] - cam, back[1]); wc.stroke();
+
   wc.save();
-  wc.translate(p[0] - cam, p[1]);
-  wc.rotate(ang);
-  wc.scale(sc * face, sc);
-  if (face < 0) wc.scale(1, 1);
-  wc.strokeStyle = '#151515'; wc.fillStyle = '#151515'; wc.lineWidth = 2.6; wc.lineCap = 'round'; wc.lineJoin = 'round';
+  wc.translate(p[0] - cam, p[1]); wc.rotate(ang); wc.scale(sc * face, sc);
+  wc.strokeStyle = ink; wc.fillStyle = ink; wc.lineWidth = 2.6; wc.lineCap = 'round'; wc.lineJoin = 'round';
   const sw = moving ? Math.sin(phase) * 0.6 : 0.28;
-  // legs
   wc.beginPath();
   wc.moveTo(0, -30); wc.lineTo(Math.sin(sw) * 10, -2 + (moving ? Math.max(0, Math.cos(phase)) * -3 : 0));
   wc.moveTo(0, -30); wc.lineTo(-Math.sin(sw) * 10, -2 + (moving ? Math.max(0, -Math.cos(phase)) * -3 : 0));
   wc.moveTo(0, -30); wc.lineTo(0, -54);
   wc.stroke();
-  // head
   wc.beginPath(); wc.arc(2, -64, 8.5, 0, 7); wc.fill();
-  // scarf, streaming behind
+  // scarf
   wc.strokeStyle = '#d8402c'; wc.lineWidth = 4;
   wc.beginPath(); wc.moveTo(0, -54);
   const flow = Math.min(1, 0.35 + Math.abs(sv) * 0.002);
   for (let k = 1; k <= 6; k++) wc.lineTo(-k * 5 * flow - 2, -54 + k * (1.6 - flow) + Math.sin(t * 9 - k) * 2 * flow);
   wc.stroke();
-  // pole and arms
-  wc.save(); wc.translate(0, -46); wc.rotate(pole);
-  wc.strokeStyle = '#6d4630'; wc.lineWidth = 3;
-  wc.beginPath(); wc.moveTo(-62, Math.sin(t * 3) * 1.5); wc.quadraticCurveTo(0, 6, 62, -Math.sin(t * 3) * 1.5); wc.stroke();
-  wc.fillStyle = '#151515'; wc.beginPath(); wc.arc(-62, 0, 4, 0, 7); wc.arc(62, 0, 4, 0, 7); wc.fill();
-  wc.strokeStyle = '#151515'; wc.lineWidth = 2.4;
-  wc.beginPath(); wc.moveTo(-14, 3); wc.lineTo(0, -4); wc.lineTo(14, 3); wc.stroke();
-  wc.restore();
+  // the needle: a tapered steel shaft with an open eye
+  const nx = -dy, ny = dx;
+  wc.fillStyle = '#d5dae2'; wc.strokeStyle = ink; wc.lineWidth = 1.4;
+  wc.beginPath();
+  wc.moveTo(eye[0] + nx * 3.6, eye[1] + ny * 3.6);
+  wc.quadraticCurveTo(eye[0] - dx * 5, eye[1] - dy * 5, eye[0] - nx * 3.6, eye[1] - ny * 3.6);
+  wc.lineTo(tip[0], tip[1]); wc.closePath(); wc.fill(); wc.stroke();
+  wc.fillStyle = CV.bg; wc.beginPath(); wc.ellipse(eye[0] + dx * 7, eye[1] + dy * 7, 4.2, 1.4, na, 0, 7); wc.fill(); wc.stroke();
+  wc.strokeStyle = 'rgba(255,255,255,.8)'; wc.lineWidth = 1; wc.beginPath(); wc.moveTo(eye[0] + dx * 16 + nx, eye[1] + dy * 16 + ny); wc.lineTo(tip[0] - dx * 14 + nx * 0.4, tip[1] - dy * 14 + ny * 0.4); wc.stroke();
+  // arms gripping the needle
+  wc.strokeStyle = ink; wc.lineWidth = 2.4;
+  wc.beginPath(); wc.moveTo(0, -50); wc.lineTo(hx - dx * 10, hy - dy * 10); wc.moveTo(0, -50); wc.lineTo(hx + dx * 8, hy + dy * 8); wc.stroke();
   wc.restore();
 }
 
@@ -409,6 +490,13 @@ function frame(now) {
   track.style.transform = `translate3d(${-cam}px,0,0)`;
   for (const l of LAY) { const off = (cam - parseFloat(l.sec.style.left)) * (1 - l.d); l.el.style.translate = `${off}px 0`; }
   for (let k = plucks.length - 1; k >= 0; k--) if (t - plucks[k].t > 3) plucks.splice(k, 1);
+  // the whole screen takes on the look of the product the figure is in
+  const ahead = Math.min(X.length - 1, i + Math.round((W * (mob ? 0.05 : 0.12)) / SP));
+  const th = secs[SEC[ahead]].k;
+  if (th !== root.dataset.theme) { root.dataset.theme = th; nowEl.textContent = NAMES[th] ? `in ${NAMES[th]}'s colours` : ''; }
+  for (const sc of secs) if (sc.pics) sc.pics.classList.toggle('tacked', X[i] > sc.tackX - W * 0.04);
+  const cs = getComputedStyle(root);
+  CV.ink = cs.getPropertyValue('--ink').trim(); CV.mute = cs.getPropertyValue('--mute').trim(); CV.bg = cs.getPropertyValue('--bg').trim(); CV.card = cs.getPropertyValue('--card').trim();
   drawLine(t); drawWalker(t, dt);
   // the loom weaves as you arrive
   weave(Math.max(0, Math.min(1, (prog - 0.93) / 0.055)) * RH);
@@ -451,7 +539,7 @@ await document.fonts.ready;
 layout(); LAY = layers();
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { layout(); LAY = layers(); }, 120); });
 requestAnimationFrame(frame);
-initWreck({ root: document.body, ink: '#151515' });
+initWreck({ root: document.body, ink: () => CV.ink });
 </script>
 </body>
 </html>

@@ -363,7 +363,8 @@ export function initWreck(opts = {}) {
     const { x, y, face } = fig;
     const s = 1;
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-    ctx.strokeStyle = inkCol; ctx.fillStyle = inkCol; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const ink = typeof inkCol === 'function' ? inkCol() : inkCol;
+    ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     const air = !fig.ground;
     const sw = air ? 0.5 : Math.sin(fig.walk * 6) * (Math.abs(fig.vx) > 20 ? 0.55 : 0);
     // legs
@@ -386,9 +387,9 @@ export function initWreck(opts = {}) {
     const ang = Math.atan2(ay, ax);
     ctx.save(); ctx.translate(0, -28); ctx.rotate(ang);
     const rc = -fig.recoil * 5;
-    ctx.strokeStyle = inkCol; ctx.lineWidth = 2.4;
+    ctx.strokeStyle = ink; ctx.lineWidth = 2.4;
     ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(9 + rc, 0); ctx.stroke();
-    ctx.fillStyle = inkCol; ctx.fillRect(4 + rc, -4, 20, 8);
+    ctx.fillStyle = ink; ctx.fillRect(4 + rc, -4, 20, 8);
     ctx.fillStyle = '#d8402c'; ctx.fillRect(20 + rc, -5, 5, 10);
     ctx.restore();
     ctx.restore();
