@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>devank.dev | Instant Playlist privacy policy</title>
-    <meta name="description" content="Privacy policy for Instant Playlist, a music player for audio files already on your device.">
+    <meta name="description" content="Privacy policy for Instant Playlist, a music player for audio files on your device and, optionally, Apple Music.">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,20 +89,27 @@
             <h1 class="text-4xl md:text-5xl font-light tracking-tight text-zinc-900 leading-[1.1]">
                 Privacy Policy
             </h1>
-            <p class="mt-6 text-sm font-mono text-zinc-600">Last updated: 28 October 2026</p>
+            <p class="mt-6 text-sm font-mono text-zinc-600">Last updated: 17 December 2026</p>
         </section>
 
         <section class="policy mt-10">
             <p>
                 Instant Playlist ("the app") is a music player for audio files you already
-                have on your device. This policy explains what the app does with your data.
+                have on your device, and, if you connect it, for songs from Apple Music. This
+                policy explains what the app does with your data.
+            </p>
+            <p class="mt-4">
+                The Apple Music, iCloud, on-device and Shazam features below are in version 1.1
+                and later on iOS, including its TestFlight beta. Earlier versions don't have them.
             </p>
 
             <h2>Data we collect</h2>
             <p>
-                <strong>None.</strong> The app does not collect, store, transmit, or share any
-                personal data or usage data. It has no accounts, no analytics, no advertising,
-                and no tracking, and it does not connect to any server.
+                <strong>None.</strong> The developer does not collect, receive, or share any
+                personal data or usage data. The app has no accounts of its own, no analytics, no
+                advertising, and no tracking, and it does not connect to any server run by the
+                developer. The only services it talks to are Apple's, and only for the optional
+                features below.
             </p>
 
             <h2>Data on your device</h2>
@@ -120,11 +127,56 @@
                 </li>
             </ul>
 
+            <h2>Apple Music (optional)</h2>
+            <p>
+                If you choose to connect Apple Music, iOS asks for your permission first. The app
+                then uses Apple's MusicKit to show and play songs from your Apple Music library
+                and subscription. This goes directly between your device and Apple, under your own
+                Apple Account; the developer never sees your library, what you play, or your
+                account details. Tags you give Apple Music songs are saved by the app (see iCloud
+                below), keyed by the song's Apple Music ID and its standard recording code (ISRC),
+                not inside Apple Music. You can turn access off at any time in Settings &rarr;
+                Privacy &amp; Security &rarr; Media &amp; Apple Music.
+            </p>
+
+            <h2>iCloud (optional)</h2>
+            <p>
+                If you're signed in to iCloud, the app keeps your tags in your own
+                <strong>private</strong> iCloud database, so they sync between your devices and
+                come back after a reinstall. Apple stores this data under your Apple Account; the
+                developer cannot read it. To stop syncing, turn off iCloud for Instant Playlist in
+                Settings &rarr; [your name] &rarr; iCloud. Without iCloud, tags stay on your
+                device only.
+            </p>
+
+            <h2>On-device features</h2>
+            <p>
+                Listening to a song's tempo, energy and vocals for suggested tags, and "Ask for a
+                mix", which turns a sentence into a mix, run entirely on your device using Apple's
+                built-in models. Your songs and what you type are not sent anywhere (recognising a
+                song with Shazam, below, sends only a fingerprint).
+            </p>
+
+            <h2>Recognising songs with Shazam (iOS)</h2>
+            <p>
+                To suggest tags such as a song's genre or whether it's explicit, the app can ask
+                Apple's Shazam service which song one of your files is. It sends a short audio
+                fingerprint made from about 12 seconds of the song, not the audio itself, directly
+                to Apple. Apple returns the song's title, artist, genres and explicit rating,
+                which the app keeps on your device. The developer never receives any of this. If
+                you've connected Apple Music, the app also looks the song up in the Apple Music
+                catalogue for its release year and whether it has lyrics.
+            </p>
+
             <h2>Permissions</h2>
             <ul>
                 <li>
                     <strong>Music and audio (Android) / chosen folders (iOS):</strong> to find
                     and play your songs and to save tags into them.
+                </li>
+                <li>
+                    <strong>Apple Music (iOS, optional):</strong> to play and tag songs from
+                    Apple Music.
                 </li>
                 <li>
                     <strong>Notifications and background playback:</strong> to keep playing
