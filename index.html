@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="intro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +12,7 @@
 <meta property="og:description" content="Four years as a frontend developer. Now building whole products. Looking for product engineering work, remote or hybrid from Delhi.">
 <meta property="og:url" content="https://www.devank.dev/">
 <meta property="og:image" content="https://www.devank.dev/img/kosh-morning-review.jpg">
-<meta name="theme-color" content="#b9b3a8">
+<meta name="theme-color" content="#f4f1ea">
 
 <script type="application/ld+json">
 {
@@ -58,357 +58,1029 @@
 }
 </script>
 
-<script>
-/* Hide the text until the rug knots it. If the rug script hasn't started in 4 s, show everything. */
-document.documentElement.classList.add('js');
-setTimeout(function () { if (!window.__loomOK) document.documentElement.classList.remove('js'); }, 4000);
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Hind:wght@400;600&family=Rozha+One&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Red+Hat+Display:wght@400;500;600&family=Permanent+Marker&family=Inter+Tight:wght@400;500;800&family=IBM+Plex+Mono:wght@400;500&family=Familjen+Grotesk:wght@400;600;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./saanjh/vendor/three/build/three.module.min.js"}}</script>
 <style>
-:root{
-  --ink:#0e1530; --ivory:#efe6d3; --navy:#16234a; --indigo:#26407e; --blue:#3f64a8;
-  --light:#86a7d4; --pale:#c3d3e8; --walnut:#6d4630; --stone:#b9b3a8;
-  --f-title:"Rozha One",Georgia,serif;
-  --f-body:"Hind",system-ui,sans-serif;
-  --f-label:"Courier Prime","Courier New",monospace;
-}
+@font-face{font-family:"Caprasimo";src:url(instant-playlist/guide/fonts/Caprasimo-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Figtree";src:url(instant-playlist/guide/fonts/Figtree-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url(instant-playlist/guide/fonts/Figtree-SemiBold.ttf) format("truetype");font-weight:500 700;font-display:swap}
+/* colours are registered so the page chrome can crossfade between product themes */
+@property --bg{syntax:"<color>";inherits:true;initial-value:#f4f1ea}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#151515}
+@property --mute{syntax:"<color>";inherits:true;initial-value:#6b6760}
+@property --accent{syntax:"<color>";inherits:true;initial-value:#d8402c}
+@property --card{syntax:"<color>";inherits:true;initial-value:#fbf8f1}
+:root{--bg:#f4f1ea;--ink:#151515;--mute:#6b6760;--accent:#d8402c;--card:#fbf8f1;
+  --display:"Newsreader",Georgia,serif;--body:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
+  --dw:400;--dtrack:-.02em;--dscale:1;--dstyle:normal;
+  transition:--bg .5s ease,--ink .5s ease,--mute .5s ease,--accent .5s ease,--card .5s ease}
+/* each product's own look, taken from its real site or app. Applies to the page chrome (on :root)
+   and to that product's own panel, so every section keeps its look right up to the seam. */
+[data-theme="intro"]{--bg:#f4f1ea;--ink:#151515;--mute:#6b6760;--accent:#d8402c;--card:#fbf8f1}
+[data-theme="instant-playlist"]{--bg:#f2e6d0;--ink:#2a1c12;--mute:#80664f;--accent:#d4683a;--card:#fbf3e4;--display:"Caprasimo",Georgia,serif;--body:"Figtree",system-ui,sans-serif;--dw:400;--dtrack:-.01em;--dscale:.92;--dstyle:normal}
+[data-theme="saanjh"]{--bg:#f3dccd;--ink:#1f1b17;--mute:#776b5f;--accent:#b4532a;--card:#fbf8f3;--display:"Newsreader",Georgia,serif;--body:"Red Hat Display",system-ui,sans-serif;--dw:400;--dtrack:-.02em;--dscale:1;--dstyle:italic}
+[data-theme="kosh"]{--bg:#f5f7fa;--ink:#0f172a;--mute:#64748b;--accent:#2563eb;--card:#ffffff;--display:"Geist",system-ui,sans-serif;--body:"Geist",system-ui,sans-serif;--dw:600;--dtrack:-.04em;--dscale:.9;--dstyle:normal}
+[data-theme="chemistry"]{--bg:#fffef7;--ink:#1c1c1c;--mute:#5f5a52;--accent:#d8231b;--card:#fff59d;--display:"Permanent Marker",cursive;--body:"Geist",system-ui,sans-serif;--dw:400;--dtrack:0;--dscale:.86;--dstyle:normal}
+[data-theme="lottery"]{--bg:#f3f3f1;--ink:#111111;--mute:#5c5c5c;--accent:#d7261e;--card:#ffffff;--display:"Inter Tight",Helvetica,sans-serif;--body:"Inter Tight",Helvetica,sans-serif;--mono:"IBM Plex Mono",monospace;--dw:800;--dtrack:-.045em;--dscale:.95;--dstyle:normal}
+[data-theme="ai-class"]{--bg:#f1f3f9;--ink:#1a2493;--mute:#474f86;--accent:#c91f66;--card:#ffffff;--display:"Familjen Grotesk",sans-serif;--body:"Mukta",system-ui,sans-serif;--dw:700;--dtrack:-.03em;--dscale:.95;--dstyle:normal}
+[data-theme="end"]{--bg:#16234a;--ink:#efe6d3;--mute:#a9b4cf;--accent:#c9a46e;--card:#1f2e5c}
 *{box-sizing:border-box}
-html{background:var(--stone)}
-body{
-  margin:0; color:var(--ink);
-  font:400 17px/1.6 var(--f-body);
-  background:var(--stone);
-  background-image:radial-gradient(rgba(14,21,48,.07) 1px, transparent 1.4px);
-  background-size:7px 7px;
-  -webkit-font-smoothing:antialiased;
-}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;background:var(--bg)}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.stage{position:fixed;inset:0;overflow:hidden}
+.track,.bgtrack{position:absolute;left:0;top:0;height:100%;will-change:transform}
+.bgtrack{z-index:0}
+#line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.track{z-index:2}
+#walker{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 
-/* ---------- floor and rug ---------- */
-.floor{display:flex; justify-content:center; padding:84px 40px 170px; overflow-x:clip}
-.rug{
-  --k:5px; --edge:150px; --frame:20px; --over:22px; --gul-w:245px; --gul-h:355px;
-  position:relative; width:min(1120px,100%);
-  background-color:#e4ddcf;
-  background-image:repeating-linear-gradient(90deg, rgba(14,21,48,.11) 0 1px, transparent 1px var(--k));
-  box-shadow:12px 14px 0 rgba(14,21,48,.22);
-}
-.rug::before,.rug::after{
-  content:""; position:absolute; left:0; right:0; height:36px; pointer-events:none;
-  background-image:repeating-linear-gradient(90deg, #efe8da 0 2px, transparent 2px calc(var(--k) * 2));
-}
-.rug::before{bottom:100%}
-.rug::after{top:100%; opacity:0; transition:opacity 1.2s}
-.rug.done::after{opacity:1}
-.tiles{position:absolute; inset:0; pointer-events:none}
-.tiles canvas{position:absolute; left:0; display:block}
+/* ---- panels: each product gets its own cloth, cut with pinking shears and sewn to the next ---- */
+.panel{position:absolute;top:0;height:100%;background-color:var(--bg)}
+.panel:not(:first-child){box-shadow:-14px 0 28px -6px rgba(0,0,0,.22)}
+.panel:not(:first-child)::before{content:"";position:absolute;left:-17px;top:0;bottom:0;width:18px;background:conic-gradient(from 45deg at 0 50%,var(--bg) 90deg,transparent 0) 0 0/18px 20px repeat-y;filter:drop-shadow(-4px 0 3px rgba(0,0,0,.2))}
+.panel:not(:first-child)::after{content:"";position:absolute;left:9px;top:0;bottom:0;width:3.5px;border-radius:2px;background:repeating-linear-gradient(var(--accent) 0 14px,transparent 14px 22px)}
+.panel .label{position:absolute;left:22px;top:21%;writing-mode:vertical-rl;transform:rotate(180deg);background:var(--accent);color:var(--bg);font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:14px 7px;outline:1.5px dashed color-mix(in srgb,var(--bg) 70%,transparent);outline-offset:-4px;white-space:nowrap}
+.panel[data-theme="intro"]{background-image:radial-gradient(rgba(21,21,21,.07) 1px,transparent 1.3px);background-size:22px 22px}
+.panel[data-theme="instant-playlist"]{background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(42,28,18,.06) 46px 50px,transparent 50px 96px),radial-gradient(circle at 78% 22%,rgba(212,104,58,.26),transparent 38%),radial-gradient(circle at 12% 92%,rgba(108,138,79,.24),transparent 36%)}
+.panel[data-theme="saanjh"]{background-image:radial-gradient(circle at 74% 112%,rgba(255,160,96,.8) 0 16%,rgba(255,170,110,0) 44%),linear-gradient(#f6eee5 0%,#f3dccd 55%,#e9b294 100%)}
+.panel[data-theme="kosh"]{background-image:linear-gradient(rgba(15,23,42,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.06) 1px,transparent 1px);background-size:28px 28px}
+/* a bright exercise book: blue rules, a double red margin, punched holes */
+.panel[data-theme="chemistry"]{background-image:radial-gradient(circle at 38px 22%,var(--hole,#e7e3d6) 0 9px,transparent 10px),radial-gradient(circle at 38px 50%,var(--hole,#e7e3d6) 0 9px,transparent 10px),radial-gradient(circle at 38px 78%,var(--hole,#e7e3d6) 0 9px,transparent 10px),linear-gradient(90deg,transparent 0 calc(var(--margin,7vw) - 6px),rgba(226,38,38,.75) calc(var(--margin,7vw) - 6px) calc(var(--margin,7vw) - 4px),transparent calc(var(--margin,7vw) - 4px) var(--margin,7vw),rgba(226,38,38,.75) var(--margin,7vw) calc(var(--margin,7vw) + 2px),transparent calc(var(--margin,7vw) + 2px)),repeating-linear-gradient(transparent 0 33px,rgba(56,128,222,.38) 33px 34.5px),linear-gradient(rgba(56,128,222,.0) 0 64px,transparent 64px)}
+.panel[data-theme="lottery"]{background-image:radial-gradient(circle at 100% 0%,#d7261e 0 23vh,transparent calc(23vh + 1px)),radial-gradient(rgba(17,17,17,.1) 1.4px,transparent 1.8px);background-size:auto,14px 14px}
+.panel[data-theme="ai-class"]{background-image:linear-gradient(rgba(26,36,147,.07) 1px,transparent 1px),radial-gradient(circle at 88% 12%,rgba(201,31,102,.16),transparent 36%);background-size:100% 40px,auto}
+.panel[data-theme="end"]{background-image:repeating-linear-gradient(45deg,rgba(239,230,211,.05) 0 2px,transparent 2px 26px),repeating-linear-gradient(-45deg,rgba(239,230,211,.05) 0 2px,transparent 2px 26px)}
 
-.loom{
-  position:absolute; top:0; left:calc(-1 * var(--over)); right:calc(-1 * var(--over)); height:34px;
-  z-index:6; pointer-events:none; transition:opacity .8s; will-change:transform;
-}
-.reed{
-  height:9px; margin:0 var(--over);
-  background:repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px var(--k)), #c9a46e;
-  border-bottom:2px solid var(--ink);
-}
-.beam{position:relative; height:18px; background:var(--walnut); border:2px solid var(--ink); box-shadow:0 5px 0 rgba(14,21,48,.22)}
-.beam::before,.beam::after{content:""; position:absolute; top:5px; width:14px; height:22px; background:var(--walnut); border:2px solid var(--ink)}
-.beam::before{left:0}.beam::after{right:0}
-.shuttle{
-  position:absolute; top:0; left:var(--over); width:58px; height:14px;
-  background:#c9a46e; border:2px solid var(--ink); border-radius:50%; will-change:transform;
-}
-.shuttle::after{content:""; position:absolute; left:20px; right:20px; top:3px; bottom:3px; background:var(--light); border:1px solid var(--ink)}
-.rug.done .loom{opacity:0}
-.rug.failed .loom{display:none}
+.sec{position:absolute;top:0;height:100%;color:var(--ink);font-family:var(--body)}
+.pics,.txt{position:absolute;z-index:3}
+.txt{z-index:4}
+/* the pictures hang loose until the needle tacks them down */
+.pics{transition:transform .9s cubic-bezier(.3,1.5,.5,1),filter .9s}
+.pics:not(.tacked){transform:translateY(-22px) rotate(-3deg) scale(.96);filter:saturate(.75)}
+.pics > .x{position:absolute;width:26px;height:26px;z-index:6;pointer-events:none}
+.pics > .x path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s ease}
+.pics > .x path+path{transition-delay:.18s}
+.pics.tacked > .x path{stroke-dashoffset:0}
+.pics > .x.tl{left:-8px;top:-8px}.pics > .x.tr{right:-8px;top:-8px}.pics > .x.bl{left:-8px;bottom:-8px}.pics > .x.br{right:-8px;bottom:-8px}
+.pics > .x.tr path,.pics > .x.tr path+path{transition-delay:.25s,.4s}.pics > .x.bl path,.pics > .x.bl path+path{transition-delay:.5s,.65s}.pics > .x.br path,.pics > .x.br path+path{transition-delay:.75s,.9s}
 
-/* ---------- what is woven ---------- */
-.field{
-  position:relative; z-index:3;
-  padding:calc(var(--edge) + 40px) calc(var(--edge) + 36px);
-  display:flex; flex-direction:column; gap:44px;
+.kicker{font:500 13px/1.3 var(--mono);color:var(--accent);letter-spacing:.02em;margin:0 0 12px}
+h1,h2{font-family:var(--display);font-weight:var(--dw);font-style:var(--dstyle);margin:0;letter-spacing:var(--dtrack)}
+h1{font-size:calc(var(--dscale) * clamp(46px,7.6vw,128px));line-height:.95}
+h1 em,h2 em{font-style:italic}
+h2{font-size:calc(var(--dscale) * clamp(38px,5vw,86px));line-height:1;padding-bottom:.1em}
+.txt .short{font:400 italic clamp(20px,1.75vw,28px)/1.3 "Newsreader",Georgia,serif;margin:14px 0 16px}
+.txt p{margin:0 0 12px;max-width:42ch;font-size:clamp(16px,1.15vw,18px);color:color-mix(in srgb,var(--ink) 86%,var(--bg))}
+.txt .status{font:400 13px/1.45 var(--mono);color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px !important;font-weight:500}
+.links a{text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--accent)}
+.links a:hover{color:var(--accent)}
+
+/* ---- shared frames ---- */
+.phone{position:relative;height:100%;aspect-ratio:var(--ar,836/1744);border-radius:13%/6.2%;background:#141210;box-shadow:0 34px 60px -22px rgba(0,0,0,.45),0 8px 18px rgba(0,0,0,.14),inset 0 0 0 1.5px #3a352f;flex:none}
+.phone > .scr{position:absolute;inset:1.5% 3.2%;border-radius:10.5%/5%;overflow:hidden;background:#000;container-type:size}
+.scr > img,.scr > video{width:100%;height:100%;object-fit:cover;display:block}
+.browser{border-radius:12px;background:#fff;box-shadow:0 34px 70px -26px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.1);overflow:hidden;border:1px solid rgba(0,0,0,.08);display:flex;flex-direction:column}
+.bar{flex:none;height:30px;display:flex;align-items:center;gap:12px;padding:0 12px;background:#ecebe7;font:400 11.5px/1 "IBM Plex Mono",ui-monospace,monospace;color:#555}
+.bar::before{content:"";width:46px;height:10px;flex:none;background:radial-gradient(circle at 5px 5px,#ff5f57 4px,transparent 4.5px),radial-gradient(circle at 21px 5px,#febc2e 4px,transparent 4.5px),radial-gradient(circle at 37px 5px,#28c840 4px,transparent 4.5px)}
+.bar span{background:#fff;border-radius:6px;padding:5px 10px;flex:1;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---- i. Instant Playlist: a working Mix screen next to the real recording ---- */
+.m-ip{display:flex;align-items:flex-end;height:100%}
+.m-ip .phone{transition:rotate .6s}
+.m-ip .ph-back{height:80%;rotate:-7deg;margin-right:-7%;margin-bottom:2%;opacity:.95}
+.m-ip .ph-main{z-index:2}
+.m-ip .ph-rec{height:88%;rotate:5deg;margin-left:-5%;margin-bottom:3%}
+.mix{position:absolute;inset:0;background:#f4e9d6;color:#2a1c12;font-family:"Figtree",system-ui,sans-serif;padding:3.5cqw 6cqw 3cqw;display:flex;flex-direction:column;gap:3.2cqw;text-align:left}
+.mix .sb{display:flex;justify-content:space-between;align-items:center;font:600 4cqw/1 "Figtree";padding:0 2cqw}
+.mix .sb i{width:24cqw;height:6.4cqw;border-radius:9cqw;background:#111;display:block}
+.mix .hd{display:flex;justify-content:space-between;align-items:baseline;margin-top:1cqw}
+.mix .hd b{font:400 9.5cqw/1 "Caprasimo"}
+.mix .hd span{font:500 4cqw/1 "Figtree";color:#d4683a}
+.mix .fd{background:#eadcc2;border-radius:5cqw;padding:3.4cqw 2.4cqw 2.6cqw;display:grid;grid-template-columns:repeat(5,1fr);gap:1cqw}
+.mix .f{display:flex;flex-direction:column;align-items:center;gap:1.8cqw;background:none;border:0;padding:0;cursor:pointer}
+.mix .tr{position:relative;width:10cqw;height:28cqw;border-radius:5cqw;background:#f7f0e3}
+.mix .kn{position:absolute;left:50%;width:11cqw;height:11cqw;margin-left:-5.5cqw;border-radius:50%;display:grid;place-items:center;font:700 2.3cqw/1 "Figtree";color:#fff;letter-spacing:.03em;transition:top .55s cubic-bezier(.3,1.45,.5,1),background-color .3s;box-shadow:0 .7cqw 1.6cqw rgba(0,0,0,.2)}
+.mix [data-s="only"] .kn{top:-.5cqw;background:#6c8a4f}
+.mix [data-s="any"] .kn{top:8.5cqw;background:#a39a8c}
+.mix [data-s="no"] .kn{top:17.5cqw;background:#d4683a}
+.mix .f.empty .kn{top:8.5cqw;background:#e9dfcd;box-shadow:none}
+.mix .lb{font:500 3cqw/1 "Figtree"}
+.mix .f.empty .lb{color:#b5a58f}
+.mix .sn{font:400 5cqw/1.55 "Caprasimo";margin:0;min-height:23cqw}
+.mix .c{display:inline-block;padding:0 2.6cqw;border-radius:9cqw;color:#fff;font-size:4.4cqw;line-height:1.5;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.mix .c.only{background:#6c8a4f}.mix .c.any{background:#a39a8c}.mix .c.no{background:#d4683a;text-decoration:line-through}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.mix .mt{background:#eadcc2;border-radius:5cqw;padding:3cqw 4cqw;flex:1;min-height:0;overflow:hidden}
+.mix .r1{display:flex;align-items:center;gap:2cqw;font:500 3.8cqw/1 "Figtree"}
+.mix .r1 b{font:400 8cqw/1 "Caprasimo";color:#d4683a;min-width:5cqw}
+.mix .r1 i{margin-left:auto;font:400 3.8cqw/1 "Caprasimo";font-style:normal;background:#d4683a;color:#fff;border-radius:9cqw;padding:2.2cqw 4cqw}
+.mix ul{list-style:none;margin:2cqw 0 0;padding:0}
+.mix li{padding:2.1cqw 0;border-top:1px solid rgba(42,28,18,.12);font:600 3.7cqw/1.2 "Figtree";animation:rowin .45s both}
+.mix li small{display:block;font:400 2.9cqw/1.3 "Figtree";color:#80664f;margin-top:.6cqw}
+@keyframes rowin{from{opacity:0;transform:translateY(3cqw)}}
+.mix .np{background:#2a1c12;color:#f4e9d6;border-radius:6cqw;padding:3cqw 4cqw;display:flex;gap:3cqw;align-items:center}
+.mix .np .ring{width:9cqw;height:9cqw;border-radius:50%;border:1.2cqw solid #5a4636;border-top-color:#f19a62;border-right-color:#f19a62;flex:none;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mix .np b{display:block;font:400 4.4cqw/1.1 "Caprasimo"}
+.mix .np small{font:400 3cqw/1.2 "Figtree";opacity:.7}
+.mix .tb{display:flex;justify-content:space-around;font:400 3.9cqw/1 "Caprasimo";color:#80664f;padding-bottom:1cqw}
+.mix .tb u{color:#2a1c12;text-decoration-color:#d4683a;text-decoration-thickness:.7cqw;text-underline-offset:1.4cqw}
+
+/* ---- ii. Saanjh: the real 3D room ---- */
+.m-bed{height:100%;border-radius:18px;overflow:hidden;position:relative;background:#1d1a17;box-shadow:0 40px 80px -30px rgba(60,30,10,.55),0 0 0 1px rgba(0,0,0,.06)}
+.m-bed > img,.m-bed > canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.m-bed > canvas{opacity:0;transition:opacity .8s;cursor:grab}
+.m-bed > canvas:active{cursor:grabbing}
+.m-bed.live > canvas{opacity:1}
+.m-bed .ui{position:absolute;display:flex;gap:6px;align-items:center;padding:6px;border-radius:999px;background:rgba(24,18,14,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;z-index:2}
+.m-bed .sw{left:50%;bottom:14px;translate:-50% 0}
+.m-bed .sw button{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.35);padding:0;cursor:pointer;transition:transform .2s,border-color .2s}
+.m-bed .sw button[aria-pressed="true"]{border-color:#fff;transform:scale(1.18)}
+.m-bed .lt{right:14px;top:14px}
+.m-bed .lt button{border:0;background:none;padding:6px 12px;border-radius:999px;font:500 12.5px/1 "Red Hat Display",sans-serif;cursor:pointer;color:#fff}
+.m-bed .lt button[aria-pressed="true"]{background:#fff;color:#1f1b17}
+.m-bed .hint{left:14px;top:14px;padding:8px 14px;font:500 12.5px/1 "Red Hat Display",sans-serif;transition:opacity .5s;pointer-events:none}
+.m-bed.touched .hint{opacity:0}
+.m-bed .load{position:absolute;left:14px;bottom:16px;font:500 12px/1 "Red Hat Display",sans-serif;color:#fff;opacity:.85;z-index:1}
+.m-bed.live .load{display:none}
+
+/* ---- iii. Kosh: the morning review, replaying what-if events ---- */
+.m-kosh{height:100%}
+.kd{flex:1;min-height:0;display:flex;container-type:size;font-family:"Geist",system-ui,sans-serif;color:#0f172a;background:#fafbfc;overflow:hidden}
+.kd .side{flex:none;width:19cqw;border-right:1px solid #e5e7eb;padding:2.4cqw 1.6cqw;background:#fbfbfa}
+.kd .logo{display:flex;gap:1.2cqw;align-items:center;margin-bottom:2.6cqw}
+.kd .logo i{width:4.4cqw;height:4.4cqw;border-radius:1cqw;background:#1e3a5f;color:#fff;display:grid;place-items:center;font:600 2.2cqw/1 "Geist";font-style:normal}
+.kd .logo b{font:600 2.1cqw/1.1 "Geist"}.kd .logo small{display:block;font:400 1.4cqw/1.2 "Geist";color:#64748b}
+.kd .nav{display:grid;gap:.5cqw;font:400 1.6cqw/1 "Geist";color:#334155}
+.kd .nav span{padding:1.2cqw 1.2cqw;border-radius:1cqw}
+.kd .nav span:first-child{background:#e8eef7;color:#0f172a;font-weight:500}
+.kd .main{flex:1;min-width:0;display:flex;flex-direction:column}
+.kd .tick{flex:none;height:4.6cqw;border-bottom:1px solid #e5e7eb;overflow:hidden;white-space:nowrap;font:400 1.5cqw/4.6cqw "Geist";color:#64748b;background:#fff}
+.kd .tick div{display:inline-block;animation:tick 26s linear infinite;padding-left:2cqw}
+.kd .tick b{color:#0f172a;font-weight:600;margin:0 .6cqw}.kd .tick em{font-style:normal;color:#15803d;margin-right:2.6cqw}
+@keyframes tick{to{transform:translateX(-50%)}}
+.kd .body{padding:2.4cqw 2.8cqw;flex:1;min-height:0;display:flex;flex-direction:column;gap:1.8cqw}
+.kd h4{margin:0;font:600 2.8cqw/1 "Geist";letter-spacing:-.02em}
+.kd .cards{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:1.4cqw}
+.kd .cd{background:#fff;border:1px solid #e5e7eb;border-radius:1.4cqw;padding:1.6cqw 1.8cqw}
+.kd .cd small{display:block;font:400 1.45cqw/1.2 "Geist";color:#475569;margin-bottom:.8cqw}
+.kd .cd b{font:600 4.2cqw/1 "Geist";letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.kd .cd b.sm{font-size:3cqw}
+.kd .cd .d{font:500 1.45cqw/1 "Geist";margin-top:.8cqw;display:block}
+.kd .alloc{display:flex;height:1.2cqw;border-radius:1cqw;overflow:hidden;margin-top:1.1cqw;gap:.3cqw}
+.kd .alloc i{display:block;height:100%}
+.kd .ev{display:flex;align-items:center;gap:1.4cqw;background:#fff;border:1px solid #e5e7eb;border-radius:1.4cqw;padding:1.2cqw 1.6cqw;font:500 1.65cqw/1.25 "Geist";transition:border-color .4s,background-color .4s}
+.kd .ev.on{border-color:#2563eb;background:#eff4ff}
+.kd .ev em{font-style:normal;flex:none;font:500 1.25cqw/1 "Geist";background:#e0e7ff;color:#1e40af;border-radius:9cqw;padding:.7cqw 1.2cqw}
+.kd .ev span{flex:1;min-width:0}
+.kd .ev strong{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+.kd .moves{background:#fff;border:1px solid #e5e7eb;border-radius:1.4cqw;padding:1.6cqw 1.8cqw;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.kd .moves h5{margin:0 0 1cqw;font:600 1.8cqw/1 "Geist";display:flex;justify-content:space-between}
+.kd .moves h5 small{font:400 1.35cqw/1 "Geist";color:#64748b}
+.kd .rw{display:grid;grid-template-columns:22% 1fr 15%;align-items:center;gap:1.2cqw;font:400 1.6cqw/1 "Geist";flex:1;min-height:0;max-height:4.4cqw}
+.kd .bz{position:relative;height:1.5cqw}
+.kd .bz::before{content:"";position:absolute;left:50%;top:-.6cqw;bottom:-.6cqw;width:1px;background:#cbd5e1}
+.kd .bz i{position:absolute;top:0;height:100%;border-radius:.4cqw;transition:width .9s cubic-bezier(.3,1,.4,1),left .9s cubic-bezier(.3,1,.4,1),background-color .4s}
+.kd .rw > span:first-child,.kd .rw b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kd .rw b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.up{color:#15803d}.dn{color:#dc2626}
+@container (max-width:520px){
+  .kd .side,.kd .cards .cd:nth-child(3),.kd .tick,.kd h4{display:none}
+  .kd .moves .rw:nth-of-type(-n+4){display:none}
+  .kd .body{padding:3.4cqw;gap:2.6cqw}
+  .kd .cards{grid-template-columns:1fr 1fr;gap:2.4cqw}
+  .kd .cd{padding:2.6cqw 3cqw;border-radius:2.4cqw}.kd .cd small{font-size:3cqw}.kd .cd b{font-size:7cqw}.kd .cd b.sm{font-size:5.4cqw}.kd .cd .d{font-size:3cqw}
+  .kd .ev{font-size:3.4cqw;padding:2.4cqw 3cqw;border-radius:2.4cqw;gap:2cqw}.kd .ev em{font-size:2.6cqw;padding:1.2cqw 2cqw}
+  .kd .moves{padding:2.6cqw 3cqw;border-radius:2.4cqw}.kd .moves h5{font-size:3.4cqw;margin-bottom:1.6cqw}.kd .moves h5 small{display:none}
+  .kd .rw{grid-template-columns:30% 1fr 22%;font-size:3.1cqw;flex:none;height:6.6cqw;max-height:none;gap:2cqw}.kd .bz{height:2.6cqw}
 }
-.panel{position:relative; padding:calc(var(--frame) + 30px) calc(var(--frame) + 36px)}
-.js .panel{clip-path:inset(0 0 100% 0)}
-.gul{width:var(--gul-w); height:var(--gul-h); align-self:center; margin:-14px 0}
-.name{width:100%; height:300px; margin:-6px 0 -10px}
-.year{width:100%; height:40px; margin:6px 0 14px}
-
-.kicker,.contents,.tags a{font-family:var(--f-label)}
-.kicker{margin:0 0 10px; font-size:14px; line-height:1.45; color:var(--indigo); letter-spacing:.02em}
-h1,h2,h3{font-family:var(--f-title); font-weight:400; margin:0}
-h1{font-size:clamp(26px,3.3vw,38px); line-height:1.12; margin:6px 0 14px}
-h2{font-size:clamp(26px,3vw,34px); line-height:1.1; margin-bottom:4px}
-h3{font-size:22px; line-height:1.2; margin-bottom:6px}
-.panel p{margin:0 0 12px}
-.panel p:last-child{margin-bottom:0}
-.status{font:400 14px/1.45 var(--f-label); margin-bottom:12px !important}
-.links{display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; margin-top:18px !important; font-weight:600}
-.links a{text-decoration-thickness:2px; text-underline-offset:4px; text-decoration-color:var(--blue)}
-.links a:hover{color:var(--blue)}
-.email{
-  display:inline-block; padding:9px 18px; background:var(--navy); color:var(--ivory);
-  text-decoration:none !important; border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink);
+@container (max-width:520px) and (max-height:250px){
+  .kd .cd .d,.kd .moves h5{display:none}.kd .moves .rw:nth-of-type(-n+5){display:none}
+  .kd .body{gap:2cqw;padding:2.6cqw}.kd .cd{padding:2cqw 2.6cqw}
 }
-.email:hover{color:var(--ivory) !important; background:var(--indigo)}
-
-.contents{
-  margin-top:26px !important; padding-top:16px; border-top:2px solid rgba(14,21,48,.25);
-  display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14px;
 }
-.contents span{color:var(--indigo)}
-.contents a{text-underline-offset:3px}
 
-.work.tall{display:grid; grid-template-columns:auto minmax(0,1fr); gap:40px; align-items:center}
-.pics{display:flex; gap:16px; justify-content:center}
-.pic{position:relative; margin:0; aspect-ratio:var(--ar)}
-.pic.phone{width:140px}
-.pic.poster{width:220px}
-.pic.wide{width:100%; margin-bottom:30px}
-.pic img{position:absolute; left:0; top:0; width:100%; height:100%; display:block; object-fit:contain}
-.js .pic img{opacity:0; transition:opacity 1.3s ease .15s}
-.js .pic.developed img{opacity:1}
-.pic a{display:block; position:absolute; inset:0; z-index:2}
+/* ---- iv. Saltdle: a bright exercise book with the explainer playing ---- */
+.m-salt{height:100%;position:relative}
+.m-salt .phone{--ar:.56;position:absolute;left:50%;top:0;translate:-50% 0;rotate:-2deg;z-index:2}
+.m-salt .phone video{background:#fbf9f2}
+.m-salt .snap{position:absolute;background:#fff;padding:3.5% 3.5% 10%;box-shadow:0 18px 34px -14px rgba(0,0,0,.35);margin:0}
+.m-salt .snap img{display:block;width:100%;height:auto}
+.m-salt .snap.home{left:0;top:16%;width:30%;rotate:-7deg}
+.m-salt .snap.poster{right:0;top:5%;width:27%;rotate:6deg;padding:2.4%}
+.m-salt .tape{position:absolute;width:42%;height:9%;left:29%;top:-4%;background:rgba(255,236,140,.75);rotate:-4deg;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.m-salt .note{position:absolute;font:400 clamp(15px,1.45vw,23px)/1.15 "Permanent Marker",cursive;color:#d8231b;margin:0;z-index:3}
+.m-salt .note.n1{left:1%;top:74%;rotate:-6deg;width:28%}
+.m-salt .note.n2{right:0;top:66%;rotate:4deg;width:28%;color:#1f4fb8}
+.m-salt .note svg{display:block;width:60%;height:auto;margin-top:2px}
 
-.minor ul{margin:8px 0 0; padding:0; list-style:none}
-.minor li{padding:12px 0; border-top:2px solid rgba(14,21,48,.18)}
-.minor li:first-child{border-top:0}
-.minor strong{font-family:var(--f-title); font-weight:400; font-size:20px}
+/* ---- v. The Lottery: the real machines, running ---- */
+.m-lot{height:100%;display:flex;flex-direction:column;gap:12px;position:relative}
+.m-lot .browser{flex:1;min-height:0}
+.lotv{position:relative;flex:1;min-height:0;overflow:hidden;background:#fafaf8}
+.lotv iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;background:#fafaf8}
+.lotv .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}
+.lotgo{position:absolute;inset:0;border:0;background:none;cursor:pointer;padding:0}
+.lotgo span{position:absolute;right:12px;bottom:12px;background:#111;color:#fff;font:500 12px/1 "IBM Plex Mono",monospace;padding:9px 12px;transition:background .2s}
+.lotgo:hover span{background:#d7261e}
+.chips{display:flex;flex-wrap:wrap;gap:6px;flex:none}
+.chips button{border:1.5px solid #111;background:#fff;padding:7px 12px;font:500 12.5px/1 "Inter Tight",sans-serif;cursor:pointer}
+.chips button[aria-pressed="true"]{background:#111;color:#fff}
+.ball{position:absolute;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ff8a7a 0 8%,#d8402c 30%,#8e1c12 100%);display:grid;place-items:center;box-shadow:0 26px 30px -14px rgba(0,0,0,.4);right:-30px;bottom:74px;z-index:3;animation:float 6s ease-in-out infinite}
+.ball span{width:44px;height:44px;border-radius:50%;background:#fbf6ea;color:#111;display:grid;place-items:center;font:600 25px/1 "Newsreader",serif}
+@keyframes float{50%{translate:0 -10px}}
 
-.colophon{text-align:center}
-.colophon .links{justify-content:center}
+/* ---- vi. AI class: a card, and the jobs getting ticked off ---- */
+.m-ai{width:100%;padding:28px 28px 24px;background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);box-shadow:0 30px 60px -28px rgba(26,36,147,.45);rotate:-2deg}
+.m-ai b{font:var(--dw) clamp(26px,2.3vw,38px)/1.05 var(--display);letter-spacing:var(--dtrack);display:block;margin-bottom:6px}
+.m-ai > span{font:400 13px/1.5 var(--mono);color:var(--mute)}
+.m-ai ol{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.m-ai li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--ink) 5%,var(--card));font:400 16px/1.3 var(--body)}
+.m-ai li small{font:500 11px/1 var(--mono);color:var(--mute)}
+.m-ai li i{width:22px;height:22px;border-radius:6px;border:2px solid var(--ink);display:grid;place-items:center;transition:background .3s}
+.m-ai li i::after{content:"";width:10px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;rotate:-45deg;translate:0 -1px;opacity:0;transition:opacity .3s}
+.m-ai li.done i{background:var(--accent);border-color:var(--accent)}
+.m-ai li.done i::after{opacity:1}
+.m-ai li em{font-style:normal;font:600 12px/1 var(--mono);color:var(--accent);opacity:0;transition:opacity .4s}
+.m-ai li.done em{opacity:1}
 
-/* ---------- fixed tags ---------- */
-.tags{position:fixed; top:14px; right:14px; z-index:20; display:flex; gap:8px}
-.tags a{
-  background:var(--ivory); border:2px solid var(--ink); box-shadow:3px 3px 0 rgba(14,21,48,.35);
-  font-size:13px; padding:6px 10px; text-decoration:none;
+/* ---- intro ---- */
+.toc{position:absolute;z-index:3;display:grid;gap:10px}
+.toc button{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;text-align:left;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:var(--card);padding:8px 16px 8px 8px;border-radius:10px;cursor:pointer;box-shadow:0 10px 24px -18px rgba(0,0,0,.4);transition:translate .25s,box-shadow .25s}
+.toc button:hover{translate:-6px 0;box-shadow:0 16px 30px -18px rgba(0,0,0,.45)}
+.toc .th{width:64px;height:52px;border-radius:6px;overflow:hidden;background:var(--c);position:relative}
+.toc .th img{width:100%;height:100%;object-fit:cover;display:block}
+.toc .th::after{content:"";position:absolute;inset:3px;border:1.5px dashed rgba(255,255,255,.75);border-radius:4px}
+.toc b{display:block;font:500 17px/1.2 "Newsreader",serif}
+.toc small{font:400 12px/1.3 var(--mono);color:var(--mute)}
+.toc small i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px;font-style:normal}
+.txt .lead{margin-top:24px;font-size:clamp(16px,1.25vw,19px)}
+.hint{position:absolute;font:400 13px/1.4 var(--mono);color:var(--mute);margin:0}
+
+/* ---- top bar + progress ---- */
+.top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:16px 22px 16px 44px;font:500 13px/1 var(--body);pointer-events:none;color:var(--ink)}
+.top > *{pointer-events:auto}
+.top b{font:var(--dstyle) var(--dw) 20px/1 var(--display);letter-spacing:var(--dtrack)}
+.top .sp{flex:1}
+.top a{text-decoration:none;background:color-mix(in srgb,var(--bg) 82%,transparent);padding:6px 8px;border-radius:6px}
+.top a:hover{text-decoration:underline}
+.top .now{font:400 12px/1 var(--mono);color:var(--mute)}
+.prog{position:fixed;left:22px;right:22px;bottom:18px;height:2px;background:color-mix(in srgb,var(--ink) 10%,transparent);z-index:20;pointer-events:none}
+.prog i{display:block;height:100%;width:0;background:var(--accent)}
+
+/* ---- the end ---- */
+.loomwrap{position:absolute;z-index:3}
+#rug{display:block;width:100%;height:auto;image-rendering:pixelated;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.loombeam{height:16px;background:#6d4630;border:2px solid #151515;border-radius:3px;margin:0 -16px 6px}
+.endtxt{position:absolute;z-index:4;opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s}
+.endtxt.on{opacity:1;transform:none}
+.email{display:inline-block;margin-top:6px;padding:12px 20px;background:var(--ink);color:var(--bg) !important;text-decoration:none !important;border-radius:999px;font:500 15px var(--body)}
+.email:hover{background:var(--accent)}
+
+@media (max-width:760px){
+  .top{padding:12px 14px 12px 30px;gap:10px;font-size:12px}.top .hide-s{display:none}
+  .top b{font-size:17px}
+  .panel .label{display:none}
+  .panel[data-theme="chemistry"]{--hole:transparent}
+  .panel:not(:first-child)::after{left:6px}
+  h2{font-size:calc(var(--dscale) * 36px)}.txt .short{font-size:18px;margin:8px 0 10px}
+  .txt p{font-size:14.5px;line-height:1.5;margin-bottom:8px}
+  .txt .status{font-size:12px}
+  .links{gap:6px 14px;margin-top:10px !important;font-size:14.5px}
+  .m-ip .ph-back,.hide-m{display:none}
+  .m-ip{justify-content:center}
+  .m-bed{border-radius:12px}
+  .m-bed .sw{bottom:8px;gap:4px;padding:4px}.m-bed .sw button{width:19px;height:19px}
+  .m-bed .lt{right:8px;top:8px;padding:3px;gap:2px}.m-bed .lt button{padding:5px 8px;font-size:11px}
+  .m-bed .hint{display:none}
+  .m-salt .note{display:none}
+  .m-lot{gap:8px}.bar{height:24px;font-size:10px}.bar span{padding:3px 8px}
+  .chips{gap:4px;flex-wrap:nowrap;overflow:hidden}.chips button{padding:6px 8px;font-size:11px}
+  .ball{display:none}
+  .m-ai{padding:16px 16px 14px;rotate:-1deg}.m-ai b{font-size:22px}.m-ai > span{font-size:11.5px}
+  .m-ai ol{margin-top:10px;gap:6px}.m-ai li{padding:7px 10px;font-size:13.5px;gap:8px}.m-ai li i{width:18px;height:18px}
 }
-.tags a:hover{background:var(--pale)}
-
-@media (max-width:1000px){
-  .work.tall{grid-template-columns:1fr; gap:26px}
+/* short, wide screens (a phone on its side, a small laptop window) */
+@media (min-width:760px) and (max-height:620px){
+  h2{font-size:calc(var(--dscale) * 34px)}.txt .short{font-size:17px;margin:6px 0 8px}
+  .txt p{font-size:14px;line-height:1.45;margin-bottom:6px}.txt .status,.txt .long,.hint,.ball{display:none}
+  .kicker{margin-bottom:6px}.links{margin-top:8px !important;font-size:14px}
+  h1{font-size:calc(var(--dscale) * 46px)}.txt .lead{margin-top:12px;font-size:14.5px;max-width:60ch}
 }
-@media (max-width:719px){
-  body{font-size:16px; line-height:1.55}
-  .floor{padding:64px 0 120px}
-  .rug{box-shadow:none}
-  .field{padding:calc(var(--edge) + 18px) calc(var(--edge) + 6px); gap:30px}
-  .panel{padding:calc(var(--frame) + 18px) calc(var(--frame) + 14px)}
-  .gul{margin:-4px 0}
-  .pics{gap:12px}
-  .pic.phone{width:calc(50% - 6px); max-width:150px}
-  .pic.poster{width:min(100%,200px)}
-  .pic.wide{margin-bottom:20px}
-  .links{gap:10px 18px}
-  .tags{top:8px; right:8px}
-  .tags a{font-size:12px; padding:5px 8px}
+@media (max-width:760px) and (max-height:700px){
+  .txt .status{display:none}.txt .short{font-size:16.5px}.txt p{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
-  .js .pic img{transition:none}
-  .loom{display:none}
+  .ball,.mix .np .ring,.kd .tick div{animation:none}
 }
 </style>
 </head>
 <body>
-<nav class="tags" aria-label="Site">
+<header class="top">
+  <b>Devank Nassa</b>
+  <span class="now hide-s" id="now" aria-live="polite"></span>
+  <span class="sp"></span>
   <a href="plain.html">Plain version</a>
   <a href="mailto:devanknassa@gmail.com">Email</a>
-</nav>
-
-<div class="floor">
-<main class="rug" id="rug">
-  <div class="tiles" id="tiles" aria-hidden="true"></div>
-  <div class="loom" id="loom" aria-hidden="true">
-    <div class="reed"></div>
-    <div class="beam"><div class="shuttle" id="shuttle"></div></div>
-  </div>
-
-  <div class="field" id="field">
-
-    <div class="name" id="name" data-weave="name" aria-hidden="true"></div>
-
-    <section class="panel hero" data-weave="panel">
-      <p class="kicker">Product engineer · Delhi</p>
-      <h1>I'm Devank Nassa. I build whole products.</h1>
-      <p>
-        I was a frontend developer for four years. Since the start of 2026 I've built my own
-        products: an iPhone app, a portfolio review tool, a 3D shop page and a daily chemistry
-        game. I'm looking for product engineering work, remote or hybrid from Delhi.
-      </p>
-      <p class="links">
-        <a class="email" href="mailto:devanknassa@gmail.com">Email me</a>
-        <a href="https://github.com/DevankNassa">GitHub</a>
-        <a href="https://www.linkedin.com/in/devank-nassa">LinkedIn</a>
-        <a href="plain.html">The plain version</a>
-      </p>
-      <nav class="contents" aria-label="Work on this page">
-        <span>On this rug:</span>
-        <a href="#instant-playlist">Instant Playlist</a>
-        <a href="#saanjh">Saanjh bundle builder</a>
-        <a href="#kosh">Kosh</a>
-        <a href="#chemistry">Chemistry Game</a>
-        <a href="#lottery">The Lottery</a>
-        <a href="#ai-class">Work with me</a>
-      </nav>
-    </section>
-
-    <div class="gul" data-weave="gul" data-motif="faders" aria-hidden="true"></div>
-    <article class="panel work tall" id="instant-playlist" data-weave="panel">
-      <div class="pics">
-        <figure class="pic phone" data-weave="pic" style="--ar:836/1744">
-          <img src="instant-playlist/guide/img/mix.png" width="836" height="1744" loading="lazy"
-               alt="Instant Playlist's Mix screen: faders set to road trip only, upbeat and family any, explicit no, with 3 songs matching">
-        </figure>
-        <figure class="pic phone" data-weave="pic" style="--ar:836/1744">
-          <img src="instant-playlist/guide/img/library.png" width="836" height="1744" loading="lazy"
-               alt="Instant Playlist's Library screen: a numbered list of songs with their tags">
-        </figure>
-      </div>
-      <div>
-        <p class="kicker">i. iPhone app</p>
-        <h2>Instant Playlist</h2>
-        <p class="status">Live on the App Store since November 2026</p>
-        <p>
-          An iPhone music player for the songs you already own. Tag your songs, then set the
-          faders to Only, Any or No to build a playlist. Tags are saved in each song file, so
-          they move with it. Built in Flutter. I made the demo video in code with Remotion.
-        </p>
-        <p class="links">
-          <a href="https://apps.apple.com/app/id6827791262">Get it on the App Store</a>
-          <a href="instant-playlist/guide/instant-playlist-demo.mp4">Watch the 34-second demo</a>
-          <a href="instant-playlist/">Read the guide</a>
-          <a href="https://github.com/DevankNassa/music_player">See the code</a>
-        </p>
-      </div>
-    </article>
-
-    <div class="gul" data-weave="gul" data-motif="bed" aria-hidden="true"></div>
-    <article class="panel work" id="saanjh" data-weave="panel">
-      <figure class="pic wide framed" data-weave="pic" style="--ar:1360/812">
-        <a href="saanjh/" tabindex="-1" aria-hidden="true"></a>
-        <img src="img/saanjh-builder.jpg" width="1360" height="812" loading="lazy"
-             alt="Bundle builder: a bed with petrol sheets and a blue duvet in a room at dusk, beside colour swatches for sheet sets">
-      </figure>
-      <p class="kicker">ii. Website concept</p>
-      <h2>Saanjh Homes bundle builder</h2>
-      <p class="status">Concept for a bedding brand, December 2026</p>
-      <p>
-        A rebuild of the Build Your Bundle page for Saanjh Homes, a cotton bedding brand. Pick a
-        sheet set and a duvet cover and see them on their bed in a room, in morning light, at
-        dusk and at night. Prices and stock load live from their Shopify store, and checkout
-        opens their real cart. Plain JavaScript and three.js.
-      </p>
-      <p class="links"><a href="saanjh/">Make a bed</a></p>
-    </article>
-
-    <div class="gul" data-weave="gul" data-motif="chest" aria-hidden="true"></div>
-    <article class="panel work" id="kosh" data-weave="panel">
-      <figure class="pic wide framed" data-weave="pic" style="--ar:1360/640">
-        <img src="img/kosh-morning-review.jpg" width="1360" height="640" loading="lazy"
-             alt="Kosh morning review screen with total value, client moves and a list of sample what-if events">
-      </figure>
-      <p class="kicker">iii. Desktop tool · sample clients in the picture, not real data</p>
-      <h2>Kosh</h2>
-      <p class="status">Independent work. Showcase MVP with a one-click installer, not in production</p>
-      <p>
-        A portfolio review tool for an independent mutual fund distributor. It shows each
-        client's holdings, what market moves and news do to them, and the tax effect of a change
-        before it's made. It imports CAS statements and stores daily AMFI and NSE prices.
-        FastAPI, SQLite and React.
-      </p>
-      <p class="links">
-        <a href="https://github.com/DevankNassa/kosh/releases/latest">Download it</a>
-        <a href="kosh.html">Read more</a>
-        <a href="https://github.com/DevankNassa/kosh">See the code</a>
-      </p>
-    </article>
-
-    <div class="gul" data-weave="gul" data-motif="flask" aria-hidden="true"></div>
-    <article class="panel work tall" id="chemistry" data-weave="panel">
-      <div class="pics">
-        <figure class="pic poster" data-weave="pic" style="--ar:540/960">
-          <img src="img/saltdle-poster.jpg" width="540" height="960" loading="lazy"
-               alt="Saltdle poster: Want to test your salt analysis? Free, no login, CBSE Class 12 practical">
-        </figure>
-      </div>
-      <div>
-        <p class="kicker">iv. Web game</p>
-        <h2>Chemistry Game</h2>
-        <p class="status">Playable prototype</p>
-        <p>
-          A daily, Wordle-style puzzle built on the CBSE Class 12 chemistry practical. Run the
-          tests in order, record what you see, and name the salt before you run out of strikes.
-          React, TypeScript and Vite.
-        </p>
-        <p class="links">
-          <a href="chemistry-game/">Play today's salt</a>
-          <a href="img/saltdle-demo.mp4">Watch the 22-second explainer</a>
-          <a href="https://github.com/DevankNassa/salt-analysis">See the code</a>
-        </p>
-      </div>
-    </article>
-
-    <div class="gul" data-weave="gul" data-motif="ball" aria-hidden="true"></div>
-    <article class="panel work" id="lottery" data-weave="panel">
-      <figure class="pic wide framed" data-weave="pic" style="--ar:1178/640">
-        <img src="img/lottery-job-hunt.jpg" width="1178" height="640" loading="lazy"
-             alt="The Job Hunt machine: a tree of application outcomes, from applications sent to interview, offer and hired">
-      </figure>
-      <p class="kicker">v. Web toys</p>
-      <h2>The Lottery</h2>
-      <p class="status">Playable</p>
-      <p>
-        Eight machines that show odds you were never going to beat: loot boxes, slots, Powerball,
-        booster packs, the silicon lottery inside a CPU, and a job hunt where every application
-        is a ticket. Where real odds are published, the machines use them. Plain HTML, CSS and
-        JavaScript, with d3 for the globe.
-      </p>
-      <p class="links"><a href="lottery/">Play the lottery</a></p>
-    </article>
-
-    <div class="gul" data-weave="gul" data-motif="bulb" aria-hidden="true"></div>
-    <article class="panel work" id="ai-class" data-weave="panel">
-      <p class="kicker">vi. Service</p>
-      <h2>Work with me: AI for your business</h2>
-      <p class="status">A hands-on class and one week of setup, for small businesses in India</p>
-      <p>
-        I set AI up for 2–3 jobs your team does every day, then teach you and your staff to use
-        it on your own work, in Hindi or English. In person in Delhi NCR, or on a video call.
-      </p>
-      <p class="links"><a href="ai-class/">See how the week works</a></p>
-    </article>
-
-    <section class="panel minor" data-weave="panel">
-      <p class="kicker">Also in the workshop, too small for a medallion.</p>
-      <ul>
-        <li><strong>mf-backend.</strong> A mutual fund NAV backend with a worker that processes queued jobs. Node.js, Fastify, Prisma, Redis and BullMQ. <a href="https://github.com/DevankNassa/mf-backend">See the code</a></li>
-        <li><strong>Websites and ad accounts for friends and family.</strong> I built websites, fixed access to Meta ad accounts and set spend limits. The accounts aren't mine to show, so there's no public link.</li>
-        <li><strong>ChirpyGo.</strong> A Go server written as practice on the boot.dev course. <a href="https://github.com/DevankNassa/ChirpyGo">See the code</a></li>
-      </ul>
-    </section>
-
-    <footer class="panel colophon" data-weave="panel">
-      <p class="kicker">Made by Devank Nassa in Delhi</p>
-      <div class="year" id="year" data-weave="year" aria-hidden="true"></div>
-      <h3>Want to talk about a product problem?</h3>
-      <p class="links">
-        <a class="email" href="mailto:devanknassa@gmail.com">Email me</a>
-        <a href="https://github.com/DevankNassa">GitHub</a>
-        <a href="https://www.linkedin.com/in/devank-nassa">LinkedIn</a>
-        <a href="plain.html">The plain version</a>
-      </p>
-      <p style="margin-top:16px">I build with AI coding tools, including Claude Code. The commit history shows where.</p>
-    </footer>
-  </div>
-</main>
+</header>
+<div class="stage" id="stage">
+  <div class="bgtrack" id="bgtrack" aria-hidden="true"></div>
+  <canvas id="line" aria-hidden="true"></canvas>
+  <div class="track" id="track"></div>
+  <canvas id="walker" aria-hidden="true"></canvas>
 </div>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<div id="spacer" aria-hidden="true"></div>
 
-<script src="loom.js?v=7"></script>
+<script type="module">
+import { me, projects, esc, ROOT as R } from './home/content.js';
+import { initWreck } from './home/wreck.js';
+const $ = (s, el = document) => el.querySelector(s);
+const track = $('#track'), bgtrack = $('#bgtrack'), lineCv = $('#line'), walkCv = $('#walker');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const NUM = ['i', 'ii', 'iii', 'iv', 'v', 'vi'];
+// each product's thread colour; the stitched line keeps it after the figure moves on
+const THREAD = { intro: '#151515', 'instant-playlist': '#d4683a', saanjh: '#b4532a', kosh: '#2563eb', chemistry: '#2f8f3a', lottery: '#d7261e', 'ai-class': '#c91f66', end: '#c9a46e' };
+const NAMES = { intro: '', 'instant-playlist': 'Instant Playlist', saanjh: 'Saanjh Homes', kosh: 'Kosh', chemistry: 'Saltdle', lottery: 'The Lottery', 'ai-class': 'the AI class', end: 'the rug' };
+const XS = ['tl', 'tr', 'bl', 'br'].map((c) => `<svg class="x ${c}" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 5L21 21"/><path d="M21 5L5 21"/></svg>`).join('');
+
+// ---------------------------------------------------------------- media, one live piece per product
+const MIX_TAGS = ['road trip', 'upbeat', 'family', 'explicit'];
+const SONGS = [
+  ['Open Highway', 'road trip, summer, upbeat'], ['Sunroof Down', 'road trip, summer, upbeat'], ['Campfire Song', 'road trip, family'],
+  ['Night Drive', 'road trip, explicit'], ['Kitchen Disco', 'upbeat, family'], ['Lullaby for Ma', 'family'], ['Gym Floor', 'upbeat, explicit'],
+  ['Monsoon Window', 'chill, rainy day'], ['Rooftop Party', 'upbeat, explicit, party'], ['Long Way Home', 'road trip, chill'],
+  ['Sunday Breakfast', 'family, upbeat, morning'], ['Slow Lanes', 'road trip, chill'],
+];
+const MIX_PRESETS = [['only', 'any', 'any', 'no'], ['any', 'only', 'any', 'no'], ['no', 'no', 'only', 'no'], ['no', 'only', 'no', 'any']];
+const mixerHTML = () => `<div class="mix" role="group" aria-label="Try the Mix screen: tap a fader to change it">
+  <div class="sb" aria-hidden="true"><span>9:41</span><i></i><span>●●● ▮</span></div>
+  <div class="hd"><b>Mix</b><span aria-hidden="true">↻ Reset</span></div>
+  <div class="fd">${MIX_TAGS.map((t, i) => `<button type="button" class="f" data-i="${i}" data-s="any" aria-label="${t} fader"><span class="tr"><span class="kn">ANY</span></span><span class="lb">${t}</span></button>`).join('')}<span class="f empty" aria-hidden="true"><span class="tr"><span class="kn"></span></span><span class="lb">empty</span></span></div>
+  <p class="sn" aria-live="polite"></p>
+  <div class="mt"><div class="r1"><b>0</b> songs match <i>Play all</i></div><ul></ul></div>
+  <div class="np" aria-hidden="true"><span class="ring"></span><span><b>Open Highway</b><small>The Long Drive · 0:23</small></span></div>
+  <div class="tb" aria-hidden="true"><span>Library</span><span>Player</span><span>Tag</span><u>Mix</u></div>
+</div>`;
+
+const DUVETS = [['petrol', '#1e3538'], ['nimbus', '#77b4db'], ['lingonberry', '#af2047'], ['creme', '#e6ded2'], ['mint', '#889486'], ['rosewater', '#9a7377'], ['toast', '#a38e76'], ['ash', '#3e3d4e']];
+const CLIENTS = ['Kunal Shah', 'Sunita Iyer', 'Arjun Kapoor', 'Meera Nair', 'Priya Sharma', 'Anil Mehta', 'Farhan Qureshi', 'Vikram Rao'];
+const BASE_MOVES = [4352, 4778, 7009, 19791, 22605, 28341, 37450, 190000];
+const EVENTS = [
+  { tag: 'Market close', text: 'Moves since the previous close', d: [0, 0, 0, 0, 0, 0, 0, 0] },
+  { tag: 'Rates', text: 'What if: RBI cuts the repo rate by 25 bps', d: [4800, 7000, 10300, 9100, 13000, 14800, 10800, 13963] },
+  { tag: 'Rates', text: 'What if: G-sec yields rise 50 bps', d: [-9800, -14200, -21000, -18500, -26400, -30100, -22000, -28000] },
+  { tag: 'Credit', text: 'What if: spreads on AA and A rated bonds widen 100 bps', d: [0, 0, -6645, 0, 0, 0, 0, 0] },
+];
+const koshHTML = () => `<div class="browser m-kosh"><div class="bar"><span>localhost:8000 · Kosh</span></div>
+  <div class="kd" data-wreck-skip role="img" aria-label="Kosh's morning review with sample clients, replaying what-if events: the total value and each client's move update for each event">
+    <div class="side"><div class="logo"><i>K</i><span><b>Kosh</b><small>Portfolio review</small></span></div>
+      <div class="nav"><span>Morning review</span><span>Clients</span><span>Events &amp; impact</span><span>Scenarios</span><span>Import statement</span></div></div>
+    <div class="main">
+      <div class="tick"><div>${'Market close 15 Oct 2026 <span>Nifty 50</span><b>22,997.35</b><em>+1.66%</em><span>Nifty Bank</span><b>55,810.5</b><em>+0.89%</em><span>Nifty IT</span><b>30,719.8</b><em>+1.82%</em><span>10Y G-Sec</span><b>2,607.19</b><em>+0.15%</em>'.repeat(2)}</div></div>
+      <div class="body">
+        <h4>Morning review</h4>
+        <div class="cards">
+          <div class="cd"><small>Total value across clients</small><b data-k="total">₹4.93 Cr</b></div>
+          <div class="cd"><small>Change since previous close</small><b class="sm" data-k="chg">+₹3.1 L</b><span class="d up" data-k="pct">+0.64%</span></div>
+          <div class="cd"><small>Clients · 8</small><b class="sm">63% equity</b><div class="alloc"><i style="flex:63;background:#2f6fd6"></i><i style="flex:23;background:#e56b3a"></i><i style="flex:10;background:#1aa37a"></i><i style="flex:4;background:#e8a317"></i></div></div>
+        </div>
+        <div class="ev"><em data-k="tag">Market close</em><span data-k="evt">Moves since the previous close</span><strong data-k="evd"></strong></div>
+        <div class="moves"><h5>Client moves <small>sample clients, not real data</small></h5>
+          ${CLIENTS.map((n) => `<div class="rw"><span>${n}</span><span class="bz"><i></i></span><b></b></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div></div>`;
+
+const LOT = [['slots', 'Slots'], ['powerball', 'Powerball'], ['case', 'Case'], ['packs', 'Booster'], ['gacha', 'Gacha']];
+const AI_JOBS = [['Reply to WhatsApp orders', 'day 2'], ['Make GST invoices from photos', 'day 3'], ['Write product descriptions', 'day 4']];
+
+function mediaHTML(p) {
+  switch (p.id) {
+    case 'instant-playlist': return `<div class="m-ip">
+      <div class="phone ph-back"><div class="scr"><img src="${R}instant-playlist/guide/img/player.png" alt="Instant Playlist's Player screen: Open Highway playing, with its tags" width="836" height="1744"></div></div>
+      <div class="phone ph-main"><div class="scr" data-wreck-skip>${mixerHTML()}</div></div>
+      <div class="phone ph-rec"><div class="scr"><img src="${R}talks/music-tags/img/mix-demo.webp" alt="Screen recording of the real app: setting the Mix faders and the matching songs updating" width="736" height="1599"></div></div>
+    </div>`;
+    case 'saanjh': return `<div class="m-bed">
+      <img src="${R}img/saanjh-builder.jpg" alt="${esc(p.pics[0].alt)}" width="1360" height="812">
+      <canvas aria-label="3D bedroom from the Saanjh bundle builder. Drag to turn the room."></canvas>
+      <span class="ui hint">Drag to turn the room</span>
+      <div class="ui lt" role="group" aria-label="Light">${[['morning', 'Morning'], ['saanjh', 'Saanjh'], ['night', 'Night']].map(([k, l]) => `<button type="button" data-light="${k}" aria-pressed="${k === 'saanjh'}">${l}</button>`).join('')}</div>
+      <div class="ui sw" role="group" aria-label="Duvet cover">${DUVETS.map(([n, c], i) => `<button type="button" data-hex="${c}" style="background:${c}" aria-label="${n} duvet" aria-pressed="${i === 0}"></button>`).join('')}</div>
+      <span class="load">Building the room…</span>
+    </div>`;
+    case 'kosh': return koshHTML();
+    case 'chemistry': return `<div class="m-salt">
+      <figure class="snap home"><span class="tape"></span><img src="${R}img/salt-home.jpg" alt="Saltdle's home screen: The Barely Passing Manual, play daily salt #9" width="430" height="640"></figure>
+      <div class="phone"><div class="scr"><video muted loop playsinline preload="none" poster="${R}img/saltdle-poster.jpg" data-src="${R}img/saltdle-demo.mp4" aria-label="Saltdle's 22-second explainer"></video></div></div>
+      <figure class="snap poster"><img src="${p.pics[0].src}" alt="${esc(p.pics[0].alt)}" width="540" height="960"></figure>
+      <p class="note n1" aria-hidden="true">a new salt every day<svg viewBox="0 0 80 30"><path d="M4 6 C 30 30, 50 26, 74 14 M64 8 L75 14 L66 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></p>
+      <p class="note n2" aria-hidden="true">free, no login, Class 12 practical</p>
+    </div>`;
+    case 'lottery': return `<div class="m-lot">
+      <div class="browser"><div class="bar"><span>devank.dev/lottery/#<b class="lotid">slots</b></span></div>
+        <div class="lotv"><img class="poster" src="${p.pics[0].src}" alt="" width="1178" height="640"><iframe title="The Lottery, running in the page" tabindex="-1" aria-hidden="true"></iframe><button type="button" class="lotgo"><span>Click to play</span></button></div></div>
+      <div class="chips" role="group" aria-label="Machine">${LOT.map(([k, l], i) => `<button type="button" data-m="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>
+      <div class="ball" aria-hidden="true"><span>7</span></div>
+    </div>`;
+    case 'ai-class': return `<div class="m-ai"><b>A class, then a week of setup.</b><span>Hindi or English · Delhi NCR or video call</span>
+      <ol>${AI_JOBS.map(([j, d]) => `<li><i></i><span>${j}</span><small>${d}</small></li>`).join('')}</ol></div>`;
+  }
+  return '';
+}
+
+// ---------------------------------------------------------------- build the sections (DOM order = reading order)
+let html = `<section class="sec" data-k="intro" data-theme="intro" aria-label="Introduction">
+  <div class="txt" data-role="txt">
+    <p class="kicker">${esc(me.role)}</p>
+    <h1>I build<br><em>whole</em> products.</h1>
+    <p class="lead">${esc(me.intro)}</p>
+    <p class="links"><a href="mailto:${me.email}">Email me</a>${me.links.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join('')}</p>
+  </div>
+  <nav class="toc" data-role="toc" aria-label="Jump to a project">${projects.map((p, i) => `<button type="button" data-go="${p.id}" style="--c:${THREAD[p.id]}"><span class="th">${p.id === 'instant-playlist' ? `<img src="${R}instant-playlist/guide/img/mix.png" alt="" style="object-position:50% 12%">` : p.pics[0] ? `<img src="${p.pics[0].src}" alt="" style="object-position:${p.id === 'chemistry' ? '50% 20%' : '30% 30%'}">` : ''}</span><span><b>${esc(p.title.replace('Work with me: ', ''))}</b><small><i></i>${NUM[i]}. ${esc(p.kind)}</small></span></button>`).join('')}</nav>
+  <p class="hint" data-role="hint">Scroll, and I'll stitch six things I made together →</p>
+</section>`;
+let bg = `<div class="panel" data-theme="intro"></div>`;
+projects.forEach((p, i) => {
+  bg += `<div class="panel" data-theme="${p.id}"><span class="label">${NUM[i]} · ${esc(NAMES[p.id])}</span></div>`;
+  html += `<section class="sec" data-k="${p.id}" data-theme="${p.id}" id="${p.id}" aria-label="${esc(p.title)}">
+    <div class="pics" data-role="pics">${mediaHTML(p)}${XS}</div>
+    <div class="txt" data-role="txt">
+      <p class="kicker">${NUM[i]}. ${esc(p.kind)}</p>
+      <h2>${esc(p.title.replace('Work with me: ', ''))}</h2>
+      <p class="short">${esc(p.short)}</p>
+      <p class="long">${esc(p.text)}</p>
+      <p class="status">${esc(p.status)}</p>
+      <p class="links">${p.links.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join('')}</p>
+    </div>
+  </section>`;
+});
+bg += `<div class="panel" data-theme="end"><span class="label">the end · get in touch</span></div>`;
+html += `<section class="sec" data-k="end" data-theme="end" aria-label="Get in touch">
+  <div class="loomwrap" data-role="loom"><div class="loombeam"></div><canvas id="rug" width="60" height="78" aria-hidden="true"></canvas></div>
+  <div class="endtxt" data-role="end">
+    <p class="kicker">That's the whole thread</p>
+    <h2>Want to talk about<br>a <em>product problem?</em></h2>
+    <p style="margin:16px 0 8px">I'm looking for product engineering work, remote or hybrid from Delhi.</p>
+    <a class="email" href="mailto:${me.email}">${me.email}</a>
+    <p class="links">${me.links.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join('')}</p>
+  </div>
+</section>`;
+track.insertAdjacentHTML('beforeend', html);
+bgtrack.insertAdjacentHTML('beforeend', bg);
+const panels = [...bgtrack.children];
+
+// ---------------------------------------------------------------- layout + the thread's path
+let W, H, mob, secs = [], L = 0, X, Y, NRM, SEC, TW = 0, SP = 3, S0 = 70;
+function catmull(pts, seg = 28) {
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for (let k = 0; k < seg; k++) {
+      const t = k / seg, t2 = t * t, t3 = t2 * t;
+      out.push([
+        0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+        0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3),
+      ]);
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+function loopPts(cx, cy, r) { return [[cx - r * 0.3, cy + r], [cx + r, cy + r * 0.1], [cx + r * 0.15, cy - r], [cx - r, cy - r * 0.1], [cx - r * 0.1, cy + r * 0.95], [cx + r * 1.4, cy + r * 1.05]]; }
+const px = (v) => Math.round(v) + 'px';
+
+function layout() {
+  W = innerWidth; H = innerHeight; mob = W < 760; const short = !mob && H < 620;
+  const secEls = [...track.querySelectorAll('.sec')];
+  let x = 0; secs = [];
+  const anchors = [];
+  // the thread runs low on desktop, under the content; on phones it runs between picture and words
+  const base = H * (mob ? 0.445 : 0.875);
+  secEls.forEach((el, n) => {
+    const k = el.dataset.k;
+    const w = mob ? W : k === 'intro' ? W * 1.05 : k === 'end' ? W : W * 1.12;
+    el.style.left = px(x); el.style.width = px(w);
+    Object.assign(panels[n].style, { left: px(x), width: px(w + 1) });
+    const pics = $('[data-role=pics]', el), txt = $('[data-role=txt]', el);
+    if (k === 'intro') {
+      const toc = $('[data-role=toc]', el), hint = $('[data-role=hint]', el);
+      Object.assign(txt.style, mob ? { left: px(W * 0.08), top: px(H * 0.1), width: px(W * 0.86) } : { left: px(W * 0.07), top: px(H * 0.14), width: px(Math.min(W * (short ? 0.72 : 0.5), 760)) });
+      toc.style.display = mob || H < 560 ? 'none' : '';
+      Object.assign(toc.style, { left: px(W * 0.63), top: px(H * 0.15), width: px(Math.min(W * 0.3, 420)) });
+      Object.assign(hint.style, mob ? { left: px(W * 0.08), top: px(H * 0.87) } : { left: px(W * 0.07), top: px(H * 0.78) });
+      // phones: the thread starts below the intro's words and climbs to the picture line
+      if (mob) anchors.push([W * 0.12, H * 0.79], [W * 0.4, H * 0.8], [W * 0.75, H * 0.66], [W * 0.98, base + 10]);
+      else anchors.push([W * 0.05, base + 16], [W * 0.22, base + 26], [W * 0.5, base - 6], [W * 0.8, base + 24]);
+    } else if (k === 'end') {
+      const loom = $('[data-role=loom]', el), end = $('[data-role=end]', el);
+      const lw = mob ? W * 0.5 : Math.min(W * 0.22, 300, H * 0.5);
+      const lx = mob ? W * 0.25 : W * 0.13, ly = H * (mob ? 0.1 : 0.16);
+      Object.assign(loom.style, { left: px(lx), top: px(ly), width: px(lw) });
+      Object.assign(end.style, mob ? { left: px(W * 0.08), top: px(H * 0.57), width: px(W * 0.86) } : { left: px(W * 0.47), top: px(H * 0.24), width: px(W * 0.44) });
+      const beamY = ly - 2;
+      anchors.push([x + W * 0.02, base], [x + lx - W * 0.06, beamY + H * 0.2], [x + lx - 30, beamY + 6], [x + lx + 10, beamY], [x + lx + lw * 0.5, beamY]);
+    } else {
+      const i = projects.findIndex((p) => p.id === k);
+      const flip = i % 2 === 1;
+      if (mob) {
+        Object.assign(pics.style, { left: px(W * 0.08), top: px(H * 0.075), width: px(W * 0.86), height: px(H * 0.335) });
+        Object.assign(txt.style, { left: px(W * 0.08), top: px(H * 0.475), width: px(W * 0.86) });
+        anchors.push([x + W * 0.05, base + 8], [x + W * 0.45, base - 4]);
+        if (i % 2 === 0) anchors.push(...loopPts(x + W * 0.72, base - 18, 26));
+        anchors.push([x + W * 0.96, base + 10]);
+      } else {
+        const mw = k === 'ai-class' ? Math.min(W * 0.36, 560) : W * 0.5, mh = H * 0.64;
+        const tw = Math.min(W * (short ? 0.36 : 0.33), 560);
+        Object.assign(pics.style, { left: px(flip ? W * 0.98 - mw : W * 0.07), top: px(H * 0.12), width: px(mw), height: px(mh) });
+        Object.assign(txt.style, { left: px(flip ? W * 0.1 : W * 0.63), top: px(H * 0.15), width: px(tw) });
+        anchors.push([x + W * 0.04, base + 8], [x + W * 0.3, base + (flip ? -8 : 14)]);
+        anchors.push(...loopPts(x + W * 0.56, base - 26, 30));
+        anchors.push([x + W * 0.86, base + (flip ? 14 : -4)]);
+      }
+      if (k === 'ai-class') { pics.style.height = 'auto'; pics.style.top = px(H * (mob ? 0.09 : 0.2)); }
+      // the phones decide their own width; shrink the box to them so the tack stitches sit on the corners
+      if (k === 'instant-playlist') {
+        pics.style.width = 'max-content';
+        const pw = pics.offsetWidth;
+        pics.style.left = px(mob ? (W - pw) / 2 : flip ? W * 0.98 - pw : W * 0.1 + Math.max(0, (W * 0.47 - pw) / 2));
+      }
+      if (k === 'chemistry') panels[n].style.setProperty('--margin', px(mob ? W * 0.05 : flip ? W * 0.075 : W * 0.6));
+    }
+    secs.push({ el, x, w, k, pics, n });
+    x += w;
+  });
+  TW = x; track.style.width = bgtrack.style.width = px(TW);
+  // sample the spline, then resample by arc length
+  const raw = catmull(anchors);
+  const pts = [raw[0]]; let acc = 0;
+  for (let i = 1; i < raw.length; i++) {
+    const [ax, ay] = raw[i - 1], [bx, by] = raw[i];
+    let d = Math.hypot(bx - ax, by - ay), t0 = 0;
+    while (acc + d >= SP) { const need = SP - acc; t0 += need / Math.hypot(bx - ax, by - ay); pts.push([ax + (bx - ax) * t0, ay + (by - ay) * t0]); d -= need; acc = 0; }
+    acc += d;
+  }
+  X = Float32Array.from(pts, (p) => p[0]); Y = Float32Array.from(pts, (p) => p[1]);
+  NRM = new Float32Array(X.length * 2);
+  for (let i = 0; i < X.length; i++) {
+    const a = Math.max(0, i - 1), b = Math.min(X.length - 1, i + 1);
+    let tx = X[b] - X[a], ty = Y[b] - Y[a]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+    NRM[i * 2] = -ty; NRM[i * 2 + 1] = tx;
+  }
+  L = (X.length - 1) * SP;
+  SEC = new Uint8Array(X.length);
+  for (let i = 0, k = 0; i < X.length; i++) { while (k < secs.length - 1 && X[i] >= secs[k + 1].x) k++; SEC[i] = k; }
+  for (const sc of secs) if (sc.pics) sc.tackX = sc.x + sc.pics.offsetLeft + sc.pics.offsetWidth * 0.5;
+  // the page scrolls vertically; that drives the walk
+  $('#spacer').style.height = px(H + L * (mob ? 0.75 : 0.62));
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  for (const cv of [lineCv, walkCv]) { cv.width = W * dpr; cv.height = H * dpr; }
+  lc.setTransform(dpr, 0, 0, dpr, 0, 0); wc.setTransform(dpr, 0, 0, dpr, 0, 0);
+  for (const m of Object.values(MEDIA)) m.layout?.();
+}
+const lc = lineCv.getContext('2d'), wc = walkCv.getContext('2d');
+const secOf = (k) => secs.find((q) => q.k === k);
+// scroll position at which the figure stands a little way into a section
+function scrollFor(k) {
+  const sc = secOf(k); const target = sc.x + W * (mob ? 0.3 : 0.45);
+  let lo = 0, hi = X.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; X[m] < target ? (lo = m + 1) : (hi = m); }
+  const max = document.documentElement.scrollHeight - innerHeight;
+  return Math.max(0, Math.min(max, ((lo * SP - S0) / (L - S0)) * max));
+}
+
+// ---------------------------------------------------------------- live media
+const MEDIA = {};
+let tNow = 0;
+const every = (ms) => { let next = 0; return (t) => { if (t * 1000 < next) return false; next = t * 1000 + ms; return true; }; };
+
+// i. the Mix screen: real filtering rules (Only = must have, Any = at least one, No = never)
+{
+  const root = $('.mix'), faders = [...root.querySelectorAll('.f[data-i]')], sn = $('.sn', root), cnt = $('.r1 b', root), ul = $('ul', root);
+  let state = MIX_PRESETS[0].slice(), preset = 0, held = 0;
+  const label = { only: 'ONLY', any: 'ANY', no: 'NO' };
+  function render() {
+    faders.forEach((f, i) => { f.dataset.s = state[i]; $('.kn', f).textContent = label[state[i]]; f.setAttribute('aria-label', `${MIX_TAGS[i]} fader: ${state[i]}`); });
+    const by = (s) => MIX_TAGS.filter((_, i) => state[i] === s);
+    const only = by('only'), any = by('any'), no = by('no');
+    const chip = (t, s) => `<span class="c ${s}">${t}</span>`;
+    let s = 'Play songs';
+    if (only.length) s += ` tagged ${only.map((t) => chip(t, 'only')).join(' and ')}`;
+    if (any.length) s += `${only.length ? ' and' : ''} with any of ${any.map((t) => chip(t, 'any')).join(' ')}`;
+    if (no.length) s += `${only.length || any.length ? ' but' : ''} never ${no.map((t) => chip(t, 'no')).join(' or ')}`;
+    sn.innerHTML = s + '.';
+    const hits = SONGS.filter(([, tags]) => {
+      const has = (t) => tags.split(', ').includes(t);
+      return only.every(has) && (!any.length || any.some(has)) && !no.some(has);
+    });
+    cnt.textContent = hits.length;
+    ul.innerHTML = hits.slice(0, 4).map(([n, t], k) => `<li style="animation-delay:${k * 70}ms">${n}<small>${t}</small></li>`).join('');
+  }
+  root.addEventListener('click', (e) => {
+    const f = e.target.closest('.f[data-i]'); if (!f) return;
+    const i = +f.dataset.i, order = ['only', 'any', 'no'];
+    state[i] = order[(order.indexOf(state[i]) + 1) % 3]; held = tNow + 9; render();
+  });
+  render();
+  const step = every(2800);
+  MEDIA['instant-playlist'] = {
+    tick(vis, near, t) {
+      if (!vis || reduced || t < held || !step(t)) return;
+      preset = (preset + 1) % MIX_PRESETS.length; state = MIX_PRESETS[preset].slice(); render();
+    },
+  };
+}
+
+// ii. Saanjh: the real three.js room from the bundle builder, loaded when you get close
+{
+  const box = $('.m-bed'), cv = $('canvas', box);
+  let room = null, started = false, touched = false, duvet = 0;
+  const swBtns = [...box.querySelectorAll('.sw button')], ltBtns = [...box.querySelectorAll('.lt button')];
+  const pick = (i) => { duvet = i; swBtns.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); room?.setFabric('duvet', DUVETS[i][1]); };
+  const touch = () => { touched = true; box.classList.add('touched'); };
+  swBtns.forEach((b, i) => b.addEventListener('click', () => { touch(); pick(i); }));
+  ltBtns.forEach((b) => b.addEventListener('click', () => { touch(); ltBtns.forEach((q) => q.setAttribute('aria-pressed', q === b)); room?.setLight(b.dataset.light); }));
+  cv.addEventListener('pointerdown', touch);
+  const step = every(3600);
+  MEDIA.saanjh = {
+    tick(vis, near, t) {
+      if (near && !started) {
+        started = true;
+        import('./saanjh/js/scene.js').then(({ createRoom }) => createRoom(cv, { mobile: mob })).then((r) => {
+          room = r;
+          r.controls.enableZoom = false; // the wheel keeps walking the page
+          cv.style.touchAction = 'pan-y'; // phones: swipe up/down scrolls, sideways turns the room
+          r.setLight('saanjh'); r.setFabric('duvet', DUVETS[duvet][1]); r.setFabric('sheet', '#e6ded2');
+          box.classList.add('live');
+        }).catch((err) => { console.warn('room failed', err); $('.load', box).textContent = 'The 3D room needs WebGL; here is a still.'; });
+      }
+      if (room && vis && !touched && !reduced && step(t)) pick((duvet + 1) % DUVETS.length);
+    },
+  };
+}
+
+// iii. Kosh: replays what-if events across the sample book
+{
+  const kd = $('.kd'), rows = [...kd.querySelectorAll('.rw')], ev = $('.ev', kd);
+  const q = (k) => $(`[data-k="${k}"]`, kd);
+  const fmtMove = (v) => (v < 0 ? '−' : '+') + '₹' + (Math.abs(v) >= 100000 ? (Math.abs(v) / 1e5).toFixed(1) + ' L' : Math.abs(Math.round(v)).toLocaleString('en-IN'));
+  const TOTAL0 = 49300000, CHG0 = BASE_MOVES.reduce((a, b) => a + b, 0);
+  let shown = { total: TOTAL0, chg: CHG0 }, anim = null, k = 0;
+  function show(e, instant) {
+    const moves = BASE_MOVES.map((v, i) => v + e.d[i]);
+    const max = 200000;
+    rows.forEach((r, i) => {
+      const v = moves[i], bar = $('i', r), w = Math.min(50, (Math.abs(v) / max) * 50);
+      bar.style.width = w + '%'; bar.style.left = (v >= 0 ? 50 : 50 - w) + '%'; bar.style.background = v >= 0 ? '#2f6fd6' : '#e5484d';
+      const b = $('b', r); b.textContent = fmtMove(v); b.className = v >= 0 ? 'up' : 'dn';
+    });
+    const sum = e.d.reduce((a, b) => a + b, 0);
+    q('tag').textContent = e.tag; q('evt').textContent = e.text;
+    q('evd').textContent = sum ? `${e.d.filter(Boolean).length} client${e.d.filter(Boolean).length > 1 ? 's' : ''} · ${fmtMove(sum)}` : '';
+    q('evd').className = sum < 0 ? 'dn' : 'up';
+    ev.classList.toggle('on', !!sum);
+    const to = { total: TOTAL0 + sum, chg: CHG0 + sum }, from = { ...shown }, t0 = performance.now();
+    cancelAnimationFrame(anim);
+    const run = (now) => {
+      const p = instant ? 1 : Math.min(1, (now - t0) / 900), e2 = 1 - (1 - p) ** 3;
+      shown = { total: from.total + (to.total - from.total) * e2, chg: from.chg + (to.chg - from.chg) * e2 };
+      q('total').textContent = '₹' + (shown.total / 1e7).toFixed(2) + ' Cr';
+      q('chg').textContent = fmtMove(shown.chg);
+      q('pct').textContent = (shown.chg >= 0 ? '+' : '−') + Math.abs((shown.chg / (shown.total - shown.chg)) * 100).toFixed(2) + '%';
+      q('pct').className = 'd ' + (shown.chg >= 0 ? 'up' : 'dn');
+      if (p < 1) anim = requestAnimationFrame(run);
+    };
+    anim = requestAnimationFrame(run);
+  }
+  show(EVENTS[0], true);
+  const step = every(3400);
+  MEDIA.kosh = { tick(vis, near, t) { if (vis && !reduced && step(t)) { k = (k + 1) % EVENTS.length; show(EVENTS[k]); } } };
+}
+
+// iv. Saltdle: the explainer plays while you're on the page
+{
+  const v = $('.m-salt video');
+  if (reduced) v.controls = true;
+  MEDIA.chemistry = {
+    tick(vis, near) {
+      if (near && !v.src) { v.src = v.dataset.src; v.preload = 'auto'; }
+      if (reduced) return;
+      if (vis && v.paused && v.src) v.play().catch(() => {});
+      else if (!vis && !v.paused) v.pause();
+    },
+  };
+}
+
+// v. The Lottery: the real machines in a frame, pulling their own levers until you take over
+{
+  const box = $('.m-lot'), vp = $('.lotv', box), ifr = $('iframe', box), go = $('.lotgo', box), chips = [...box.querySelectorAll('.chips button')];
+  let ready = false, mine = false, machine = 'slots', prevMute = null;
+  const DW = () => (mob ? 600 : 760);
+  const CSS = '.topbar,.machines,.machine-head{display:none!important}.app{display:block!important}.stage{padding:18px!important}html,body{overflow:hidden!important;scrollbar-width:none}';
+  const lot = () => { try { return ifr.contentWindow; } catch { return null; } };
+  const press = () => { const w = lot(); if (!w || !ready) return; w.document.body.dispatchEvent(new w.KeyboardEvent('keydown', { code: 'Space', bubbles: true })); };
+  ifr.addEventListener('load', () => {
+    const w = lot(); if (!w?.document) return;
+    const st = w.document.createElement('style'); st.textContent = CSS; w.document.head.append(st);
+    // stay quiet while it plays itself; keep the visitor's own sound setting for the real site
+    try { prevMute = w.localStorage.getItem('lottery.muted'); w.eval('Lottery.sound.setMuted(true)'); prevMute === null ? w.localStorage.removeItem('lottery.muted') : w.localStorage.setItem('lottery.muted', prevMute); } catch {}
+    ready = true; $('.poster', vp).style.display = 'none';
+  });
+  const fit = () => { const k = vp.clientWidth / DW(); Object.assign(ifr.style, { width: DW() + 'px', height: vp.clientHeight / k + 'px', transform: `scale(${k})` }); };
+  go.addEventListener('click', () => {
+    if (!mine) { mine = true; $('span', go).textContent = 'Click to play again'; try { lot().eval(`Lottery.sound.setMuted(${prevMute === '1'})`); prevMute === null ? lot().localStorage.removeItem('lottery.muted') : lot().localStorage.setItem('lottery.muted', prevMute); } catch {} }
+    press();
+  });
+  chips.forEach((b) => b.addEventListener('click', () => {
+    machine = b.dataset.m; chips.forEach((q) => q.setAttribute('aria-pressed', q === b));
+    $('.lotid', box).textContent = machine;
+    const w = lot(); if (w && ready) w.location.hash = machine;
+    setTimeout(press, 500);
+  }));
+  const step = every(4800);
+  MEDIA.lottery = {
+    layout: fit,
+    tick(vis, near, t) {
+      if (near && !ifr.src) { fit(); ifr.src = `${R}lottery/#${machine}`; }
+      if (vis && !mine && !reduced && step(t)) press();
+    },
+  };
+}
+
+// vi. the AI class: the week's jobs get ticked off once the card is sewn on
+{
+  const lis = [...document.querySelectorAll('.m-ai li')];
+  let since = 0;
+  MEDIA['ai-class'] = {
+    tick(vis, near, t) {
+      const on = vis && secOf('ai-class').pics.classList.contains('tacked');
+      if (!on) { since = 0; lis.forEach((l) => l.classList.remove('done')); return; }
+      if (!since) since = t;
+      lis.forEach((l, i) => l.classList.toggle('done', reduced || t - since > 0.9 + i * 0.8));
+    },
+  };
+}
+
+// ---------------------------------------------------------------- the end rug (knots)
+const rugCv = $('#rug'), rc = rugCv.getContext('2d');
+const RW = 60, RH = 78, knots = [];
+(() => {
+  const N = '#16234a', I = '#efe6d3', B = '#3f64a8', Rr = '#b8432f', G = '#c9a46e';
+  for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) {
+    const ex = Math.min(x, RW - 1 - x), ey = Math.min(y, RH - 1 - y), e = Math.min(ex, ey);
+    let c = N;
+    if (e < 2) c = Rr; else if (e < 3) c = I; else if (e < 8) c = ((x + y) % 6 < 3) ? B : N; else if (e < 9) c = I;
+    else {
+      const cx = x - RW / 2 + 0.5, cy = y - RH / 2 + 0.5;
+      const d = Math.abs(cx) / 14 + Math.abs(cy) / 20;
+      if (d < 1) c = d < 0.55 ? (d < 0.3 ? Rr : I) : d < 0.62 ? G : B;
+      else c = ((Math.abs(cx) + Math.abs(cy)) % 8 === 0) ? B : N;
+      for (const [qx, qy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const dd = Math.hypot(cx - qx * 18, cy - qy * 26); if (dd < 4) c = dd < 2 ? Rr : I; }
+    }
+    knots.push(c);
+  }
+})();
+let woven = -1;
+function weave(rows) {
+  rows = Math.max(0, Math.min(RH, Math.round(rows)));
+  if (rows === woven) return;
+  rc.clearRect(0, 0, RW, RH);
+  for (let y = 0; y < rows; y++) for (let x = 0; x < RW; x++) { rc.fillStyle = knots[y * RW + x]; rc.fillRect(x, y, 1, 1); }
+  if (rows < RH) { rc.fillStyle = 'rgba(239,230,211,.18)'; for (let x = 0; x < RW; x += 2) rc.fillRect(x, rows, 1, RH - rows); }
+  woven = rows;
+}
+
+// ---------------------------------------------------------------- motion state
+const root = document.documentElement, nowEl = $('#now');
+const CV = { ink: '#151515', mute: '#6b6760', bg: '#f4f1ea', card: '#fbf8f1' };
+let s = S0, sv = 0, cam = 0, face = 1, phase = 0, pole = 0, poleV = 0, last = performance.now(), stab = 0;
+const plucks = [];
+const IDX = (v) => Math.max(0, Math.min(X.length - 1, Math.round(v / SP)));
+function disp(i, t) {
+  // sag under the walker + travelling plucks
+  const si = i * SP;
+  let d = 0;
+  const ds = si - s;
+  const span = mob ? 150 : 220;
+  if (Math.abs(ds) < span) { const k = 1 - (ds / span) ** 2; d += k * k * (14 + Math.min(18, Math.abs(sv) * 0.01)); }
+  if (ds < 0 && !reduced) d += Math.sin(ds * 0.045 + t * 11) * Math.min(8, Math.abs(sv) * 0.004) * Math.exp(ds / 260);
+  for (const p of plucks) {
+    const age = t - p.t; const front = age * 900;
+    const g = Math.exp(-(((Math.abs(si - p.s) - front) / 90) ** 2)) + Math.exp(-(((si - p.s) / 60) ** 2));
+    d += Math.sin(age * 30) * p.a * Math.exp(-age * 2.4) * g;
+  }
+  return d;
+}
+function pointAt(i, t) {
+  const d = disp(i, t);
+  return [X[i] + NRM[i * 2] * -d, Y[i] + NRM[i * 2 + 1] * -d];
+}
+// panel colours for the pencil guide, read once per layout
+const PANEL_MUTE = {};
+function readPanels() { for (const p of panels) PANEL_MUTE[p.dataset.theme] = getComputedStyle(p).getPropertyValue('--mute').trim(); }
+
+function drawLine(t) {
+  lc.clearRect(0, 0, W, H);
+  const a = Math.max(0, Math.floor((cam - 80) / SP) - 400), b = Math.min(X.length - 1, Math.ceil((cam + W + 80) / SP) + 400);
+  const wi = IDX(s);
+  lc.save(); lc.translate(-cam, 0);
+  // the path still to sew: a faint pencil guide, in each panel's own pencil
+  lc.globalAlpha = 0.5; lc.lineWidth = 1; lc.setLineDash([3, 6]);
+  let run = -1;
+  const flush = () => { if (run >= 0) lc.stroke(); };
+  for (let i = Math.max(a, wi); i <= b; i++) {
+    if (X[i] < cam - 60 || X[i] > cam + W + 60) { flush(); run = -1; continue; }
+    const [x, y] = pointAt(i, t);
+    if (run !== SEC[i]) { flush(); run = SEC[i]; lc.strokeStyle = PANEL_MUTE[secs[run].k] || CV.mute; lc.beginPath(); lc.moveTo(x, y); } else lc.lineTo(x, y);
+  }
+  flush(); lc.globalAlpha = 1;
+  // what's sewn: a running stitch, each stretch in its product's colour
+  lc.lineWidth = 2.8; lc.lineCap = 'round'; lc.setLineDash([11, 7]);
+  run = -1;
+  for (let i = a; i <= Math.min(b, wi); i++) {
+    if (X[i] < cam - 60 || X[i] > cam + W + 60) { flush(); run = -1; continue; }
+    const [x, y] = pointAt(i, t);
+    if (run !== SEC[i]) {
+      flush(); run = SEC[i];
+      lc.strokeStyle = THREAD[secs[run].k]; lc.lineDashOffset = i * SP; lc.beginPath(); lc.moveTo(x, y);
+    } else lc.lineTo(x, y);
+  }
+  flush(); lc.setLineDash([]);
+  // spool at the start
+  if (cam < W) {
+    const [sx, sy] = [X[0] - 12, Y[0] - 4];
+    lc.fillStyle = '#c9a46e'; lc.strokeStyle = '#151515'; lc.lineWidth = 2;
+    lc.beginPath(); lc.roundRect(sx - 36, sy - 30, 16, 60, 4); lc.fill(); lc.stroke();
+    lc.fillStyle = '#d8402c'; lc.fillRect(sx - 20, sy - 22, 26, 44); lc.strokeRect(sx - 20, sy - 22, 26, 44);
+    lc.fillStyle = '#c9a46e'; lc.beginPath(); lc.roundRect(sx + 6, sy - 30, 16, 60, 4); lc.fill(); lc.stroke();
+    lc.strokeStyle = 'rgba(0,0,0,.25)'; lc.lineWidth = 1; for (let k = -18; k < 22; k += 4) { lc.beginPath(); lc.moveTo(sx - 20, sy + k); lc.lineTo(sx + 6, sy + k + 2); lc.stroke(); }
+  }
+  lc.restore();
+}
+
+function drawWalker(t, dt) {
+  wc.clearRect(0, 0, W, H);
+  const i = IDX(s);
+  const a = pointAt(Math.max(0, i - 3), t), b = pointAt(Math.min(X.length - 1, i + 3), t), p = pointAt(i, t);
+  const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  // the needle wobbles against changes in speed, like a balancing pole
+  const target = -Math.max(-0.4, Math.min(0.4, sv * 0.0004)) + Math.sin(t * 1.3) * 0.04;
+  poleV += ((target - pole) * 40 - poleV * 5) * dt; pole += poleV * dt;
+  const moving = Math.abs(sv) > 12;
+  phase += Math.abs(sv) * dt * 0.045;
+  stab = Math.max(0, stab - dt * 2.2);
+  const sc = mob ? 0.85 : 1.2;
+  const ca = Math.cos(ang), sa = Math.sin(ang);
+  const toG = (lx, ly) => [p[0] - cam + ca * (sc * face * lx) - sa * (sc * ly), p[1] + sa * (sc * face * lx) + ca * (sc * ly)];
+  const ink = CV.ink, thr = THREAD[secs[SEC[i]].k];
+
+  // needle geometry (local: +x is forward). Crossing a seam, it drives down through the cloth.
+  const thrust = (moving ? Math.sin(phase * 2) * 6 : Math.sin(t * 2) * 1.5) + Math.sin(stab * Math.PI) * 22;
+  const na = 0.5 + pole + Math.sin(stab * Math.PI) * 0.7;
+  const dx = Math.cos(na), dy = Math.sin(na), hx = 12, hy = -38;
+  const tip = [hx + dx * (54 + thrust), hy + dy * (54 + thrust)];
+  const eye = [hx - dx * (46 - thrust), hy - dy * (46 - thrust)];
+
+  // thread: from the needle's eye, sagging back to the last stitch
+  const back = pointAt(Math.max(0, i - 14), t), eg = toG(eye[0], eye[1]);
+  wc.strokeStyle = thr; wc.lineWidth = 2; wc.lineCap = 'round';
+  wc.beginPath(); wc.moveTo(eg[0], eg[1]);
+  wc.quadraticCurveTo((eg[0] + back[0] - cam) / 2, Math.max(eg[1], back[1]) + 22, back[0] - cam, back[1]); wc.stroke();
+
+  wc.save();
+  wc.translate(p[0] - cam, p[1]); wc.rotate(ang); wc.scale(sc * face, sc);
+  wc.strokeStyle = ink; wc.fillStyle = ink; wc.lineWidth = 2.6; wc.lineCap = 'round'; wc.lineJoin = 'round';
+  const sw = moving ? Math.sin(phase) * 0.6 : 0.28;
+  wc.beginPath();
+  wc.moveTo(0, -30); wc.lineTo(Math.sin(sw) * 10, -2 + (moving ? Math.max(0, Math.cos(phase)) * -3 : 0));
+  wc.moveTo(0, -30); wc.lineTo(-Math.sin(sw) * 10, -2 + (moving ? Math.max(0, -Math.cos(phase)) * -3 : 0));
+  wc.moveTo(0, -30); wc.lineTo(0, -54);
+  wc.stroke();
+  wc.beginPath(); wc.arc(2, -64, 8.5, 0, 7); wc.fill();
+  // scarf
+  wc.strokeStyle = '#d8402c'; wc.lineWidth = 4;
+  wc.beginPath(); wc.moveTo(0, -54);
+  const flow = Math.min(1, 0.35 + Math.abs(sv) * 0.002);
+  for (let k = 1; k <= 6; k++) wc.lineTo(-k * 5 * flow - 2, -54 + k * (1.6 - flow) + Math.sin(t * 9 - k) * 2 * flow);
+  wc.stroke();
+  // the needle: a tapered steel shaft with an open eye
+  const nx = -dy, ny = dx;
+  wc.fillStyle = '#d5dae2'; wc.strokeStyle = ink; wc.lineWidth = 1.4;
+  wc.beginPath();
+  wc.moveTo(eye[0] + nx * 3.6, eye[1] + ny * 3.6);
+  wc.quadraticCurveTo(eye[0] - dx * 5, eye[1] - dy * 5, eye[0] - nx * 3.6, eye[1] - ny * 3.6);
+  wc.lineTo(tip[0], tip[1]); wc.closePath(); wc.fill(); wc.stroke();
+  wc.fillStyle = CV.bg; wc.beginPath(); wc.ellipse(eye[0] + dx * 7, eye[1] + dy * 7, 4.2, 1.4, na, 0, 7); wc.fill(); wc.stroke();
+  wc.strokeStyle = 'rgba(255,255,255,.8)'; wc.lineWidth = 1; wc.beginPath(); wc.moveTo(eye[0] + dx * 16 + nx, eye[1] + dy * 16 + ny); wc.lineTo(tip[0] - dx * 14 + nx * 0.4, tip[1] - dy * 14 + ny * 0.4); wc.stroke();
+  // arms gripping the needle
+  wc.strokeStyle = ink; wc.lineWidth = 2.4;
+  wc.beginPath(); wc.moveTo(0, -50); wc.lineTo(hx - dx * 10, hy - dy * 10); wc.moveTo(0, -50); wc.lineTo(hx + dx * 8, hy + dy * 8); wc.stroke();
+  wc.restore();
+}
+
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const t = now / 1000; tNow = t;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const prog = max > 0 ? Math.min(1, scrollY / max) : 0;
+  const target = S0 + prog * (L - S0);
+  const prev = s;
+  s += (target - s) * Math.min(1, dt * (reduced ? 20 : 5.5));
+  if (Math.abs(target - s) < 0.3) s = target;
+  sv = (s - prev) / (dt || 1 / 60);
+  if (Math.abs(sv) > 20) face = sv > 0 ? 1 : -1;
+  const i = IDX(s);
+  let camT = Math.max(0, Math.min(TW - W, X[i] - W * 0.4));
+  if (mob) { const sc = secs.findLast((q) => q.x <= X[i] + 1) || secs[0]; camT = Math.min(TW - W, sc.x); }
+  const endB = Math.max(0, Math.min(1, (prog - 0.88) / 0.07));
+  camT += (TW - W - camT) * endB * endB * (3 - 2 * endB);
+  cam += (camT - cam) * Math.min(1, dt * (mob ? 7 : 6));
+  const tf = `translate3d(${-cam}px,0,0)`;
+  track.style.transform = tf; bgtrack.style.transform = tf;
+  for (let k = plucks.length - 1; k >= 0; k--) if (t - plucks[k].t > 3) plucks.splice(k, 1);
+  // the whole screen takes on the look of the product the figure is walking into
+  const ahead = Math.min(X.length - 1, i + Math.round((W * (mob ? 0.05 : 0.12)) / SP));
+  const th = secs[SEC[ahead]].k;
+  if (th !== root.dataset.theme) {
+    root.dataset.theme = th; nowEl.textContent = NAMES[th] ? `in ${NAMES[th]}'s colours` : '';
+    // crossing a seam: the needle punches through and the thread jumps
+    if (performance.now() > 1500) { stab = 1; plucks.push({ s: s + 40, a: 16, t }); }
+  }
+  for (const sc of secs) if (sc.pics) sc.pics.classList.toggle('tacked', X[i] > sc.tackX - W * 0.04);
+  const cs = getComputedStyle(root);
+  CV.ink = cs.getPropertyValue('--ink').trim(); CV.mute = cs.getPropertyValue('--mute').trim(); CV.bg = cs.getPropertyValue('--bg').trim(); CV.card = cs.getPropertyValue('--card').trim();
+  drawLine(t); drawWalker(t, dt);
+  // live media: load when close, animate only while on screen
+  for (const sc of secs) {
+    const m = MEDIA[sc.k]; if (!m) continue;
+    const vis = sc.x < cam + W && sc.x + sc.w > cam;
+    const near = sc.x < cam + W * 2.2 && sc.x + sc.w > cam - W;
+    m.tick(vis, near, t);
+  }
+  // the loom weaves as you arrive
+  weave(Math.max(0, Math.min(1, (prog - 0.93) / 0.055)) * RH);
+  $('[data-role=end]').classList.toggle('on', prog > 0.975);
+  $('#prog').style.width = prog * 100 + '%';
+  requestAnimationFrame(frame);
+}
+
+addEventListener('wreck:hit', (e) => {
+  const { x, y } = e.detail;
+  // pluck the thread if the shot lands near it
+  let best = -1, bd = 1e9;
+  const a = Math.max(0, Math.floor((cam - 80) / SP) - 400), b = Math.min(X.length - 1, Math.ceil((cam + W + 80) / SP) + 400);
+  for (let i = a; i <= b; i += 2) { const d = Math.hypot(X[i] - cam - x, Y[i] - y); if (d < bd) { bd = d; best = i; } }
+  if (best >= 0 && bd < 90) plucks.push({ s: best * SP, a: 26 * (1 - bd / 120), t: performance.now() / 1000 });
+});
+// click on the thread to pluck it
+addEventListener('pointerdown', (e) => {
+  if (root.classList.contains('wk-mode') || e.target.closest('a,button,canvas,iframe,.pics')) return;
+  let best = -1, bd = 1e9;
+  for (let i = 0; i < X.length; i += 2) { const px2 = X[i] - cam; if (px2 < -20 || px2 > W + 20) continue; const d = Math.hypot(px2 - e.clientX, Y[i] - e.clientY); if (d < bd) { bd = d; best = i; } }
+  if (best >= 0 && bd < 40) plucks.push({ s: best * SP, a: 18, t: performance.now() / 1000 });
+});
+// keyboard: arrows left/right also walk
+addEventListener('keydown', (e) => {
+  if (root.classList.contains('wk-mode') || e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowRight') { scrollBy({ top: innerHeight * 0.6, behavior: 'smooth' }); e.preventDefault(); }
+  if (e.key === 'ArrowLeft') { scrollBy({ top: -innerHeight * 0.6, behavior: 'smooth' }); e.preventDefault(); }
+});
+// the contents list on the first panel
+track.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  scrollTo({ top: scrollFor(b.dataset.go), behavior: reduced ? 'auto' : 'smooth' });
+});
+// links inside the track: bring their section on screen when focused
+track.addEventListener('focusin', (e) => {
+  const sec = e.target.closest('.sec'); if (!sec || sec.dataset.k === 'intro') return;
+  const sc = secOf(sec.dataset.k);
+  if (sc.x >= cam - 2 && sc.x + Math.min(sc.w, W) <= cam + W + 2) return;
+  scrollTo({ top: sec.dataset.k === 'end' ? document.documentElement.scrollHeight : scrollFor(sec.dataset.k), behavior: reduced ? 'auto' : 'smooth' });
+});
+
+await document.fonts.ready;
+layout(); readPanels();
+let rz, lastW = innerWidth;
+addEventListener('resize', () => {
+  clearTimeout(rz);
+  rz = setTimeout(() => {
+    // keep the reader on the same spot of the walk through a resize
+    const max0 = document.documentElement.scrollHeight - innerHeight, p0 = max0 > 0 ? scrollY / max0 : 0;
+    layout();
+    const max1 = document.documentElement.scrollHeight - innerHeight;
+    if (innerWidth !== lastW) scrollTo(0, p0 * max1);
+    lastW = innerWidth;
+  }, 120);
+});
+requestAnimationFrame(frame);
+initWreck({ root: document.body, ink: () => CV.ink });
+</script>
 </body>
 </html>
