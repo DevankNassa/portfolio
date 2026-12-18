@@ -566,6 +566,55 @@ function catmull(pts, seg = 28) {
   return out;
 }
 function loopPts(cx, cy, r) { return [[cx - r * 0.3, cy + r], [cx + r, cy + r * 0.1], [cx + r * 0.15, cy - r], [cx - r, cy - r * 0.1], [cx - r * 0.1, cy + r * 0.95], [cx + r * 1.4, cy + r * 1.05]]; }
+// the same loop, turned to travel upwards
+function loopUp(cx, cy, r) { return loopPts(0, 0, r).map(([dx, dy]) => [cx + dy, cy - dx]); }
+// each project climbs its seam its own way. Points run from the foot of the seam (left side), up, and back
+// down the right side; top is the index of the highest point, where the pictures get tacked down.
+function seamPath(v, gx, hy, yb, short) {
+  const up = [], dn = [], mid = (hy + yb) / 2;
+  switch (v % 6) {
+    case 0: // a plain tall stitch
+      up.push([gx - 13, yb], [gx - 13, hy + 70], [gx - 4, hy + 6]);
+      dn.push([gx + 4, hy + 6], [gx + 13, hy + 70], [gx + 13, yb]);
+      break;
+    case 1: { // a zigzag up, like an overcast seam, then straight down
+      up.push([gx - 20, yb]);
+      const n = Math.max(3, Math.round((yb - hy) / 64));
+      for (let j = 1; j < n; j++) up.push([gx + (j % 2 ? 4 : -22), yb - ((yb - hy) * j) / n]);
+      up.push([gx - 6, hy]);
+      dn.push([gx + 14, hy + 10], [gx + 22, hy + 60], [gx + 22, yb]);
+      break;
+    }
+    case 2: // a wavy climb that ties a lasso at the top
+      up.push([gx - 12, yb], [gx - 2, yb - (yb - hy) * 0.3], [gx - 20, yb - (yb - hy) * 0.6], [gx - 10, hy + 40], [gx - 24, hy + 6], [gx, hy - 14]);
+      dn.push([gx + 22, hy + 6], [gx + 4, hy + 30], [gx - 8, hy + 16], [gx + 16, hy + 44], [gx + 18, mid], [gx + 14, yb]);
+      break;
+    case 3: // a knot halfway up
+      up.push([gx - 14, yb], ...loopUp(gx - 10, mid + 10, short ? 13 : 16), [gx - 8, hy + 40], [gx - 2, hy + 2]);
+      dn.push([gx + 10, hy + 8], [gx + 24, hy + 70], [gx + 24, yb]);
+      break;
+    case 4: // a spring: two coils on the way up
+      up.push([gx - 14, yb], ...loopUp(gx - 10, yb - (yb - hy) * 0.28, short ? 12 : 15), ...loopUp(gx - 10, yb - (yb - hy) * 0.62, short ? 12 : 15), [gx - 6, hy + 20], [gx, hy]);
+      dn.push([gx + 14, hy + 20], [gx + 24, mid], [gx + 22, yb]);
+      break;
+    case 5: // a short, wide arch: it only climbs halfway
+      up.push([gx - 16, yb], [gx - 20, mid + 30], [gx - 10, mid - 20], [gx, mid - 34]);
+      dn.push([gx + 10, mid - 20], [gx + 20, mid + 30], [gx + 16, yb]);
+      break;
+  }
+  return { pts: [...up, ...dn], top: up.length - 1 };
+}
+// the stretch along the lane after a panel: varied so no two crossings look alike
+function lanePath(v, x0, x1, y) {
+  const m = (x0 + x1) / 2, q = (x1 - x0) / 4;
+  switch (v % 5) {
+    case 0: return [[m, y + 10]];
+    case 1: return [[x0 + q, y - 4], ...loopPts(m, y - 22, 18), [x1 - q * 0.6, y + 4]];
+    case 2: return [[x0 + q, y + 12], [m, y - 22], [x1 - q, y + 12]];
+    case 3: return [[x0 + q * 0.8, y - 10], [x0 + q * 1.6, y + 10], [x1 - q * 1.6, y - 10], [x1 - q * 0.8, y + 10]];
+    case 4: return [[m - q * 0.4, y + 14], [m + q * 0.4, y - 16]];
+  }
+}
 const px = (v) => Math.round(v) + 'px';
 
 // fit a text column into a height: shrink the type, then drop the tagline, then the long paragraph
@@ -673,7 +722,10 @@ function layout() {
         Object.assign(txt.style, { left: px(cl), top: px(ly + 20) });
         anchors.push([x + W * 0.05, ly + 6]); mark(x);
         anchors.push([x + W * 0.45, ly - 3]); sc.holdA = anchors.length - 1;
-        if (i % 2 === 0) anchors.push(...loopPts(x + W * 0.72, ly - 16, 22));
+        // after the figure's stop, each panel's stretch has its own shape
+        const a = x + W * 0.5, b = x + W * 0.92, m = (a + b) / 2;
+        if (i % 3 === 0) anchors.push(...loopPts(m, ly - 16, i === 3 ? 16 : 22));
+        else anchors.push(...lanePath(i === 1 ? 3 : i === 2 ? 2 : i === 4 ? 4 : 0, a, b, ly).map(([px2, py]) => [px2, ly + (py - ly) * 0.8]));
         anchors.push([x + W * 0.95, ly + 6]); mark(x);
         laneY = ly;
       } else {
@@ -691,12 +743,13 @@ function layout() {
         Object.assign(pics.style, { left: px(pl), top: px(top + (ah - ph) / 2) });
         Object.assign(txt.style, { left: px(tl), top: px(top + Math.max(0, (ah - th) / 2)) });
         // along the lane, up the seam, a tight turn at the top like a stitch, and back down
-        const hy = top + (short ? 70 : 96), d = 13;
-        anchors.push([x + W * 0.03, y0 + 2], [x + gx - G * 0.8, y0 - 2], [x + gx - d, cb - 30]); mark(x);
+        const hy = top + (short ? 70 : 96);
+        const seam = seamPath(i, x + gx, hy, cb - 30, short);
+        anchors.push([x + W * 0.03, y0 + 2], [x + gx - G * 0.8, y0 - 2], seam.pts[0]); mark(x);
         const a0 = anchors.length - 1;
-        anchors.push([x + gx - d, hy + 70], [x + gx - 4, hy + 6], [x + gx + 4, hy + 6], [x + gx + d, hy + 70], [x + gx + d, cb - 30]); mark(x);
-        anchors.push([x + gx + G * 0.8, y0 - 2], [x + W * 0.97, y0 + 2]);
-        sc.tackA = a0 + 2; sc.holdA = a0;
+        anchors.push(...seam.pts.slice(1)); mark(x);
+        anchors.push([x + gx + G * 0.8, y0 - 2], ...lanePath(i, x + gx + G * 0.8, x + W * 0.97, y0), [x + W * 0.97, y0 + 2]);
+        sc.tackA = a0 + seam.top; sc.holdA = a0;
         laneY = y0;
       }
       if (k === 'chemistry') panels[n].style.setProperty('--margin', px(mob ? W * 0.05 : flip ? W * 0.075 : W * 0.6));
@@ -990,7 +1043,8 @@ function readPanels() { for (const p of panels) PANEL_MUTE[p.dataset.theme] = ge
 
 function drawLine(t) {
   lc.clearRect(0, 0, W, H);
-  const a = Math.max(0, Math.floor((cam - 80) / SP) - 400), b = Math.min(X.length - 1, Math.ceil((cam + W + 80) / SP) + 400);
+  // the seams climb, so array position says nothing about x: scan it all and skip what's off screen
+  const a = 0, b = X.length - 1;
   const wi = IDX(s);
   lc.save(); lc.translate(-cam, 0);
   // the path still to sew: a faint pencil guide, in each panel's own pencil
@@ -1137,7 +1191,8 @@ addEventListener('wreck:hit', (e) => {
   const { x, y } = e.detail;
   // pluck the thread if the shot lands near it
   let best = -1, bd = 1e9;
-  const a = Math.max(0, Math.floor((cam - 80) / SP) - 400), b = Math.min(X.length - 1, Math.ceil((cam + W + 80) / SP) + 400);
+  // the seams climb, so array position says nothing about x: scan it all and skip what's off screen
+  const a = 0, b = X.length - 1;
   for (let i = a; i <= b; i += 2) { const d = Math.hypot(X[i] - cam - x, Y[i] - y); if (d < bd) { bd = d; best = i; } }
   if (best >= 0 && bd < 90) plucks.push({ s: best * SP, a: 26 * (1 - bd / 120), t: performance.now() / 1000 });
 });
