@@ -368,13 +368,23 @@ h2{font-size:calc(var(--dscale) * clamp(38px,5vw,86px));line-height:1;padding-bo
 /* short, wide screens (a phone on its side, a small laptop window) */
 @media (min-width:760px) and (max-height:620px){
   h2{font-size:calc(var(--dscale) * 34px)}.txt .short{font-size:17px;margin:6px 0 8px}
-  .txt p{font-size:14px;line-height:1.45;margin-bottom:6px}.txt .status,.txt .long,.hint,.ball{display:none}
+  .txt p{font-size:14px;line-height:1.45;margin-bottom:6px}.ball{display:none}
   .kicker{margin-bottom:6px}.links{margin-top:8px !important;font-size:14px}
   h1{font-size:calc(var(--dscale) * 46px)}.txt .lead{margin-top:12px;font-size:14.5px;max-width:60ch}
 }
 @media (max-width:760px) and (max-height:700px){
-  .txt .status{display:none}.txt .short{font-size:16.5px}.txt p{font-size:14px}
+  .txt .short{font-size:16.5px}.txt p{font-size:14px}
 }
+/* set by the layout when a text column doesn't fit its screen */
+.sec.fit1 h1{font-size:calc(var(--dscale) * clamp(34px,4.6vw,64px))}
+.sec.fit1 h2{font-size:calc(var(--dscale) * clamp(28px,3.2vw,48px))}
+.sec.fit1 .txt .short{font-size:17px;margin:6px 0 8px}
+.sec.fit1 .txt p{font-size:14.5px;line-height:1.45;margin-bottom:6px}
+.sec.fit1 .kicker{margin-bottom:6px}.sec.fit1 .links{margin-top:8px !important}
+.sec.fit1 .txt .lead{margin-top:12px}
+.sec.fit2 .txt .short,.sec.fit2 .txt .status{display:none}
+.sec.fit3 .txt .long{display:none}
+.sec.fit3 h1{font-size:calc(var(--dscale) * 32px)}
 @media (prefers-reduced-motion:reduce){
   .ball,.mix .np .ring,.kd .tick div{animation:none}
 }
@@ -556,71 +566,204 @@ function catmull(pts, seg = 28) {
   return out;
 }
 function loopPts(cx, cy, r) { return [[cx - r * 0.3, cy + r], [cx + r, cy + r * 0.1], [cx + r * 0.15, cy - r], [cx - r, cy - r * 0.1], [cx - r * 0.1, cy + r * 0.95], [cx + r * 1.4, cy + r * 1.05]]; }
+// the same loop, turned to travel upwards
+function loopUp(cx, cy, r) { return loopPts(0, 0, r).map(([dx, dy]) => [cx + dy, cy - dx]); }
+// each project climbs its seam its own way. Points run from the foot of the seam (left side), up, and back
+// down the right side; top is the index of the highest point, where the pictures get tacked down.
+function seamPath(v, gx, hy, yb, short) {
+  const up = [], dn = [], mid = (hy + yb) / 2;
+  switch (v % 6) {
+    case 0: // a plain tall stitch
+      up.push([gx - 13, yb], [gx - 13, hy + 70], [gx - 4, hy + 6]);
+      dn.push([gx + 4, hy + 6], [gx + 13, hy + 70], [gx + 13, yb]);
+      break;
+    case 1: { // a zigzag up, like an overcast seam, then straight down
+      up.push([gx - 20, yb]);
+      const n = Math.max(3, Math.round((yb - hy) / 64));
+      for (let j = 1; j < n; j++) up.push([gx + (j % 2 ? 4 : -22), yb - ((yb - hy) * j) / n]);
+      up.push([gx - 6, hy]);
+      dn.push([gx + 14, hy + 10], [gx + 22, hy + 60], [gx + 22, yb]);
+      break;
+    }
+    case 2: // a wavy climb that ties a lasso at the top
+      up.push([gx - 12, yb], [gx - 2, yb - (yb - hy) * 0.3], [gx - 20, yb - (yb - hy) * 0.6], [gx - 10, hy + 40], [gx - 24, hy + 6], [gx, hy - 14]);
+      dn.push([gx + 22, hy + 6], [gx + 4, hy + 30], [gx - 8, hy + 16], [gx + 16, hy + 44], [gx + 18, mid], [gx + 14, yb]);
+      break;
+    case 3: // a knot halfway up
+      up.push([gx - 14, yb], ...loopUp(gx - 10, mid + 10, short ? 13 : 16), [gx - 8, hy + 40], [gx - 2, hy + 2]);
+      dn.push([gx + 10, hy + 8], [gx + 24, hy + 70], [gx + 24, yb]);
+      break;
+    case 4: // a spring: two coils on the way up
+      up.push([gx - 14, yb], ...loopUp(gx - 10, yb - (yb - hy) * 0.28, short ? 12 : 15), ...loopUp(gx - 10, yb - (yb - hy) * 0.62, short ? 12 : 15), [gx - 6, hy + 20], [gx, hy]);
+      dn.push([gx + 14, hy + 20], [gx + 24, mid], [gx + 22, yb]);
+      break;
+    case 5: // a short, wide arch: it only climbs halfway
+      up.push([gx - 16, yb], [gx - 20, mid + 30], [gx - 10, mid - 20], [gx, mid - 34]);
+      dn.push([gx + 10, mid - 20], [gx + 20, mid + 30], [gx + 16, yb]);
+      break;
+  }
+  return { pts: [...up, ...dn], top: up.length - 1 };
+}
+// the stretch along the lane after a panel: varied so no two crossings look alike
+function lanePath(v, x0, x1, y) {
+  const m = (x0 + x1) / 2, q = (x1 - x0) / 4;
+  switch (v % 5) {
+    case 0: return [[m, y + 10]];
+    case 1: return [[x0 + q, y - 4], ...loopPts(m, y - 22, 18), [x1 - q * 0.6, y + 4]];
+    case 2: return [[x0 + q, y + 12], [m, y - 22], [x1 - q, y + 12]];
+    case 3: return [[x0 + q * 0.8, y - 10], [x0 + q * 1.6, y + 10], [x1 - q * 1.6, y - 10], [x1 - q * 0.8, y + 10]];
+    case 4: return [[m - q * 0.4, y + 14], [m + q * 0.4, y - 16]];
+  }
+}
 const px = (v) => Math.round(v) + 'px';
 
+// fit a text column into a height: shrink the type, then drop the tagline, then the long paragraph
+function fitText(el, txt, maxH) {
+  el.classList.remove('fit1', 'fit2', 'fit3');
+  for (const c of ['fit1', 'fit2', 'fit3']) { if (txt.offsetHeight <= maxH) break; el.classList.add(c); }
+  return txt.offsetHeight;
+}
+// size a project's picture box inside aw × ah, keeping each kind of media near its own shape
+const PIC_SHAPE = { saanjh: [1.15, 1.9], kosh: [1.3, 1.9], chemistry: [0.95, 1.35], lottery: [1.1, 1.8] };
+function sizePics(k, pics, aw, ah) {
+  if (k === 'instant-playlist') {
+    // the phones take their width from their height
+    pics.style.width = 'max-content'; pics.style.height = px(ah);
+    const pw = pics.offsetWidth;
+    if (pw > aw) pics.style.height = px(ah * aw / pw);
+    return [pics.offsetWidth, pics.offsetHeight];
+  }
+  if (k === 'ai-class') {
+    // a card of its own height: scale it down if the screen is shorter
+    pics.style.scale = ''; pics.style.width = px(Math.min(aw, 560)); pics.style.height = 'auto';
+    const h = pics.offsetHeight, f = Math.min(1, ah / h);
+    pics.style.scale = f < 1 ? f : '';
+    return [pics.offsetWidth, h];
+  }
+  const [rmin, rmax] = PIC_SHAPE[k] || [1, 1.8];
+  let w = aw, h = ah;
+  if (w / h > rmax) w = h * rmax; else if (w / h < rmin) h = w / rmin;
+  pics.style.width = px(w); pics.style.height = px(h);
+  return [w, h];
+}
+
+let KS = [], KC = [];
 function layout() {
-  W = innerWidth; H = innerHeight; mob = W < 760; const short = !mob && H < 620;
+  W = innerWidth; H = innerHeight;
+  // stacked (picture over words) on phones and on tall, narrow screens like a portrait tablet
+  mob = W < 760 || W / H < 1.05;
+  const short = !mob && H < 560;
   const secEls = [...track.querySelectorAll('.sec')];
   let x = 0; secs = [];
-  const anchors = [];
-  // the thread runs low on desktop, under the content; on phones it runs between picture and words
-  const base = H * (mob ? 0.445 : 0.875);
+  const anchors = [], keys = []; // keys: [anchor index, camera x]
+  const mark = (cam) => keys.push([anchors.length - 1, cam]);
+  // desktop: content sits above a bottom lane; the thread runs along the lane and climbs the seam
+  // between picture and words. stacked: the thread runs across between picture and words.
+  const top = mob ? 58 : short ? 54 : 74;
+  const band = short ? 86 : 116;
+  const y0 = H - (short ? 30 : 44);
+  const cb = H - band;
+  let laneY = y0; // where the thread is when it leaves a section
   secEls.forEach((el, n) => {
     const k = el.dataset.k;
-    const w = mob ? W : k === 'intro' ? W * 1.05 : k === 'end' ? W : W * 1.12;
+    const w = W;
     el.style.left = px(x); el.style.width = px(w);
     Object.assign(panels[n].style, { left: px(x), width: px(w + 1) });
     const pics = $('[data-role=pics]', el), txt = $('[data-role=txt]', el);
+    let sc = { el, x, w, k, pics, n };
     if (k === 'intro') {
       const toc = $('[data-role=toc]', el), hint = $('[data-role=hint]', el);
-      Object.assign(txt.style, mob ? { left: px(W * 0.08), top: px(H * 0.1), width: px(W * 0.86) } : { left: px(W * 0.07), top: px(H * 0.14), width: px(Math.min(W * (short ? 0.72 : 0.5), 760)) });
-      toc.style.display = mob || H < 560 ? 'none' : '';
-      Object.assign(toc.style, { left: px(W * 0.63), top: px(H * 0.15), width: px(Math.min(W * 0.3, 420)) });
-      Object.assign(hint.style, mob ? { left: px(W * 0.08), top: px(H * 0.87) } : { left: px(W * 0.07), top: px(H * 0.78) });
-      // phones: the thread starts below the intro's words and climbs to the picture line
-      if (mob) anchors.push([W * 0.12, H * 0.79], [W * 0.4, H * 0.8], [W * 0.75, H * 0.66], [W * 0.98, base + 10]);
-      else anchors.push([W * 0.05, base + 16], [W * 0.22, base + 26], [W * 0.5, base - 6], [W * 0.8, base + 24]);
+      if (mob) {
+        const tw = Math.min(W * 0.86, 620);
+        Object.assign(txt.style, { left: px((W - tw) / 2), top: px(top + 10), width: px(tw) });
+        const th = fitText(el, txt, H * 0.62);
+        toc.style.display = 'none';
+        const yi = Math.min(H - 76, Math.max(top + 10 + th + 96, H * 0.72));
+        Object.assign(hint.style, { left: px((W - tw) / 2), top: px(yi + 22), width: px(tw) });
+        anchors.push([W * 0.12, yi]); mark(0);
+        anchors.push([W * 0.4, yi + 2], [W * 0.75, yi - 6]); mark(0);
+        laneY = yi;
+      } else {
+        const showToc = H >= 560 && W >= 980;
+        toc.style.display = showToc ? '' : 'none';
+        const tw = Math.min(W * (showToc ? 0.5 : 0.72), 760);
+        const tTop = Math.max(top, H * 0.12);
+        Object.assign(txt.style, { left: px(W * 0.07), top: px(tTop), width: px(tw) });
+        fitText(el, txt, cb - tTop - 30);
+        Object.assign(toc.style, { left: px(W * 0.63), top: px(tTop), width: px(Math.min(W * 0.3, 420)) });
+        Object.assign(hint.style, showToc ? { left: px(W * 0.63), top: px(cb - 26), width: '' } : { left: px(W * 0.55), top: px(cb - 6), width: '' });
+        // the spool sits clear of the 'Break this page' button
+        anchors.push([Math.max(W * 0.06, 230), y0]); mark(0);
+        anchors.push([W * 0.36, y0 + 4], [W * 0.62, y0 - 4]); mark(0);
+        laneY = y0;
+      }
     } else if (k === 'end') {
       const loom = $('[data-role=loom]', el), end = $('[data-role=end]', el);
-      const lw = mob ? W * 0.5 : Math.min(W * 0.22, 300, H * 0.5);
-      const lx = mob ? W * 0.25 : W * 0.13, ly = H * (mob ? 0.1 : 0.16);
+      const lw = mob ? Math.min(W * 0.5, H * 0.3) : Math.min(W * 0.22, 300, H * 0.5);
+      const lx = mob ? (W - lw) / 2 : W * 0.13, ly = mob ? top + 6 : H * 0.16;
       Object.assign(loom.style, { left: px(lx), top: px(ly), width: px(lw) });
-      Object.assign(end.style, mob ? { left: px(W * 0.08), top: px(H * 0.57), width: px(W * 0.86) } : { left: px(W * 0.47), top: px(H * 0.24), width: px(W * 0.44) });
+      Object.assign(end.style, mob ? { left: px(W * 0.08), top: px(ly + lw * 1.3 + 40), width: px(W * 0.86) } : { left: px(W * 0.47), top: px(H * 0.24), width: px(W * 0.44) });
       const beamY = ly - 2;
-      anchors.push([x + W * 0.02, base], [x + lx - W * 0.06, beamY + H * 0.2], [x + lx - 30, beamY + 6], [x + lx + 10, beamY], [x + lx + lw * 0.5, beamY]);
+      anchors.push([x + W * 0.03, laneY]); mark(x);
+      anchors.push([x + lx - W * 0.06, beamY + H * 0.2], [x + lx - 30, beamY + 6], [x + lx + 10, beamY], [x + lx + lw * 0.5, beamY]); mark(x);
     } else {
       const i = projects.findIndex((p) => p.id === k);
       const flip = i % 2 === 1;
       if (mob) {
-        Object.assign(pics.style, { left: px(W * 0.08), top: px(H * 0.075), width: px(W * 0.86), height: px(H * 0.335) });
-        Object.assign(txt.style, { left: px(W * 0.08), top: px(H * 0.475), width: px(W * 0.86) });
-        anchors.push([x + W * 0.05, base + 8], [x + W * 0.45, base - 4]);
-        if (i % 2 === 0) anchors.push(...loopPts(x + W * 0.72, base - 18, 26));
-        anchors.push([x + W * 0.96, base + 10]);
+        const cw = Math.min(W * 0.86, 640), cl = (W - cw) / 2;
+        const avail = H - top - 34 - 84; // 84: room for the figure standing on the thread
+        txt.style.width = px(cw);
+        let th = fitText(el, txt, avail * 0.6);
+        const [pw, ph] = sizePics(k, pics, cw, Math.min(H * 0.45, avail - th));
+        if (ph + th > avail) th = fitText(el, txt, avail - ph);
+        const off = Math.max(0, (avail - ph - th) / 2.5);
+        const ly = top + off + ph + 64;
+        Object.assign(pics.style, { left: px((W - pw) / 2), top: px(top + off) });
+        Object.assign(txt.style, { left: px(cl), top: px(ly + 20) });
+        anchors.push([x + W * 0.05, ly + 6]); mark(x);
+        anchors.push([x + W * 0.45, ly - 3]); sc.holdA = anchors.length - 1;
+        // after the figure's stop, each panel's stretch has its own shape
+        const a = x + W * 0.5, b = x + W * 0.92, m = (a + b) / 2;
+        if (i % 3 === 0) anchors.push(...loopPts(m, ly - 16, i === 3 ? 16 : 22));
+        else anchors.push(...lanePath(i === 1 ? 3 : i === 2 ? 2 : i === 4 ? 4 : 0, a, b, ly).map(([px2, py]) => [px2, ly + (py - ly) * 0.8]));
+        anchors.push([x + W * 0.95, ly + 6]); mark(x);
+        laneY = ly;
       } else {
-        const mw = k === 'ai-class' ? Math.min(W * 0.36, 560) : W * 0.5, mh = H * 0.64;
-        const tw = Math.min(W * (short ? 0.36 : 0.33), 560);
-        Object.assign(pics.style, { left: px(flip ? W * 0.98 - mw : W * 0.07), top: px(H * 0.12), width: px(mw), height: px(mh) });
-        Object.assign(txt.style, { left: px(flip ? W * 0.1 : W * 0.63), top: px(H * 0.15), width: px(tw) });
-        anchors.push([x + W * 0.04, base + 8], [x + W * 0.3, base + (flip ? -8 : 14)]);
-        anchors.push(...loopPts(x + W * 0.56, base - 26, 30));
-        anchors.push([x + W * 0.86, base + (flip ? 14 : -4)]);
-      }
-      if (k === 'ai-class') { pics.style.height = 'auto'; pics.style.top = px(H * (mob ? 0.09 : 0.2)); }
-      // the phones decide their own width; shrink the box to them so the tack stitches sit on the corners
-      if (k === 'instant-playlist') {
-        pics.style.width = 'max-content';
-        const pw = pics.offsetWidth;
-        pics.style.left = px(mob ? (W - pw) / 2 : flip ? W * 0.98 - pw : W * 0.1 + Math.max(0, (W * 0.47 - pw) / 2));
+        // picture | seam | words, centred as a group, everything above the lane
+        const M = Math.max(56, W * 0.055), C = W - 2 * M, ah = cb - top;
+        const G = Math.max(88, Math.min(150, W * 0.08));
+        const tw = Math.max(260, Math.min(520, C * 0.34));
+        txt.style.width = px(tw);
+        const th = fitText(el, txt, ah);
+        // on big screens the picture stops growing; the group stays centred
+        const [pw, ph] = sizePics(k, pics, Math.min(C - tw - G, 1080), Math.min(ah, 820));
+        const gw = pw + G + tw, gl = M + Math.max(0, (C - gw) / 2);
+        const pl = flip ? gl + tw + G : gl, tl = flip ? gl : gl + pw + G;
+        const gx = flip ? gl + tw + G / 2 : gl + pw + G / 2;
+        Object.assign(pics.style, { left: px(pl), top: px(top + (ah - ph) / 2) });
+        Object.assign(txt.style, { left: px(tl), top: px(top + Math.max(0, (ah - th) / 2)) });
+        // along the lane, up the seam, a tight turn at the top like a stitch, and back down
+        const hy = top + (short ? 70 : 96);
+        const seam = seamPath(i, x + gx, hy, cb - 30, short);
+        anchors.push([x + W * 0.03, y0 + 2], [x + gx - G * 0.8, y0 - 2], seam.pts[0]); mark(x);
+        const a0 = anchors.length - 1;
+        anchors.push(...seam.pts.slice(1)); mark(x);
+        anchors.push([x + gx + G * 0.8, y0 - 2], ...lanePath(i, x + gx + G * 0.8, x + W * 0.97, y0), [x + W * 0.97, y0 + 2]);
+        sc.tackA = a0 + seam.top; sc.holdA = a0;
+        laneY = y0;
       }
       if (k === 'chemistry') panels[n].style.setProperty('--margin', px(mob ? W * 0.05 : flip ? W * 0.075 : W * 0.6));
     }
-    secs.push({ el, x, w, k, pics, n });
+    secs.push(sc);
     x += w;
   });
   TW = x; track.style.width = bgtrack.style.width = px(TW);
   // sample the spline, then resample by arc length
-  const raw = catmull(anchors);
+  const SEG = 28;
+  const raw = catmull(anchors, SEG);
+  const cum = new Float32Array(raw.length);
+  for (let i = 1; i < raw.length; i++) cum[i] = cum[i - 1] + Math.hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1]);
+  const sA = (j) => cum[Math.min(raw.length - 1, j * SEG)];
   const pts = [raw[0]]; let acc = 0;
   for (let i = 1; i < raw.length; i++) {
     const [ax, ay] = raw[i - 1], [bx, by] = raw[i];
@@ -638,7 +781,12 @@ function layout() {
   L = (X.length - 1) * SP;
   SEC = new Uint8Array(X.length);
   for (let i = 0, k = 0; i < X.length; i++) { while (k < secs.length - 1 && X[i] >= secs[k + 1].x) k++; SEC[i] = k; }
-  for (const sc of secs) if (sc.pics) sc.tackX = sc.x + sc.pics.offsetLeft + sc.pics.offsetWidth * 0.5;
+  // the camera holds each panel square on screen while the figure is in it, and pans between
+  KS = keys.map(([a]) => sA(a)); KC = keys.map(([, c]) => Math.min(TW - W, c));
+  for (const sc of secs) {
+    if (sc.holdA != null) sc.holdS = sA(sc.holdA);
+    if (sc.pics) sc.tackS = sc.tackA != null ? sA(sc.tackA) : sc.holdS != null ? sA(sc.holdA) - W * 0.5 : 0;
+  }
   // the page scrolls vertically; that drives the walk
   $('#spacer').style.height = px(H + L * (mob ? 0.75 : 0.62));
   const dpr = Math.min(2, devicePixelRatio || 1);
@@ -646,14 +794,21 @@ function layout() {
   lc.setTransform(dpr, 0, 0, dpr, 0, 0); wc.setTransform(dpr, 0, 0, dpr, 0, 0);
   for (const m of Object.values(MEDIA)) m.layout?.();
 }
+function camAt(v) {
+  if (!KS.length || v <= KS[0]) return KC[0] || 0;
+  for (let j = 1; j < KS.length; j++) if (v <= KS[j]) {
+    const t = (v - KS[j - 1]) / (KS[j] - KS[j - 1] || 1), e = t * t * (3 - 2 * t);
+    return KC[j - 1] + (KC[j] - KC[j - 1]) * e;
+  }
+  return KC[KC.length - 1];
+}
 const lc = lineCv.getContext('2d'), wc = walkCv.getContext('2d');
 const secOf = (k) => secs.find((q) => q.k === k);
 // scroll position at which the figure stands a little way into a section
 function scrollFor(k) {
-  const sc = secOf(k); const target = sc.x + W * (mob ? 0.3 : 0.45);
-  let lo = 0, hi = X.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; X[m] < target ? (lo = m + 1) : (hi = m); }
+  const sc = secOf(k); const target = sc.holdS ?? sc.x;
   const max = document.documentElement.scrollHeight - innerHeight;
-  return Math.max(0, Math.min(max, ((lo * SP - S0) / (L - S0)) * max));
+  return Math.max(0, Math.min(max, ((target - S0) / (L - S0)) * max));
 }
 
 // ---------------------------------------------------------------- live media
@@ -888,7 +1043,8 @@ function readPanels() { for (const p of panels) PANEL_MUTE[p.dataset.theme] = ge
 
 function drawLine(t) {
   lc.clearRect(0, 0, W, H);
-  const a = Math.max(0, Math.floor((cam - 80) / SP) - 400), b = Math.min(X.length - 1, Math.ceil((cam + W + 80) / SP) + 400);
+  // the seams climb, so array position says nothing about x: scan it all and skip what's off screen
+  const a = 0, b = X.length - 1;
   const wi = IDX(s);
   lc.save(); lc.translate(-cam, 0);
   // the path still to sew: a faint pencil guide, in each panel's own pencil
@@ -929,14 +1085,15 @@ function drawWalker(t, dt) {
   wc.clearRect(0, 0, W, H);
   const i = IDX(s);
   const a = pointAt(Math.max(0, i - 3), t), b = pointAt(Math.min(X.length - 1, i + 3), t), p = pointAt(i, t);
-  const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  // stays upright on the steep seam, leaning into the climb
+  const ang = Math.max(-0.45, Math.min(0.45, Math.atan2(b[1] - a[1], Math.abs(b[0] - a[0]))));
   // the needle wobbles against changes in speed, like a balancing pole
   const target = -Math.max(-0.4, Math.min(0.4, sv * 0.0004)) + Math.sin(t * 1.3) * 0.04;
   poleV += ((target - pole) * 40 - poleV * 5) * dt; pole += poleV * dt;
   const moving = Math.abs(sv) > 12;
   phase += Math.abs(sv) * dt * 0.045;
   stab = Math.max(0, stab - dt * 2.2);
-  const sc = mob ? 0.85 : 1.2;
+  const sc = mob ? 0.85 : H < 560 ? 0.8 : 1;
   const ca = Math.cos(ang), sa = Math.sin(ang);
   const toG = (lx, ly) => [p[0] - cam + ca * (sc * face * lx) - sa * (sc * ly), p[1] + sa * (sc * face * lx) + ca * (sc * ly)];
   const ink = CV.ink, thr = THREAD[secs[SEC[i]].k];
@@ -997,8 +1154,7 @@ function frame(now) {
   sv = (s - prev) / (dt || 1 / 60);
   if (Math.abs(sv) > 20) face = sv > 0 ? 1 : -1;
   const i = IDX(s);
-  let camT = Math.max(0, Math.min(TW - W, X[i] - W * 0.4));
-  if (mob) { const sc = secs.findLast((q) => q.x <= X[i] + 1) || secs[0]; camT = Math.min(TW - W, sc.x); }
+  let camT = camAt(s);
   const endB = Math.max(0, Math.min(1, (prog - 0.88) / 0.07));
   camT += (TW - W - camT) * endB * endB * (3 - 2 * endB);
   cam += (camT - cam) * Math.min(1, dt * (mob ? 7 : 6));
@@ -1013,7 +1169,7 @@ function frame(now) {
     // crossing a seam: the needle punches through and the thread jumps
     if (performance.now() > 1500) { stab = 1; plucks.push({ s: s + 40, a: 16, t }); }
   }
-  for (const sc of secs) if (sc.pics) sc.pics.classList.toggle('tacked', X[i] > sc.tackX - W * 0.04);
+  for (const sc of secs) if (sc.pics) sc.pics.classList.toggle('tacked', s >= sc.tackS);
   const cs = getComputedStyle(root);
   CV.ink = cs.getPropertyValue('--ink').trim(); CV.mute = cs.getPropertyValue('--mute').trim(); CV.bg = cs.getPropertyValue('--bg').trim(); CV.card = cs.getPropertyValue('--card').trim();
   drawLine(t); drawWalker(t, dt);
@@ -1035,7 +1191,8 @@ addEventListener('wreck:hit', (e) => {
   const { x, y } = e.detail;
   // pluck the thread if the shot lands near it
   let best = -1, bd = 1e9;
-  const a = Math.max(0, Math.floor((cam - 80) / SP) - 400), b = Math.min(X.length - 1, Math.ceil((cam + W + 80) / SP) + 400);
+  // the seams climb, so array position says nothing about x: scan it all and skip what's off screen
+  const a = 0, b = X.length - 1;
   for (let i = a; i <= b; i += 2) { const d = Math.hypot(X[i] - cam - x, Y[i] - y); if (d < bd) { bd = d; best = i; } }
   if (best >= 0 && bd < 90) plucks.push({ s: best * SP, a: 26 * (1 - bd / 120), t: performance.now() / 1000 });
 });
