@@ -324,7 +324,7 @@ h2{font-size:calc(var(--dscale) * clamp(38px,5vw,86px));line-height:1;padding-bo
 
 /* ---- top bar + progress ---- */
 .top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:16px 22px 16px 44px;font:500 13px/1 var(--body);pointer-events:none;color:var(--ink)}
-.top > *{pointer-events:auto}
+.top > *{pointer-events:auto;white-space:nowrap;flex-shrink:0}
 .top b{font:var(--dstyle) var(--dw) 20px/1 var(--display);letter-spacing:var(--dtrack)}
 .top .sp{flex:1}
 .top a{text-decoration:none;background:color-mix(in srgb,var(--bg) 82%,transparent);padding:6px 8px;border-radius:6px}
@@ -364,6 +364,11 @@ h2{font-size:calc(var(--dscale) * clamp(38px,5vw,86px));line-height:1;padding-bo
   .ball{display:none}
   .m-ai{padding:16px 16px 14px;rotate:-1deg}.m-ai b{font-size:22px}.m-ai > span{font-size:11.5px}
   .m-ai ol{margin-top:10px;gap:6px}.m-ai li{padding:7px 10px;font-size:13.5px;gap:8px}.m-ai li i{width:18px;height:18px}
+}
+@media (max-width:400px){
+  .top{padding:12px 10px 12px 24px;gap:6px;font-size:11.5px}
+  .top b{font-size:15px}
+  .top a{padding:5px 6px}
 }
 /* short, wide screens (a phone on its side, a small laptop window) */
 @media (min-width:760px) and (max-height:620px){
