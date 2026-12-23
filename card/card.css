@@ -61,5 +61,6 @@ nav a:hover,nav button:hover,#plate button:hover,#info button:hover{background:r
   @keyframes in{from{opacity:0;transform:translateY(20px)}}
 }
 @media (max-width:380px){#acts{gap:2px}#acts>*{padding:0 6px;font-size:14px}}
+@media (max-width:350px){#acts>*{padding:0 2px}#share{min-width:56px}}
 @media (max-height:520px){#plate span{display:none}}
 @media (prefers-reduced-motion:reduce){#info:not([hidden]){animation:none}*{transition:none!important}}
