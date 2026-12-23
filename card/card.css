@@ -22,7 +22,6 @@ nav a:hover,nav button:hover,#plate button:hover,#info button:hover{background:r
 #plate{bottom:calc(max(24px,env(safe-area-inset-bottom)) + 66px)}
 #finishes{position:fixed;left:var(--pad);bottom:max(24px,env(safe-area-inset-bottom));display:flex;gap:8px}
 #finishes button{width:38px;min-height:58px;padding:0;border-radius:5px;background-size:cover;box-shadow:0 2px 8px rgba(0,0,0,.45);transition:translate .2s}
-#finishes a{min-height:58px;border-radius:5px;background:rgba(33,6,4,.45);justify-content:center}#finishes a:hover{background:var(--ink)}
 #finishes button:hover{translate:0 -4px}#finishes [aria-pressed=true]{outline:3px solid var(--bone);outline-offset:3px}
 #hint{position:fixed;left:var(--pad);top:max(24px,env(safe-area-inset-top));max-width:210px;transition:opacity .6s}
 #wait{position:fixed;inset:0;display:grid;place-content:center;text-align:center;font-size:18px;pointer-events:none;transition:opacity .35s}#wait b{font:400 clamp(38px,7vw,84px)/1.1 Dela,sans-serif}#wait.gone{opacity:0}
@@ -56,7 +55,7 @@ nav a:hover,nav button:hover,#plate button:hover,#info button:hover{background:r
   .behind:not(.tapped) #plate span{visibility:hidden!important}
   #plate span{visibility:hidden}.learned #plate span{visibility:visible}
   #finishes{left:var(--pad);right:var(--pad);bottom:calc(max(24px,env(safe-area-inset-bottom)) + 60px);justify-content:space-between;gap:6px}
-  #finishes button{flex:1;width:auto;min-height:44px}#finishes a{flex:none;min-height:44px;padding:0 10px;font-size:15px}
+  #finishes button{flex:1;width:auto;min-height:44px}
   #info{left:var(--pad);right:var(--pad);width:auto;top:auto;bottom:max(24px,env(safe-area-inset-bottom));translate:none}
   #info h2{margin-bottom:8px}#itext{font-size:16px;margin-bottom:16px}#ifinish{margin-bottom:6px}
   @keyframes in{from{opacity:0;transform:translateY(20px)}}

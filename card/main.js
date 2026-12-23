@@ -35,7 +35,7 @@ $('share').onclick = async () => {
 start().catch(e => {
   console.error(e); root.className = 'nogl'; $('wait').remove(); $('plain').hidden = false;
   const li = (t, h) => { const l = document.createElement('li'), a = document.createElement('a'); a.href = h; a.textContent = t; l.append(a); $('plainlist').append(l); };
-  li('Home page', '/'); li('devanknassa@gmail.com', 'mailto:devanknassa@gmail.com'); li('Save contact', $('save').href);
+  li('devanknassa@gmail.com', 'mailto:devanknassa@gmail.com'); li('Save contact', $('save').href);
   STICKERS.forEach(s => li(s.name, s.link)); li('GitHub', 'https://github.com/DevankNassa'); li('LinkedIn', 'https://www.linkedin.com/in/devank-nassa');
 });
 
@@ -249,7 +249,7 @@ async function start() {
     try { history.replaceState(null, '', location.search + '#' + FINISHES[f].id + '-' + n); } catch {}
   };
   const change = (f, n) => { if (S.sweep !== null || S.intro < 9 || S.stage !== undefined) return; pu.uRaw.value = 0; setPlate(f, n); S.sweep = calm ? 1 : 0; pu.uSweep.value = S.sweep; };
-  const picks = FINISHES.map((f, i) => { const b = document.createElement('button'); b.style.backgroundImage = `url(img/${f.id}.png)`; b.title = f.name; b.setAttribute('aria-label', f.name + ' finish'); b.onclick = () => change(i, roll()); $('home').before(b); return b; });
+  const picks = FINISHES.map((f, i) => { const b = document.createElement('button'); b.style.backgroundImage = `url(img/${f.id}.png)`; b.title = f.name; b.setAttribute('aria-label', f.name + ' finish'); b.onclick = () => change(i, roll()); $('finishes').append(b); return b; });
   const first = parse() || [0, roll()];
   $('again').onclick = () => change(fin, roll());
   addEventListener('hashchange', () => { const h = parse(); if (h && (h[0] !== fin || h[1] !== no)) change(...h); });
