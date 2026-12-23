@@ -54,17 +54,6 @@ vec4 damascus(vec2 p,vec2 o){
 }
 #endif
 #if FINISH==3
-vec4 doppler(vec2 p,vec2 o,int phase){
-  vec2 w=warp(p*1.1,o,2.4); float n=fbm(p*.9+w*2.6+o), m=1.-abs(2.*fbm(p*1.3+w*1.9+o+3.)-1.);
-  float body=smoothstep(.36,.66,n), vein=pow(m,9.);
-  vec3 A=vec3(.62,.004,.02),B=vec3(1.,.10,.10),D=vec3(.03,.0,.006);
-  if(phase==1){ A=vec3(.006,.05,.72); B=vec3(.10,.48,1.); D=vec3(.0,.004,.05); }
-  if(phase==2){ A=vec3(.0,.36,.11); B=vec3(.30,1.,.35); D=vec3(.0,.025,.02); }
-  if(phase==3){ A=vec3(.16,.015,.30); B=vec3(.75,.16,.72); D=vec3(.006,.004,.012); }
-  return vec4(mix(D,A,body)+B*vein*(.25+.75*body)*.75,.14);
-}
-#endif
-#if FINISH==4
 vec4 marble(vec2 p,vec2 o){
   vec2 w=warp(p*.9,o,3.2); float n=fbm(p*.8+w*3.+o), t=clamp((n-.5)*3.1+.60+(hash(vec2(seed,4.))-.5)*.2,0.,1.);
   vec3 c=vec3(.008,.035,.42); c=mix(c,vec3(.03,.22,.85),smoothstep(.12,.36,t)); c=mix(c,vec3(.50,.006,.03),smoothstep(.40,.47,t));
@@ -72,7 +61,7 @@ vec4 marble(vec2 p,vec2 o){
   return vec4(c*(.85+.3*fbm(p*9.+w*4.)),.17);
 }
 #endif
-#if FINISH==5
+#if FINISH==4
 vec4 tiger(vec2 p,vec2 o){
   vec2 w=warp(p*1.2,o,1.); vec2 d=mat2(.86,.5,-.5,.86)*p; float row=d.y*7.+(w.x-.5)*3.2; float id=floor(row),f=fract(row);
   float x=d.x*2.2+hash(vec2(id,seed))*3.+(noise(vec2(d.x*7.,id))-.5)*.5; float len=.5+.5*sin(x*3.1416);
@@ -89,8 +78,6 @@ void main(){
   #elif FINISH==2
     c=damascus(p,o);
   #elif FINISH==3
-    c=doppler(p,o,int(param));
-  #elif FINISH==4
     c=marble(p,o);
   #else
     c=tiger(p,o);
@@ -124,7 +111,6 @@ export class Steel {
     [this.a, this.b] = [this.b, this.a]; this.draw(f, seed, this.b);
     if (f === 0) { const px = this.read(f, seed); let n = 0; for (let i = 3; i < px.length; i += 4) if (px[i] > 130) n++; return Math.round(n / (44 * 68) * 100) + '% blue'; }
     if (f === 1) return Math.round(80 + param(f, seed) * 20) + '% fade';
-    if (f === 3) return PHASES[param(f, seed)];
     return '';
   }
   swatch(f, seed) {
@@ -132,15 +118,13 @@ export class Steel {
     const x = c.getContext('2d', { willReadFrequently: true }), im = x.createImageData(44, 68); for (let i = 0; i < px.length; i++) im.data[i] = i % 4 === 3 ? 255 : px[i]; x.putImageData(im, 0, 0); return c.toDataURL();
   }
 }
-const PHASES = ['Ruby', 'Sapphire', 'Emerald', 'Black pearl'];
-const param = (f, seed) => f === 1 ? (seed * 7919 % 101) / 100 : f === 3 ? seed * 31 % 4 : 0;
+const param = (f, seed) => f === 1 ? (seed * 7919 % 101) / 100 : 0;
 // backdrop colours are linear light: bright pool, then the far corners
 export const FINISHES = [
   // the swatches in img/ are drawn from these seeds (open the page with ?hand and call cardDev.swatches())
   { id: 'heat', name: 'Heat', seed: 387, wall: [[.42, .026, .010], [.030, .0022, .0016]] },
   { id: 'fade', name: 'Fade', seed: 51, wall: [[.012, .135, .125], [.0012, .012, .013]] },
   { id: 'damascus', name: 'Damascus', seed: 7, wall: [[.36, .085, .008], [.026, .005, .001]] },
-  { id: 'doppler', name: 'Doppler', seed: 4, wall: [[.17, .145, .125], [.011, .009, .008]] },
   { id: 'marble', name: 'Marble', seed: 12, wall: [[.016, .13, .05], [.0015, .011, .005]] },
   { id: 'tiger', name: 'Tiger', seed: 21, wall: [[.018, .045, .24], [.002, .004, .024]] },
 ];
