@@ -125,19 +125,25 @@
 
         .warns ul {
             margin-top: 18px;
-            padding: 0;
-            list-style: none;
-            font-size: clamp(1.875rem, 5.2vw, 4rem);
+            padding: 0 0 0 0.85em;
+            list-style: disc;
+            font-size: clamp(1.75rem, 5.2vw, 4rem);
             font-weight: 700;
             line-height: 1.12;
             letter-spacing: -0.035em;
         }
 
         .warns li { text-wrap: balance; }
+        .warns li::marker { color: var(--red); }
         .warns li + li { margin-top: 0.28em; }
 
         .facts { display: grid; gap: 32px; padding-top: 64px; }
         .facts p { margin-top: 8px; max-width: 34em; }
+
+        .facts ol { margin: 8px 0 0; padding-left: 1.4em; max-width: 34em; }
+        .facts li { padding-left: 0.2em; }
+        .facts li + li { margin-top: 4px; }
+        .facts li::marker { font-weight: 700; }
 
         .end { padding-top: 24px; padding-bottom: 64px; }
 
@@ -202,15 +208,23 @@
     <section class="wrap facts" aria-label="Good to know">
         <div>
             <h2>Who it’s for</h2>
-            <p>First, people who teach or make tutorials alone in OBS, with nobody else watching the levels. After that, video podcasters.</p>
+            <ol>
+                <li>First, people who teach or make tutorials alone in OBS, with nobody else watching the levels.</li>
+                <li>After that, video podcasters.</li>
+            </ol>
         </div>
         <div>
             <h2>Will it work with my software?</h2>
             <p>I’d start with OBS. The goal is to cover most recording software, but I haven’t proven that yet. The form asks what you use, so I know what to try next.</p>
         </div>
         <div>
-            <h2>What joining means</h2>
-            <p>You fill in a short Google form: your email and a few questions about how you record. I’ll only email you about TakeHound, and I’ll delete your details if you ask.</p>
+            <h2>How joining works</h2>
+            <ol>
+                <li>You fill in a short Google form: your email and a few questions about how you record.</li>
+                <li>I read the answers and decide whether to build it.</li>
+                <li>If there’s a beta, I email you how to try it.</li>
+            </ol>
+            <p>I’ll only email you about TakeHound, and I’ll delete your details if you ask.</p>
         </div>
         <div>
             <h2>Who’s asking</h2>
