@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Sticker sheet</title>
+<!-- Makes home/stickers/*.webp from the visiting card's artwork, plus the AI class one, which isn't on the card.
+     Serve the repo, open this page, and save each picture under its own name. -->
+<link rel="stylesheet" href="../../card/card.css">
+<style>html,body{overflow:auto!important;height:auto!important;background:#b4d2f0!important}img{width:240px;margin:12px}</style>
+<div id="out"></div>
+<script type="module">
+await Promise.all(['Caprasimo', 'Marker', 'Dela'].map((f) => document.fonts.load(`400 100px ${f}`)));
+// the drawing tools in art.js are private to it, so borrow them from its source
+const src = await (await fetch('../../card/art.js')).text();
+const { makeArt, dieCut, circle, box, TAU } = await import(URL.createObjectURL(new Blob([src + '\nexport { dieCut, circle, box, TAU };'], { type: 'text/javascript' })));
+
+/* ---- AI class: a blackboard with a bright idea on it ---- */
+function aiclass(p) {
+  const K = '#0f1550', B = '#1a2493', P = '#e0317c', Y = '#ffd92e';
+  // legs, then the board
+  p.line('M300 660 L220 880 M700 660 L780 880', K, 64).line('M300 660 L220 880 M700 660 L780 880', '#c98a4b', 34);
+  p.fill(box(90, 90, 820, 620, 60), K).fill(box(112, 112, 776, 576, 42), '#e0a25c').fill(box(158, 158, 684, 484, 22), K).fill(box(170, 170, 660, 460, 14), B);
+  p.clip(box(170, 170, 660, 460, 14), () => p.fill('M170 170 L520 170 L300 630 L170 630 Z', '#2733b4'));
+  p.text('AI', 420, 530, '400 330px Dela', '#fff', { stroke: K, w: 34 });
+  const star = (x, y, r, c) => { const d = `M${x} ${y - r} Q${x + r * .16} ${y - r * .16} ${x + r} ${y} Q${x + r * .16} ${y + r * .16} ${x} ${y + r} Q${x - r * .16} ${y + r * .16} ${x - r} ${y} Q${x - r * .16} ${y - r * .16} ${x} ${y - r} Z`; p.line(d, K, 34).fill(d, c); };
+  star(790, 220, 190, Y); star(700, 470, 84, '#ff8fc0');
+  p.at(500, 800, -.05, 1, () => {
+    p.text('Class', 0, 70, '400 250px Caprasimo', K, { stroke: K, w: 76 });
+    p.text('Class', 0, 70, '400 250px Caprasimo', P, { stroke: P, w: 44 });
+    p.text('Class', 0, 70, '400 250px Caprasimo', '#fff');
+  });
+}
+const a = makeArt();
+const all = { 'instant-playlist': a.playlist, saanjh: a.saanjh, kosh: a.kosh, chemistry: a.saltdle, lottery: { color: a.lottery.color2 }, 'ai-class': dieCut(aiclass, 24) };
+window.made = {};
+for (const [k, v] of Object.entries(all)) {
+  const c = document.createElement('canvas'); c.width = c.height = 240; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(v.color, 0, 0, 240, 240);
+  const i = new Image(); i.alt = k; i.src = made[k] = c.toDataURL('image/webp', .9); document.querySelector('#out').append(i);
+}
+window.done = true;
+</script>
