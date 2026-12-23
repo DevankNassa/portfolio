@@ -30,7 +30,7 @@ async function start() {
   root.classList.add('intro');
   const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: false, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = .92;
-  await Promise.all(['400 40px Dela', '400 40px Marker', '400 40px Caprasimo', '400 40px Sedgwick', '400 40px Figtree', '600 40px Figtree'].map(f => document.fonts.load(f)));
+  await Promise.all(['400 40px Dela', '400 40px Marker', '400 40px Caprasimo', '400 40px Knewave', '400 40px Figtree', '600 40px Figtree'].map(f => document.fonts.load(f).catch(() => {})));
 
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, .1, 100);
   const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -91,7 +91,7 @@ async function start() {
   const round = (w, h, r) => { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5); return s; };
   const slab = (w, h, d, r, b, seg = 4) => { const g = new THREE.ExtrudeGeometry(round(w - 2 * b, h - 2 * b, Math.max(.001, r - b)), { depth: d - 2 * b, bevelSize: b, bevelThickness: b, bevelSegments: seg, curveSegments: 14 }); g.translate(0, 0, -(d - 2 * b) / 2); return g; };
   const plateMat = plateMaterial(steel, frontTex, backTex, W, H);
-  card.add(new THREE.Mesh(slab(W, H, D, .32, .045), plateMat));
+  const plate = new THREE.Mesh(slab(W, H, D, .32, .045), plateMat); card.add(plate);
 
   /* ---- my name, in white enamel letters with metal sides ---- */
   const enamel = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .32, clearcoat: 1, clearcoatRoughness: .05 });
@@ -141,16 +141,31 @@ async function start() {
   const tally = { n: null, isNew: false, t: 0, flash: 0 };
   countVisit().then(v => { if (v) { tally.n = v.total; tally.isNew = v.isNew; $('visitors').textContent = v.total + ' people have opened this card.'; } });
 
-  /* ---- the sprayed line on the back: it writes itself the first time the card is turned over ---- */
-  const say = clamp(parseInt(new URLSearchParams(location.search).get('say')) || 1, 1, LINES.length) - 1, line = LINES[say];
-  const paint = new THREE.MeshStandardMaterial({ map: tex(spray(line, line.join(' '))), transparent: true, roughness: .62, polygonOffset: true, polygonOffsetFactor: -1 });
-  paint.map.colorSpace = THREE.SRGBColorSpace; dimmable.push([paint, paint.color.clone()]);
-  const wet = { value: calm ? 1.2 : 0 };
-  paint.onBeforeCompile = s => { s.uniforms.wet = wet; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float wet;')
+  /* ---- the back is a wall: every flip or tap wipes the old line off and sprays the next one ---- */
+  const wall = { i: clamp(parseInt(new URLSearchParams(location.search).get('say')) || 1, 1, LINES.length) - 1, next: null, sprayed: calm ? 1.2 : 0, wiped: 0, seen: false, tex: [] };
+  const lineTex = i => { if (!wall.tex[i]) { const t = tex(spray(LINES[i], i)); t.colorSpace = THREE.SRGBColorSpace; wall.tex[i] = t; } return wall.tex[i]; };
+  const paint = new THREE.MeshStandardMaterial({ map: lineTex(wall.i), transparent: true, roughness: .62, polygonOffset: true, polygonOffsetFactor: -1 }); dimmable.push([paint, paint.color.clone()]);
+  const pw = { wet: { value: wall.sprayed }, wipe: { value: 0 }, rows: { value: LINES[wall.i].length } };
+  paint.onBeforeCompile = s => { Object.assign(s.uniforms, pw); s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+      uniform float wet,wipe,rows; float ph(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
+      float pn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(ph(i),ph(i+vec2(1,0)),f.x),mix(ph(i+vec2(0,1)),ph(i+vec2(1,1)),f.x),f.y); }`)
     .replace('#include <map_fragment>', `#include <map_fragment>
-      float rowN=clamp((1.-vMapUv.y-${SPRAY.top.toFixed(4)})/${(1 - SPRAY.top - SPRAY.bot).toFixed(4)},0.,.9999)*${line.length}.; float when=(floor(rowN)+vMapUv.x)/${line.length}.; diffuseColor.a*=smoothstep(0.,.03,wet*1.03-when);`); };
+      float rowN=clamp((1.-vMapUv.y-${SPRAY.top.toFixed(4)})/${(1 - SPRAY.top - SPRAY.bot).toFixed(4)},0.,.9999)*rows; float when=(floor(rowN)+vMapUv.x)/rows;
+      diffuseColor.a*=smoothstep(0.,.03,wet*1.03-when);
+      // a rag dragged across: streaky, left to right
+      if(wipe>0.){ float rag=vMapUv.x+(pn(vMapUv*vec2(3.,46.))-.5)*.34+(pn(vMapUv*vec2(9.,9.))-.5)*.12; diffuseColor.a*=smoothstep(-.03,.05,rag-(wipe*1.5-.25)); }`); };
   { const p = new THREE.Mesh(new THREE.PlaneGeometry(SPRAY.w, SPRAY.h), paint); p.position.set(0, H / 2 - .24 - SPRAY.h / 2, -FACE - .006); p.rotation.y = Math.PI; card.add(p); }
-  $('line').textContent = 'On the back: ' + line.join(' ');
+  const tellLine = () => { $('line').textContent = LINES[wall.i].join(' '); };
+  const swapLine = () => { wall.i = wall.next; wall.next = null; wall.wiped = 0; wall.sprayed = calm ? 1.2 : 0; paint.map = lineTex(wall.i); pw.rows.value = LINES[wall.i].length; tellLine(); };
+  const nextLine = () => { if (wall.next !== null) return; wall.next = (wall.i + 1) % LINES.length; lineTex(wall.next); };
+  const stepWall = (dt, facingBack, turnedAway) => {
+    if (facingBack) wall.seen = true;
+    if (wall.next !== null) { wall.wiped = calm || turnedAway ? 1 : Math.min(1, wall.wiped + dt / .5); if (wall.wiped >= 1) swapLine(); } // out of sight, just swap it
+    else if (facingBack) wall.sprayed = Math.min(1.2, wall.sprayed + dt / 1.7);
+    else if (turnedAway && wall.seen) { wall.seen = false; nextLine(); }
+    pw.wet.value = wall.sprayed; pw.wipe.value = wall.wiped;
+  };
+  tellLine();
 
   /* ---- stickers ---- */
   const art = makeArt();
@@ -202,7 +217,7 @@ async function start() {
   /* ---- layout ---- */
   let small = false, camZ = 20, lift = 0;
   const size = () => {
-    const w = innerWidth, h = innerHeight, r = w / h; small = w <= 760;
+    const w = innerWidth, h = innerHeight, r = w / h; small = matchMedia('(max-width:760px),(max-aspect-ratio:6/5)').matches;
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h);
     const top = small ? 76 : 34, bot = small ? 136 : 34, usable = (h - top - bot) / h, t = Math.tan(cam.fov * Math.PI / 360) * 2;
     camZ = Math.max((H + .25) / (t * usable), (W + .5) / (t * r)); lift = ((bot - top) / 2 / h) * t * camZ;
@@ -239,7 +254,9 @@ async function start() {
   function stick() { const o = S.open; if (!o || o.anim) return; o.anim = { t: 0, dir: -1 }; $('info').hidden = true; root.classList.remove('peeled'); S.open = null; }
   $('iback').onclick = stick; addEventListener('keydown', e => { if (e.key === 'Escape') stick(); else if (!S.open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') ) turn(e.key === 'ArrowLeft' ? -1 : 1); });
   const turn = d => { if (S.intro < 9) return; S.ty = (Math.round(S.ty / Math.PI) + d) * Math.PI; };
-  $('flip').onclick = () => turn(1);
+  $('flip').onclick = () => turn(1); $('more').onclick = nextLine;
+  // paint the other lines ahead of time, in quiet moments, so a tap never stutters
+  const ahead = i => { if (i < LINES.length) (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => { renderer.initTexture(lineTex(i)); ahead(i + 1); }); }; setTimeout(() => ahead(0), 5500);
 
   /* ---- hands ---- */
   const cv = $('gl'), ray = new THREE.Raycaster(), m2 = new THREE.Vector2();
@@ -248,11 +265,12 @@ async function start() {
     if (Math.cos(S.ry) < .2) return null;
     return ray.intersectObjects(stickers.filter(o => !o.anim && !o.out).map(o => o.mesh)).map(h => [stickers.find(o => o.mesh === h.object), h.uv]).find(([o, uv]) => o.solid(uv))?.[0] || null;
   };
+  const onBack = e => { if (Math.cos(S.ry) > -.6 || S.intro < 9 || S.stage !== undefined) return false; m2.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(m2, cam); return ray.intersectObject(plate).length > 0; };
   let moved = 0, last = 0;
   cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); S.drag = true; moved = 0; S.sx = e.clientX; S.sy = e.clientY; last = performance.now(); cv.classList.add('grab'); };
   cv.onpointermove = e => {
     S.px = e.clientX / innerWidth * 2 - 1; S.py = e.clientY / innerHeight * 2 - 1;
-    if (!S.drag) { if (e.pointerType === 'mouse') { const h = S.open ? null : pick(e); stickers.forEach(o => o.want = o === h); cv.classList.toggle('hit', !!h); } return; }
+    if (!S.drag) { if (e.pointerType === 'mouse') { const h = S.open ? null : pick(e); stickers.forEach(o => o.want = o === h); cv.classList.toggle('hit', !!h || (!S.open && onBack(e))); } return; }
     const dx = e.clientX - S.sx, dy = e.clientY - S.sy, n = performance.now(), dt = Math.max(8, n - last) / 1000; S.sx = e.clientX; S.sy = e.clientY; last = n; moved += Math.abs(dx) + Math.abs(dy);
     const k = small ? .0095 : .0075;
     if (S.open) { S.oy += dx * k; S.ox += dy * k; S.ovy = dx * k / dt; S.ovx = dy * k / dt; }
@@ -261,7 +279,7 @@ async function start() {
   const up = e => {
     if (!S.drag) return; S.drag = false; cv.classList.remove('grab');
     if (performance.now() - last > 90) S.vx = S.vy = 0;
-    if (moved < 7 && e.type === 'pointerup') { if (S.open) { if (moved < 3) stick(); } else { const h = pick(e); if (h) return peelOff(h); } }
+    if (moved < 7 && e.type === 'pointerup') { if (S.open) { if (moved < 3) stick(); } else { const h = pick(e); if (h) return peelOff(h); if (onBack(e)) { nextLine(); root.classList.add('tapped'); } } }
     if (!S.open) { S.ty = Math.round((S.ry + clamp(S.vy, -14, 14) * .22) / Math.PI) * Math.PI; S.vy = clamp(S.vy, -16, 16); }
     if (e.pointerType !== 'mouse') S.px = S.py = 0;
   };
@@ -301,7 +319,7 @@ async function start() {
       if (!S.drag || S.open) { [S.ry, S.vy] = spring(S.ry, S.vy, S.ty, 46, 8.5, dt); [S.rx, S.vx] = spring(S.rx, S.vx, 0, 60, 8, dt); }
       [S.z, S.vz] = spring(S.z, S.vz, 0, 160, 13, dt);
       const f = Math.round(S.ry / Math.PI); S.face = f;
-      if (S.stage === undefined && Math.cos(S.ry) < -.8) wet.value = Math.min(1.2, wet.value + dt / 1.9);
+      if (S.stage === undefined) { const c = Math.cos(S.ry); stepWall(dt, c < -.8, c > .3); root.classList.toggle('behind', c < -.3); }
     }
     const focus = S.open ? 1 : 0; S.focus = mix(S.focus, focus, 1 - Math.exp(-dt * 6));
     // hover and idle sway keep light moving over the foil
@@ -356,7 +374,7 @@ async function start() {
   await renderer.compileAsync(scene, cam).catch(() => {}); composer.render();
   cv.classList.add('on'); $('wait').classList.add('gone');
   // ?hand: step the animation by hand, for screenshots
-  if (new URLSearchParams(location.search).has('hand')) { window.cardDev = { swatches: () => FINISHES.map((f, i) => [f.id, steel.swatch(i, f.seed)]), S, change, tally, stickers, peelOff, stick, turn, step: n => { for (let i = 0; i < n * 60; i++) step(1 / 60); composer.render(); } }; return; }
+  if (new URLSearchParams(location.search).has('hand')) { window.cardDev = { wall, nextLine, swatches: () => FINISHES.map((f, i) => [f.id, steel.swatch(i, f.seed)]), S, change, tally, stickers, peelOff, stick, turn, step: n => { for (let i = 0; i < n * 60; i++) step(1 / 60); composer.render(); } }; return; }
   let then = performance.now();
   renderer.setAnimationLoop(now => { const dt = Math.min(.05, (now - then) / 1000); then = now; for (let n = Math.ceil(dt / .017) || 1, i = 0; i < n; i++) step(dt / n); composer.render(); });
 }
