@@ -163,9 +163,9 @@ export function plateMaterial(steel, front, back, W, H) {
       vec2 puv=vO.xy/uHalf*.5+.5; float side=sign(vON.z); float flat_=smoothstep(.9,.99,abs(vON.z));
       vec2 suv=side>0.?puv:vec2(1.-puv.x,1.-puv.y);
       vec4 oldC=texture2D(uOld,suv), newC=texture2D(uNew,suv);
-      oldC=mix(oldC,vec4(.56,.55,.53,1.)*(.9+.16*nn(vO.xy*vec2(140.,4.))),uRaw);
+      oldC=mix(oldC,vec4(vec3(.56,.55,.53)*(.9+.16*nn(vO.xy*vec2(140.,4.))),.24),uRaw);
       float edge=uSweep*(2.*uHalf.y+3.)-uHalf.y-1.5, wob=(nn(vO.xy*1.6)-.5)*1.1+(nn(vO.xy*5.)-.5)*.3, sd=vO.y+wob-edge;
-      vec3 metal=mix(newC.rgb,oldC.rgb,smoothstep(-.1,.1,sd));
+      vec3 metal=mix(newC.rgb,oldC.rgb,smoothstep(-.1,.1,sd)); float plateRough=mix(newC.a,oldC.a,smoothstep(-.1,.1,sd));
       float glow=exp(-abs(sd)*(sd>0.?5.:1.7))*step(uSweep,.999)*step(.001,uSweep);
       // worn, bright metal along the bevel
       vec2 q=abs(vO.xy)-(uHalf-.32); float ed=length(max(q,0.))+min(max(q.x,q.y),0.)-.32;
@@ -174,9 +174,9 @@ export function plateMaterial(steel, front, back, W, H) {
       float scr=smoothstep(.972,.985,nn(vec2(dot(vO.xy,vec2(.83,.55))*70.,dot(vO.xy,vec2(-.55,.83))*1.3)))*.35;
       metal=mix(metal,vec3(.80,.77,.71),clamp(wear*.9+scr,0.,1.));
       vec4 ct=cut(puv,side,-.4)*flat_;
-      metal*=1.-.62*ct.r*(1.-ct.g); metal=mix(metal,vec3(.93,.91,.86),ct.g); metal=mix(metal,vec3(.012),ct.b);
+      metal*=1.-.8*ct.r*(1.-ct.g); metal=mix(metal,vec3(.93,.91,.86),ct.g); metal=mix(metal,vec3(.012),ct.b);
       float paint=max(ct.g,ct.b); diffuseColor.rgb=metal;`)
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(.21+.05*nn(vO.xy*vec2(3.,2.))+.10*wear,.5,paint);')
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(plateRough-.03+.05*nn(vO.xy*vec2(3.,2.))+.10*wear,.5,paint);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=1.-paint;')
       .replace('#include <normal_fragment_maps>', `
       { vec2 e=vec2(1./1100.,0.),f=vec2(0.,1./1700.);

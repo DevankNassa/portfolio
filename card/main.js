@@ -5,7 +5,8 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GLYPHS } from './glyphs.js';
 import { makeArt } from './art.js';
-import { Steel } from './steel.js';
+import { Steel, FINISHES } from './steel.js';
+import { countVisit } from './counter.js';
 import { stickerMaterial, plateMaterial } from './materials.js';
 import { STICKERS, QR, VCARD } from './data.js';
 
@@ -49,12 +50,12 @@ async function start() {
 
   /* ---- red paper sweep with the card's soft shadow on it ---- */
   const back = new THREE.Mesh(new THREE.PlaneGeometry(90, 60), new THREE.ShaderMaterial({
-    uniforms: { sp: { value: new THREE.Vector2() }, ss: { value: new THREE.Vector2(1, 1) }, sa: { value: 0 }, dim: { value: 1 } },
+    uniforms: { sp: { value: new THREE.Vector2() }, ss: { value: new THREE.Vector2(1, 1) }, sa: { value: 0 }, dim: { value: 1 }, hi: { value: new THREE.Vector3(...FINISHES[0].wall[0]) }, lo: { value: new THREE.Vector3(...FINISHES[0].wall[1]) } },
     vertexShader: 'varying vec2 p; void main(){ p=position.xy; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `varying vec2 p; uniform vec2 sp,ss; uniform float sa,dim;
+    fragmentShader: `varying vec2 p; uniform vec2 sp,ss; uniform float sa,dim; uniform vec3 hi,lo;
       float h(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
       void main(){ float l=exp(-dot((p-vec2(-1.5,2.5))*vec2(.075,.085),(p-vec2(-1.5,2.5))*vec2(.075,.085)));
-        vec3 c=mix(vec3(.030,.0022,.0016),vec3(.42,.026,.010),l);
+        vec3 c=mix(lo,hi,l);
         vec2 q=abs(p-sp)-ss; float d=length(max(q,0.))+min(max(q.x,q.y),0.);
         c*=1.-sa*(.82*smoothstep(2.6,-1.6,d)); c*=dim; c+=(h(gl_FragCoord.xy)-.5)*.004; gl_FragColor=vec4(c,1.); }` }));
   back.position.z = -4.5; scene.add(back);
@@ -67,12 +68,14 @@ async function start() {
   const tex = c => { const t = new THREE.CanvasTexture(c); t.anisotropy = maxAniso; return t; };
   const frontTex = tex(fx.canvas), backTex = tex(bx.canvas);
   const CUT = '#ff0000', PAINT = '#ffff00', BLACK = '#0000ff';
-  const write = (x, s, px, py, size, font, color, align = 'left') => { x.font = `${font.w} ${size}px ${font.f}`; x.textAlign = align; x.fillStyle = color; x.fillText(s, px, py); };
+  const write = (x, s, px, py, size, font, color, align = 'left') => { x.font = `${font.w} ${size}px ${font.f}`; x.textAlign = align;
+    x.lineJoin = 'round'; x.lineWidth = size * .42; x.strokeStyle = CUT; x.strokeText(s, px, py); // a dark groove keeps small text readable on busy finishes
+    x.fillStyle = color; x.fillText(s, px, py); };
   const DELA = { w: 400, f: 'Dela' }, FIG = { w: 600, f: 'Figtree' };
   const clearFace = x => { x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.strokeStyle = CUT; x.lineWidth = .022; x.beginPath(); x.roundRect(.2, .2, W - .4, H - .4, .2); x.stroke(); };
   const drawFaces = no => {
     clearFace(fx);
-    write(fx, 'Product engineer', .42, 7.77, .3, DELA, PAINT); write(fx, 'Delhi, India', .42, 8.08, .23, FIG, PAINT);
+    write(fx, 'Product engineer', .42, 7.77, .272, DELA, PAINT); write(fx, 'Delhi, India', .42, 8.08, .23, FIG, PAINT);
     frontTex.needsUpdate = true;
     clearFace(bx);
     write(bx, 'Devank Nassa', .5, 1.0, .5, DELA, PAINT); write(bx, 'Product engineer, Delhi', .5, 1.36, .25, FIG, PAINT);
@@ -113,25 +116,30 @@ async function start() {
     if (right > W / 2 - .2) console.warn('name too wide', right);
   }
 
-  /* ---- counter: how many times you have turned this card over ---- */
-  const seg = document.createElement('canvas'); seg.width = 320; seg.height = 128; const segTex = tex(seg); segTex.colorSpace = THREE.SRGBColorSpace;
-  let flips = 0;
-  const drawCount = () => {
-    const x = seg.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#0a0302'; x.fillRect(0, 0, 320, 128);
+  /* ---- counter: how many people have opened this card ---- */
+  const seg = document.createElement('canvas'); seg.width = 480; seg.height = 176; const segTex = tex(seg); segTex.colorSpace = THREE.SRGBColorSpace;
+  let shown;
+  const drawCount = n => { // null shows dashes: still asking, or no answer
+    if (n === shown) return; shown = n;
+    const x = seg.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#0a0302'; x.fillRect(0, 0, 480, 176);
     const S = [[14, 0, 40, 11], [54, 8, 11, 42], [54, 60, 11, 42], [14, 99, 40, 11], [3, 60, 11, 42], [3, 8, 11, 42], [14, 50, 40, 11]], on = ['012345', '12', '01346', '01236', '1256', '02356', '023456', '012', '0123456', '012356'];
-    String(flips % 10000).padStart(4, '0').split('').forEach((n, i) => S.forEach((r, k) => { x.fillStyle = on[n].includes(k) ? '#ff7a18' : '#260b04'; x.beginPath(); x.roundRect(14 + i * 76 + r[0], 9 + r[1], r[2], r[3], 5); x.fill(); }));
+    (n === null ? '------' : String(n % 1e6).padStart(6, '0')).split('').forEach((d, i) => S.forEach((r, k) => { x.fillStyle = (d === '-' ? '6' : on[d]).includes(k) ? '#ff7a18' : '#260b04'; x.beginPath(); x.roundRect(14 + i * 76 + r[0], 10 + r[1], r[2], r[3], 5); x.fill(); }));
+    x.fillStyle = '#ff9a4d'; x.font = '600 38px Figtree'; x.textAlign = 'center'; x.fillText('Visitors', 240, 162);
     segTex.needsUpdate = true;
   };
-  drawCount();
-  const lcd = new THREE.MeshBasicMaterial({ map: segTex }); lcd.color.setScalar(1.7); dimmable.push([lcd, lcd.color.clone()]);
+  drawCount(null);
+  const lcd = new THREE.MeshBasicMaterial({ map: segTex }); lcd.color.setScalar(1.7); const lcdGlow = [lcd, lcd.color.clone()]; dimmable.push(lcdGlow);
   {
-    const g = new THREE.Group(); g.position.set(1.62, -3.6, FACE + .05);
+    const g = new THREE.Group(); g.position.set(1.52, -3.58, FACE + .05);
     const shell = new THREE.MeshPhysicalMaterial({ color: 0x1c1a1a, roughness: .5, metalness: .2 }); dimmable.push([shell, shell.color.clone()]);
-    g.add(new THREE.Mesh(slab(1.5, .7, .16, .1, .03), shell));
-    const s = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .44), lcd); s.position.z = .082; g.add(s);
-    for (const x of [-.65, .65]) { const b = new THREE.Mesh(new THREE.SphereGeometry(.045, 16, 10), brass); b.scale.z = .5; b.position.set(x, 0, .08); g.add(b); }
+    g.add(new THREE.Mesh(slab(1.86, .8, .16, .1, .03), shell));
+    const s = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .55), lcd); s.position.z = .082; g.add(s);
+    for (const x of [-.84, .84]) { const b = new THREE.Mesh(new THREE.SphereGeometry(.045, 16, 10), brass); b.scale.z = .5; b.position.set(x, 0, .08); g.add(b); }
     card.add(g);
   }
+  // it waits one short of the total, then ticks over for you once the last sticker is on
+  const tally = { n: null, isNew: false, t: 0, flash: 0 };
+  countVisit().then(v => { if (v) { tally.n = v.total; tally.isNew = v.isNew; $('visitors').textContent = v.total + ' people have opened this card.'; } });
 
   /* ---- stickers ---- */
   const art = makeArt();
@@ -185,7 +193,7 @@ async function start() {
   const size = () => {
     const w = innerWidth, h = innerHeight, r = w / h; small = w <= 760;
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h);
-    const top = small ? 76 : 34, bot = small ? 128 : 34, usable = (h - top - bot) / h, t = Math.tan(cam.fov * Math.PI / 360) * 2;
+    const top = small ? 76 : 34, bot = small ? 136 : 34, usable = (h - top - bot) / h, t = Math.tan(cam.fov * Math.PI / 360) * 2;
     camZ = Math.max((H + .25) / (t * usable), (W + .5) / (t * r)); lift = ((bot - top) / 2 / h) * t * camZ;
     cam.aspect = r; cam.position.set(0, 0, camZ); cam.updateProjectionMatrix(); spark.material.uniforms.px.value = h * renderer.getPixelRatio() * .16;
   };
@@ -193,12 +201,19 @@ async function start() {
 
   /* ---- state ---- */
   const S = { rx: 0, ry: 0, vx: 0, vy: 0, tx: 0, ty: 0, z: 0, vz: 0, drag: false, px: 0, py: 0, sx: 0, sy: 0, face: 0, open: null, focus: 0, ox: 0, oy: 0, ovx: 0, ovy: 0, intro: calm ? 9 : 0, sweep: null };
-  let no = 0;
-  const label = (n, blue) => { $('no').textContent = 'Pattern ' + n; $('blue').textContent = blue + '% blue, one of 99,999 plates'; };
-  const setPattern = n => { no = n; const blue = steel.next(n); plateMat.userData.u.uOld.value = steel.a.texture; plateMat.userData.u.uNew.value = steel.b.texture; label(n, blue); drawFaces(n); try { history.replaceState(null, '', location.search + '#' + n); } catch {} };
-  const asked = parseInt(location.hash.slice(1)); let first = asked >= 1 && asked <= 99999 ? asked : 1 + Math.floor(Math.random() * 99999);
-  $('temper').onclick = () => { if (S.sweep !== null) return; plateMat.userData.u.uRaw.value = 0; setPattern(1 + Math.floor(Math.random() * 99999)); S.sweep = calm ? 1 : 0; };
-  addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1)); if (n && n !== no) { plateMat.userData.u.uRaw.value = 0; setPattern(n); S.sweep = 0; } });
+  let no = 0, fin = 0; const pu = plateMat.userData.u, roll = () => 1 + Math.floor(Math.random() * 99999);
+  const parse = () => { const m = /^#(?:([a-z]+)-)?(\d{1,5})$/.exec(location.hash); if (!m || !+m[2]) return null; const f = m[1] ? FINISHES.findIndex(x => x.id === m[1]) : 0; return f < 0 ? null : [f, +m[2]]; };
+  const setPlate = (f, n) => {
+    fin = f; no = n; const note = steel.next(f, n); pu.uOld.value = steel.a.texture; pu.uNew.value = steel.b.texture; drawFaces(n);
+    $('no').textContent = FINISHES[f].name + ' ' + n; $('note').textContent = (note ? note + ', one' : 'One') + ' of 99,999 plates';
+    picks.forEach((b, i) => b.setAttribute('aria-pressed', i === f));
+    try { history.replaceState(null, '', location.search + '#' + FINISHES[f].id + '-' + n); } catch {}
+  };
+  const change = (f, n) => { if (S.sweep !== null || S.intro < 9 || S.stage !== undefined) return; pu.uRaw.value = 0; setPlate(f, n); S.sweep = calm ? 1 : 0; pu.uSweep.value = S.sweep; };
+  const picks = FINISHES.map((f, i) => { const b = document.createElement('button'); b.style.backgroundImage = `url(img/${f.id}.png)`; b.title = f.name; b.setAttribute('aria-label', f.name + ' finish'); b.onclick = () => change(i, roll()); $('finishes').append(b); return b; });
+  const first = parse() || [0, roll()];
+  $('again').onclick = () => change(fin, roll());
+  addEventListener('hashchange', () => { const h = parse(); if (h && (h[0] !== fin || h[1] !== no)) change(...h); });
 
   const hitCard = (x, y, k) => { S.vx += -y * k * .22; S.vy += x * k * .3; S.vz -= k * 1.5; };
   const land = o => { hitCard(o.d.x, o.d.y, 1.9); burst(o); };
@@ -262,11 +277,19 @@ async function start() {
       stickers.forEach((o, i) => { if (!o.on && !o.drop && S.stage > LAND + i * GAP - .26) o.drop = 1e-6; });
       if (S.stage > LAND + 5 * GAP + .3) { delete S.stage; plateMat.userData.u.uRaw.value = 0; root.classList.remove('intro'); }
     }
+    if (tally.n !== null && !root.classList.contains('intro')) {
+      tally.t += dt; const base = tally.n - (tally.isNew ? 1 : 0), a = calm ? 1 : outCubic(tally.t / .9);
+      const now = tally.isNew && tally.t < 1.35 && !calm ? Math.round(base * a) : a < 1 ? Math.round(base * a) : tally.n;
+      if (tally.isNew && !calm && now === tally.n && !tally.done) { tally.done = true; tally.flash = 1; S.vx += .5; S.vy += .5; }
+      drawCount(now);
+    }
+    tally.flash = Math.max(0, tally.flash - dt * 1.6); lcdGlow[1].setScalar(1.7 + tally.flash * 4);
+    { const w = FINISHES[fin].wall, k = calm ? 1 : 1 - Math.exp(-dt * 3.2), u = back.material.uniforms; u.hi.value.lerp(tmp.set(...w[0]), k); u.lo.value.lerp(tmp.set(...w[1]), k); }
     if (S.sweep !== null) { S.sweep = Math.min(1, S.sweep + dt / 1.7); plateMat.userData.u.uSweep.value = S.sweep; if (S.sweep >= 1) S.sweep = null; }
     if (S.intro >= 9) {
       if (!S.drag || S.open) { [S.ry, S.vy] = spring(S.ry, S.vy, S.ty, 46, 8.5, dt); [S.rx, S.vx] = spring(S.rx, S.vx, 0, 60, 8, dt); }
       [S.z, S.vz] = spring(S.z, S.vz, 0, 160, 13, dt);
-      const f = Math.round(S.ry / Math.PI); if (f !== S.face) { flips += Math.abs(f - S.face); S.face = f; drawCount(); }
+      const f = Math.round(S.ry / Math.PI); if (f !== S.face) { S.face = f; }
     }
     const focus = S.open ? 1 : 0; S.focus = mix(S.focus, focus, 1 - Math.exp(-dt * 6));
     // hover and idle sway keep light moving over the foil
@@ -314,14 +337,14 @@ async function start() {
     spark.visible = alive; if (alive) { sg.attributes.position.needsUpdate = true; sg.attributes.life.needsUpdate = true; }
   }
 
-  setPattern(first);
+  setPlate(...first); back.material.uniforms.hi.value.set(...FINISHES[fin].wall[0]); back.material.uniforms.lo.value.set(...FINISHES[fin].wall[1]);
   if (calm) { plateMat.userData.u.uRaw.value = 0; plateMat.userData.u.uSweep.value = 1; root.classList.remove('intro'); } else plateMat.userData.u.uSweep.value = 0;
   // compile every shader and upload every texture before the show starts, even for things still off screen
   step(0); card.traverse(o => { o.frustumCulled = false; }); stickers.forEach(o => { o.mesh.visible = true; }); spark.visible = true;
   await renderer.compileAsync(scene, cam).catch(() => {}); composer.render();
   cv.classList.add('on'); $('wait').classList.add('gone');
   // ?hand: step the animation by hand, for screenshots
-  if (new URLSearchParams(location.search).has('hand')) { window.cardDev = { S, stickers, peelOff, stick, turn, step: n => { for (let i = 0; i < n * 60; i++) step(1 / 60); composer.render(); } }; return; }
+  if (new URLSearchParams(location.search).has('hand')) { window.cardDev = { swatches: () => FINISHES.map((f, i) => [f.id, steel.swatch(i, f.seed)]), S, change, tally, stickers, peelOff, stick, turn, step: n => { for (let i = 0; i < n * 60; i++) step(1 / 60); composer.render(); } }; return; }
   let then = performance.now();
   renderer.setAnimationLoop(now => { const dt = Math.min(.05, (now - then) / 1000); then = now; for (let n = Math.ceil(dt / .017) || 1, i = 0; i < n; i++) step(dt / n); composer.render(); });
 }
