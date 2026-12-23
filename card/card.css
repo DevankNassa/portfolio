@@ -1,0 +1,48 @@
+@font-face{font-family:Dela;src:url(fonts/dela.woff2)}
+@font-face{font-family:Marker;src:url(fonts/marker.woff2)}
+@font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2)}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2);font-weight:400}
+@font-face{font-family:Figtree;src:url(fonts/figtree-600.woff2);font-weight:600 700}
+:root{--red:#8a1a02;--deep:#5c0d08;--bone:#fff3e2;--ink:#210604;--pad:max(20px,env(safe-area-inset-left))}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--red);color:var(--bone);font:400 16px/1.45 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:0;opacity:0;transition:opacity .5s}
+#gl.on{opacity:1}#gl.grab{cursor:grabbing}#gl.hit{cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+a,button{font:600 16px/1 Figtree,system-ui,sans-serif;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer;min-height:48px;padding:0 18px;display:inline-flex;align-items:center;white-space:nowrap;border-radius:6px}
+nav a:hover,nav button:hover,#plate button:hover,#info button:hover{background:rgba(33,6,4,.35)}
+.main,nav a.main:hover{background:var(--bone);color:var(--ink)}.main:hover{background:#fff}
+:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+#acts{position:fixed;right:var(--pad);bottom:max(24px,env(safe-area-inset-bottom));display:flex;gap:6px}
+#plate{position:fixed;left:var(--pad);bottom:max(24px,env(safe-area-inset-bottom));max-width:260px}
+#plate b{display:block;font:400 30px/1.1 Dela,sans-serif}
+#plate button{margin-left:-18px}
+#hint{position:fixed;left:var(--pad);top:max(24px,env(safe-area-inset-top));max-width:210px;transition:opacity .6s}
+#wait{position:fixed;inset:0;display:grid;place-content:center;text-align:center;font-size:18px;pointer-events:none;transition:opacity .35s}#wait b{font:400 clamp(38px,7vw,84px)/1.1 Dela,sans-serif}#wait.gone{opacity:0}
+#plate,#acts,#hint{transition:opacity .5s,visibility .5s}
+.intro #plate,.intro #acts,.intro #hint,.peeled #plate,.peeled #acts,.peeled #hint{opacity:0;visibility:hidden}
+.learned #hint{opacity:0}
+#info{position:fixed;left:min(58vw,calc(50vw + 250px));top:50%;translate:0 -50%;width:min(380px,36vw)}
+#info h2{font:400 clamp(34px,3.6vw,54px)/1.02 Dela,sans-serif;margin-bottom:14px;text-wrap:balance}
+#ifinish{font-weight:600;margin-bottom:10px}
+#itext{font-size:18px;margin-bottom:24px}
+#info div{display:flex;flex-wrap:wrap;gap:8px}
+#info:not([hidden]){animation:in .5s .35s both}
+@keyframes in{from{opacity:0;transform:translateX(24px)}}
+#peelers{list-style:none;padding:0;position:fixed;left:var(--pad);top:80px}
+#peelers button{position:absolute;opacity:0;pointer-events:none;background:var(--bone);color:var(--ink)}
+#peelers button:focus-visible{opacity:1}
+#plain{max-width:560px;padding:12vh 24px;height:100%;overflow:auto}#plain .big{font:400 48px/1 Dela,sans-serif;margin-bottom:16px}#plain ul{padding:0;list-style:none;margin-top:16px}#plain a{padding:0;text-decoration:underline}
+.nogl #gl,.nogl #plate,.nogl #acts,.nogl #hint{display:none}
+@media (max-width:760px){
+  #acts{left:var(--pad);right:var(--pad);justify-content:space-between;gap:4px}
+  #acts>*{padding:0 14px;flex:1;justify-content:center}
+  #plate{bottom:auto;top:max(14px,env(safe-area-inset-top));right:var(--pad);max-width:none;display:flex;justify-content:space-between;align-items:center}
+  #plate b{font-size:22px}#plate span{font-size:14px}#plate button{margin:0 -14px 0 0;padding:0 14px}
+  #hint{top:auto;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 56px);left:0;right:0;max-width:none;text-align:center;font-size:15px}
+  #info{left:var(--pad);right:var(--pad);width:auto;top:auto;bottom:max(24px,env(safe-area-inset-bottom));translate:none}
+  #info h2{margin-bottom:8px}#itext{font-size:16px;margin-bottom:16px}#ifinish{margin-bottom:6px}
+  @keyframes in{from{opacity:0;transform:translateY(20px)}}
+}
+@media (max-height:520px){#plate span{display:none}}
+@media (prefers-reduced-motion:reduce){#info:not([hidden]){animation:none}*{transition:none!important}}

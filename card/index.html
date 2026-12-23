@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Devank Nassa’s card</title>
+<meta name="description" content="The visiting card of Devank Nassa, product engineer in Delhi. Turn it over, peel the stickers off, save the contact.">
+<meta name="theme-color" content="#8a1a02">
+<link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="card.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<h1 class="sr">Devank Nassa, product engineer in Delhi, India</h1>
+<canvas id="gl" aria-label="A steel visiting card with five stickers. Drag to turn it."></canvas>
+
+<p id="wait" aria-hidden="true"><b>Devank Nassa</b>Product engineer, Delhi</p>
+
+<ul id="peelers" aria-label="Stickers on the card"></ul>
+
+<section id="plate" aria-live="polite">
+  <p><b id="no"></b> <span id="blue"></span></p>
+  <button id="temper">Heat it again</button>
+</section>
+
+<p id="hint">Drag to turn it. Press a sticker to peel it off.</p>
+
+<nav id="acts">
+  <button id="flip">Turn over</button>
+  <a class="main" id="save" download="Devank Nassa.vcf">Save contact</a>
+  <a href="mailto:devanknassa@gmail.com">Email me</a>
+</nav>
+
+<aside id="info" hidden>
+  <h2 id="iname"></h2>
+  <p id="ifinish"></p>
+  <p id="itext"></p>
+  <div><a class="main" id="ilink"></a><button id="iback">Stick it back</button></div>
+</aside>
+
+<main id="plain" hidden>
+  <p class="big">Devank Nassa</p>
+  <p>Product engineer in Delhi, India. This browser can’t draw the 3D card, so here is what’s on it.</p>
+  <ul id="plainlist"></ul>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
