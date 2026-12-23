@@ -119,20 +119,15 @@ export class Steel {
     this.r.setRenderTarget(target); this.r.render(this.scene, this.cam); this.r.setRenderTarget(old);
   }
   read(f, seed) { this.draw(f, seed, this.small, 1); const px = new Uint8Array(44 * 68 * 4); this.r.readRenderTargetPixels(this.small, 0, 0, 44, 68, px); return px; }
-  // bakes the new plate and says what is special about this pattern number
+  // bakes the new plate
   next(f, seed) {
     [this.a, this.b] = [this.b, this.a]; this.draw(f, seed, this.b);
-    if (f === 0) { const px = this.read(f, seed); let n = 0; for (let i = 3; i < px.length; i += 4) if (px[i] > 130) n++; return Math.round(n / (44 * 68) * 100) + '% blue'; }
-    if (f === 1) return Math.round(80 + param(f, seed) * 20) + '% fade';
-    if (f === 3) return PHASES[param(f, seed)];
-    return '';
   }
   swatch(f, seed) {
     const px = this.read(f, seed), c = document.createElement('canvas'); c.width = 44; c.height = 68;
     const x = c.getContext('2d', { willReadFrequently: true }), im = x.createImageData(44, 68); for (let i = 0; i < px.length; i++) im.data[i] = i % 4 === 3 ? 255 : px[i]; x.putImageData(im, 0, 0); return c.toDataURL();
   }
 }
-const PHASES = ['Ruby', 'Sapphire', 'Emerald', 'Black pearl'];
 const param = (f, seed) => f === 1 ? (seed * 7919 % 101) / 100 : f === 3 ? seed * 31 % 4 : 0;
 // backdrop colours are linear light: bright pool, then the far corners
 export const FINISHES = [
