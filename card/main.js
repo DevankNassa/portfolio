@@ -233,6 +233,7 @@ async function start() {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h);
     const top = small ? 76 : 34, bot = small ? 136 : 34, usable = (h - top - bot) / h, t = Math.tan(cam.fov * Math.PI / 360) * 2;
     camZ = Math.max((H + .25) / (t * usable), (W + .5) / (t * r)); lift = ((bot - top) / 2 / h) * t * camZ;
+    root.style.setProperty('--card', Math.round(h * W / (t * (camZ - FACE))) + 'px'); // phones line the buttons up with the card
     cam.aspect = r; cam.position.set(0, 0, camZ); cam.updateProjectionMatrix(); spark.material.uniforms.px.value = h * renderer.getPixelRatio() * .16;
   };
   addEventListener('resize', size); size();
@@ -247,7 +248,7 @@ async function start() {
     try { history.replaceState(null, '', location.search + '#' + FINISHES[f].id + '-' + n); } catch {}
   };
   const change = (f, n) => { if (S.sweep !== null || S.intro < 9 || S.stage !== undefined) return; pu.uRaw.value = 0; setPlate(f, n); S.sweep = calm ? 1 : 0; pu.uSweep.value = S.sweep; };
-  const picks = FINISHES.map((f, i) => { const b = document.createElement('button'); b.style.backgroundImage = `url(img/${f.id}.png)`; b.title = f.name; b.setAttribute('aria-label', f.name + ' finish'); b.onclick = () => change(i, roll()); $('finishes').append(b); return b; });
+  const picks = FINISHES.map((f, i) => { const b = document.createElement('button'); b.style.backgroundImage = `url(img/${f.id}.png)`; b.title = f.name; b.setAttribute('aria-label', f.name + ' finish'); b.onclick = () => change(i, roll()); $('again').before(b); return b; });
   const first = parse() || [0, roll()];
   $('again').onclick = () => change(fin, roll());
   addEventListener('hashchange', () => { const h = parse(); if (h && (h[0] !== fin || h[1] !== no)) change(...h); });
