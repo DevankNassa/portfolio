@@ -1,14 +1,12 @@
-// Visitor count. Speaks the Firebase Realtime Database REST protocol, so going live means putting
-// the database address here, for example 'https://<project>.firebaseio.com/card/visitors.json'.
-// The database rule should only allow adding one: ".write": "newData.val() === (data.exists() ? data.val() : 0) + 1"
-const LIVE = '';
-// On this PC and the home network, dev/serve.py answers instead.
+// Visitor count, kept in a Firebase Realtime Database (project devank-card). Its rules, in dev/database.rules.json,
+// only allow adding one. Publish rule changes from dev/ with: firebase deploy --only database --project devank-card
+const LIVE = 'https://devank-card-default-rtdb.asia-southeast1.firebasedatabase.app/card/visitors.json';
+// On this PC and the home network, dev/serve.py answers instead, so testing never touches the real count.
 const local = /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname);
-const URL_ = LIVE || (local ? '/count/visitors.json' : '');
+const URL_ = local ? '/count/visitors.json' : LIVE;
 
 // Counts each browser once. Resolves to { total, isNew }, or null if there is no answer.
 export async function countVisit() {
-  if (!URL_) return null;
   let seen = false; try { seen = !!localStorage.getItem('card-counted'); } catch {}
   try {
     const ask = o => fetch(URL_, { cache: 'no-store', signal: AbortSignal.timeout(8000), ...o }).then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
