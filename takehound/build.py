@@ -2,7 +2,8 @@
 """Fills in the videos and writes b/index.html as a copy of index.html.
 
 Edit index.html, never b/index.html, then run: python3 takehound/build.py
-The two pages differ only in the video and their own address.
+The two pages differ only in the video, their own address, and the page code (A or B)
+that the join buttons fill in on the form.
 """
 import re
 from pathlib import Path
@@ -15,6 +16,7 @@ VIDEOS = {
 
 HERE = Path(__file__).parent
 MARKED = re.compile(r"(<!-- video -->\n).*?( *<!-- /video -->)", re.S)
+CODE = "entry.1604462732="
 ADDRESS = "https://www.devank.dev/takehound/"
 
 
@@ -46,5 +48,8 @@ for old in (f'rel="canonical" href="{ADDRESS}"', f'property="og:url" content="{A
     if second.count(old) != 1:
         raise SystemExit(f"index.html needs exactly one {old}")
     second = second.replace(old, old[:-1] + 'b/"')
+if second.count(CODE + 'A"') != 2:
+    raise SystemExit("index.html needs two join buttons with page code A")
+second = second.replace(CODE + 'A"', CODE + 'B"')
 (HERE / "b").mkdir(exist_ok=True)
 (HERE / "b" / "index.html").write_text(second)
