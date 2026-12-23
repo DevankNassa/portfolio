@@ -19,6 +19,19 @@ const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, outCubi
 
 $('save').href = URL.createObjectURL(new Blob([VCARD], { type: 'text/vcard' }));
 
+// Share this exact card: the phone's own share sheet, or a copied link where there isn't one.
+$('share').onclick = async () => {
+  const url = 'https://www.devank.dev/card/' + location.hash, b = $('share');
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+    try { await navigator.share({ title: 'Devank Nassa’s card', url }); return; } catch (e) { if (e.name === 'AbortError') return; } // closed the sheet
+  }
+  let ok = false; try { await navigator.clipboard.writeText(url); ok = true; } catch {
+    const t = document.createElement('textarea'); t.value = url; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove();
+  }
+  if (!ok) { prompt('Copy this link', url); return; }
+  b.textContent = 'Copied'; clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = 'Share'; }, 2000);
+};
+
 start().catch(e => {
   console.error(e); root.className = 'nogl'; $('wait').remove(); $('plain').hidden = false;
   const li = (t, h) => { const l = document.createElement('li'), a = document.createElement('a'); a.href = h; a.textContent = t; l.append(a); $('plainlist').append(l); };
