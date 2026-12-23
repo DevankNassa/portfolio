@@ -8,7 +8,8 @@ import { makeArt } from './art.js';
 import { Steel, FINISHES } from './steel.js';
 import { countVisit } from './counter.js';
 import { stickerMaterial, plateMaterial } from './materials.js';
-import { STICKERS, QR, VCARD } from './data.js';
+import { STICKERS, QR, VCARD, LINES } from './data.js';
+import { spray, SPRAY } from './spray.js';
 
 const $ = id => document.getElementById(id), root = document.documentElement;
 const W = 5.5, H = 8.5, D = .2, FACE = D / 2;
@@ -29,7 +30,7 @@ async function start() {
   root.classList.add('intro');
   const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: false, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = .92;
-  await Promise.all(['400 40px Dela', '400 40px Marker', '400 40px Caprasimo', '400 40px Figtree', '600 40px Figtree'].map(f => document.fonts.load(f)));
+  await Promise.all(['400 40px Dela', '400 40px Marker', '400 40px Caprasimo', '400 40px Sedgwick', '400 40px Figtree', '600 40px Figtree'].map(f => document.fonts.load(f)));
 
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, .1, 100);
   const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -78,13 +79,12 @@ async function start() {
     write(fx, 'Product engineer', .42, 7.77, .272, DELA, PAINT); write(fx, 'Delhi, India', .42, 8.08, .23, FIG, PAINT);
     frontTex.needsUpdate = true;
     clearFace(bx);
-    write(bx, 'Devank Nassa', .5, 1.0, .5, DELA, PAINT); write(bx, 'Product engineer, Delhi', .5, 1.36, .25, FIG, PAINT);
-    // QR code, black on white enamel so a phone can read it off the screen
-    const q = 3.1, x0 = (W - q) / 2, y0 = 1.95, n = QR.length, u = q / n;
-    bx.fillStyle = PAINT; bx.beginPath(); bx.roundRect(x0 - .34, y0 - .34, q + .68, q + .68, .16); bx.fill();
+    // small QR code, black on white enamel so a phone can read it off the screen; the sprayed line goes above it
+    const q = 1.9, x0 = .72, y0 = 5.75, n = QR.length, u = q / n;
+    bx.fillStyle = PAINT; bx.beginPath(); bx.roundRect(x0 - .22, y0 - .22, q + .44, q + .44, .12); bx.fill();
     bx.fillStyle = BLACK; QR.forEach((r, j) => [...r].forEach((v, i) => v === '1' && bx.fillRect(x0 + i * u - .002, y0 + j * u - .002, u + .004, u + .004)));
-    const rows = [['Email', 'devanknassa@gmail.com'], ['Site', 'devank.dev'], ['GitHub', 'DevankNassa'], ['LinkedIn', 'devank-nassa'], ['X', '@devank_nassa']];
-    rows.forEach(([a, b], i) => { const y = 6.12 + i * .4; write(bx, a, .5, y, .235, FIG, PAINT); write(bx, b, 1.62, y, .235, FIG, PAINT); });
+    write(bx, 'Devank Nassa', 3.05, 5.88, .25, DELA, PAINT); write(bx, 'Product engineer', 3.05, 6.2, .225, FIG, PAINT);
+    write(bx, 'devanknassa', 3.05, 6.72, .27, FIG, PAINT); write(bx, '@gmail.com', 3.05, 7.03, .27, FIG, PAINT); write(bx, 'devank.dev', 3.05, 7.38, .225, FIG, PAINT);
     write(bx, 'No. ' + no, W - .5, 8.06, .22, DELA, PAINT, 'right');
     backTex.needsUpdate = true;
   };
@@ -140,6 +140,17 @@ async function start() {
   // it waits one short of the total, then ticks over for you once the last sticker is on
   const tally = { n: null, isNew: false, t: 0, flash: 0 };
   countVisit().then(v => { if (v) { tally.n = v.total; tally.isNew = v.isNew; $('visitors').textContent = v.total + ' people have opened this card.'; } });
+
+  /* ---- the sprayed line on the back: it writes itself the first time the card is turned over ---- */
+  const say = clamp(parseInt(new URLSearchParams(location.search).get('say')) || 1, 1, LINES.length) - 1, line = LINES[say];
+  const paint = new THREE.MeshStandardMaterial({ map: tex(spray(line, line.join(' '))), transparent: true, roughness: .62, polygonOffset: true, polygonOffsetFactor: -1 });
+  paint.map.colorSpace = THREE.SRGBColorSpace; dimmable.push([paint, paint.color.clone()]);
+  const wet = { value: calm ? 1.2 : 0 };
+  paint.onBeforeCompile = s => { s.uniforms.wet = wet; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float wet;')
+    .replace('#include <map_fragment>', `#include <map_fragment>
+      float rowN=clamp((1.-vMapUv.y-${SPRAY.top.toFixed(4)})/${(1 - SPRAY.top - SPRAY.bot).toFixed(4)},0.,.9999)*${line.length}.; float when=(floor(rowN)+vMapUv.x)/${line.length}.; diffuseColor.a*=smoothstep(0.,.03,wet*1.03-when);`); };
+  { const p = new THREE.Mesh(new THREE.PlaneGeometry(SPRAY.w, SPRAY.h), paint); p.position.set(0, H / 2 - .24 - SPRAY.h / 2, -FACE - .006); p.rotation.y = Math.PI; card.add(p); }
+  $('line').textContent = 'On the back: ' + line.join(' ');
 
   /* ---- stickers ---- */
   const art = makeArt();
@@ -289,7 +300,8 @@ async function start() {
     if (S.intro >= 9) {
       if (!S.drag || S.open) { [S.ry, S.vy] = spring(S.ry, S.vy, S.ty, 46, 8.5, dt); [S.rx, S.vx] = spring(S.rx, S.vx, 0, 60, 8, dt); }
       [S.z, S.vz] = spring(S.z, S.vz, 0, 160, 13, dt);
-      const f = Math.round(S.ry / Math.PI); if (f !== S.face) { S.face = f; }
+      const f = Math.round(S.ry / Math.PI); S.face = f;
+      if (S.stage === undefined && Math.cos(S.ry) < -.8) wet.value = Math.min(1.2, wet.value + dt / 1.9);
     }
     const focus = S.open ? 1 : 0; S.focus = mix(S.focus, focus, 1 - Math.exp(-dt * 6));
     // hover and idle sway keep light moving over the foil

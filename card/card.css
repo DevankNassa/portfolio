@@ -1,6 +1,7 @@
 @font-face{font-family:Dela;src:url(fonts/dela.woff2)}
 @font-face{font-family:Marker;src:url(fonts/marker.woff2)}
 @font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2)}
+@font-face{font-family:Sedgwick;src:url(fonts/sedgwick.woff2)}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2);font-weight:400}
 @font-face{font-family:Figtree;src:url(fonts/figtree-600.woff2);font-weight:600 700}
 :root{--red:#8a1a02;--deep:#5c0d08;--bone:#fff3e2;--ink:#210604;--pad:max(20px,env(safe-area-inset-left))}
