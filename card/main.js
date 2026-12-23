@@ -35,7 +35,7 @@ $('share').onclick = async () => {
 start().catch(e => {
   console.error(e); root.className = 'nogl'; $('wait').remove(); $('plain').hidden = false;
   const li = (t, h) => { const l = document.createElement('li'), a = document.createElement('a'); a.href = h; a.textContent = t; l.append(a); $('plainlist').append(l); };
-  li('devanknassa@gmail.com', 'mailto:devanknassa@gmail.com'); li('Save contact', $('save').href);
+  li('Home page', '/'); li('devanknassa@gmail.com', 'mailto:devanknassa@gmail.com'); li('Save contact', $('save').href);
   STICKERS.forEach(s => li(s.name, s.link)); li('GitHub', 'https://github.com/DevankNassa'); li('LinkedIn', 'https://www.linkedin.com/in/devank-nassa');
 });
 
@@ -87,7 +87,7 @@ async function start() {
     x.fillStyle = color; x.fillText(s, px, py); };
   const DELA = { w: 400, f: 'Dela' }, FIG = { w: 600, f: 'Figtree' };
   const clearFace = x => { x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.strokeStyle = CUT; x.lineWidth = .022; x.beginPath(); x.roundRect(.2, .2, W - .4, H - .4, .2); x.stroke(); };
-  const drawFaces = no => {
+  {
     clearFace(fx);
     write(fx, 'Product engineer', .42, 7.77, .272, DELA, PAINT); write(fx, 'Delhi, India', .42, 8.08, .23, FIG, PAINT);
     frontTex.needsUpdate = true;
@@ -98,9 +98,8 @@ async function start() {
     bx.fillStyle = BLACK; QR.forEach((r, j) => [...r].forEach((v, i) => v === '1' && bx.fillRect(x0 + i * u - .002, y0 + j * u - .002, u + .004, u + .004)));
     write(bx, 'Devank Nassa', 3.05, 5.88, .25, DELA, PAINT); write(bx, 'Product engineer', 3.05, 6.2, .225, FIG, PAINT);
     write(bx, 'devanknassa', 3.05, 6.72, .27, FIG, PAINT); write(bx, '@gmail.com', 3.05, 7.03, .27, FIG, PAINT); write(bx, 'devank.dev', 3.05, 7.38, .225, FIG, PAINT);
-    write(bx, 'No. ' + no, W - .5, 8.06, .22, DELA, PAINT, 'right');
     backTex.needsUpdate = true;
-  };
+  }
   const round = (w, h, r) => { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5); return s; };
   const slab = (w, h, d, r, b, seg = 4) => { const g = new THREE.ExtrudeGeometry(round(w - 2 * b, h - 2 * b, Math.max(.001, r - b)), { depth: d - 2 * b, bevelSize: b, bevelThickness: b, bevelSegments: seg, curveSegments: 14 }); g.translate(0, 0, -(d - 2 * b) / 2); return g; };
   const plateMat = plateMaterial(steel, frontTex, backTex, W, H);
@@ -234,6 +233,7 @@ async function start() {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h);
     const top = small ? 76 : 34, bot = small ? 136 : 34, usable = (h - top - bot) / h, t = Math.tan(cam.fov * Math.PI / 360) * 2;
     camZ = Math.max((H + .25) / (t * usable), (W + .5) / (t * r)); lift = ((bot - top) / 2 / h) * t * camZ;
+    root.style.setProperty('--card', Math.round(h * W / (t * (camZ - FACE))) + 'px'); // phones line the buttons up with the card
     cam.aspect = r; cam.position.set(0, 0, camZ); cam.updateProjectionMatrix(); spark.material.uniforms.px.value = h * renderer.getPixelRatio() * .16;
   };
   addEventListener('resize', size); size();
@@ -243,13 +243,12 @@ async function start() {
   let no = 0, fin = 0; const pu = plateMat.userData.u, roll = () => 1 + Math.floor(Math.random() * 99999);
   const parse = () => { const m = /^#(?:([a-z]+)-)?(\d{1,5})$/.exec(location.hash); if (!m || !+m[2]) return null; const f = m[1] ? FINISHES.findIndex(x => x.id === m[1]) : 0; return f < 0 ? null : [f, +m[2]]; };
   const setPlate = (f, n) => {
-    fin = f; no = n; const note = steel.next(f, n); pu.uOld.value = steel.a.texture; pu.uNew.value = steel.b.texture; drawFaces(n);
-    $('no').textContent = FINISHES[f].name + ' ' + n; $('note').textContent = (note ? note + ', one' : 'One') + ' of 99,999 plates';
+    fin = f; no = n; steel.next(f, n); pu.uOld.value = steel.a.texture; pu.uNew.value = steel.b.texture;
     picks.forEach((b, i) => b.setAttribute('aria-pressed', i === f));
     try { history.replaceState(null, '', location.search + '#' + FINISHES[f].id + '-' + n); } catch {}
   };
   const change = (f, n) => { if (S.sweep !== null || S.intro < 9 || S.stage !== undefined) return; pu.uRaw.value = 0; setPlate(f, n); S.sweep = calm ? 1 : 0; pu.uSweep.value = S.sweep; };
-  const picks = FINISHES.map((f, i) => { const b = document.createElement('button'); b.style.backgroundImage = `url(img/${f.id}.png)`; b.title = f.name; b.setAttribute('aria-label', f.name + ' finish'); b.onclick = () => change(i, roll()); $('finishes').append(b); return b; });
+  const picks = FINISHES.map((f, i) => { const b = document.createElement('button'); b.style.backgroundImage = `url(img/${f.id}.png)`; b.title = f.name; b.setAttribute('aria-label', f.name + ' finish'); b.onclick = () => change(i, roll()); $('again').before(b); return b; });
   const first = parse() || [0, roll()];
   $('again').onclick = () => change(fin, roll());
   addEventListener('hashchange', () => { const h = parse(); if (h && (h[0] !== fin || h[1] !== no)) change(...h); });
