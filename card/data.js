@@ -15,3 +15,11 @@ export const STICKERS = [
 export const VCARD = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Nassa;Devank;;;', 'FN:Devank Nassa', 'TITLE:Product engineer',
   'EMAIL;TYPE=INTERNET:devanknassa@gmail.com', 'URL:https://www.devank.dev', 'ADR;TYPE=HOME:;;;Delhi;;;India',
   'X-SOCIALPROFILE;TYPE=github:https://github.com/DevankNassa', 'X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/devank-nassa', 'END:VCARD', ''].join('\r\n');
+// The line on the back. They come up in this order; ?say=3 in the address starts from the third.
+export const LINES = [
+  ['“Somebody', 'should', 'build that.”', 'Hi. I’m', 'somebody.'],
+  ['If it’s broken,', 'boring, or', 'doesn’t exist', 'yet, write', 'to me.'],
+  ['Still running', 'the business', 'on one big', 'spreadsheet?', 'Write to me.'],
+  ['You’ve explained', 'it three times.', 'Tell me once.', 'I’ll build it.'],
+  ['Got an idea', 'that’s been in', 'your notes app', 'for a year?', 'Send it to me.'],
+];

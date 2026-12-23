@@ -1,6 +1,7 @@
 @font-face{font-family:Dela;src:url(fonts/dela.woff2)}
 @font-face{font-family:Marker;src:url(fonts/marker.woff2)}
 @font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2)}
+@font-face{font-family:Knewave;src:url(fonts/knewave.woff2)}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2);font-weight:400}
 @font-face{font-family:Figtree;src:url(fonts/figtree-600.woff2);font-weight:600 700}
 :root{--red:#8a1a02;--deep:#5c0d08;--bone:#fff3e2;--ink:#210604;--pad:max(20px,env(safe-area-inset-left))}
@@ -13,6 +14,7 @@ a,button{font:600 16px/1 Figtree,system-ui,sans-serif;color:inherit;background:n
 nav a:hover,nav button:hover,#plate button:hover,#info button:hover{background:rgba(33,6,4,.35)}
 .main,nav a.main:hover{background:var(--bone);color:var(--ink)}.main:hover{background:#fff}
 :focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+#share{min-width:76px;justify-content:center}
 #acts{position:fixed;right:var(--pad);bottom:max(24px,env(safe-area-inset-bottom));display:flex;gap:6px}
 #plate{position:fixed;left:var(--pad);bottom:max(24px,env(safe-area-inset-bottom));max-width:260px}
 #plate b{display:block;white-space:nowrap;font:400 30px/1.1 Dela,sans-serif}
@@ -26,6 +28,9 @@ nav a:hover,nav button:hover,#plate button:hover,#info button:hover{background:r
 #plate,#acts,#hint,#finishes{transition:opacity .5s,visibility .5s}
 .intro #plate,.intro #acts,.intro #hint,.intro #finishes,.peeled #finishes,.peeled #plate,.peeled #acts,.peeled #hint{opacity:0;visibility:hidden}
 .learned #hint{opacity:0}
+#back{position:fixed;left:var(--pad);top:max(24px,env(safe-area-inset-top));max-width:210px;visibility:hidden}#back p:first-child{opacity:0;transition:opacity .4s}
+.behind #back{visibility:visible}.behind #back p:first-child{opacity:1}.behind #hint,.behind.tapped #back p:first-child{opacity:0}
+#more{position:absolute;opacity:0;pointer-events:none;background:var(--bone);color:var(--ink)}#more:focus-visible{opacity:1}
 #info{position:fixed;left:min(58vw,calc(50vw + 250px));top:50%;translate:0 -50%;width:min(380px,36vw)}
 #info h2{font:400 clamp(34px,3.6vw,54px)/1.02 Dela,sans-serif;margin-bottom:14px;text-wrap:balance}
 #ifinish{font-weight:600;margin-bottom:10px}
@@ -38,12 +43,16 @@ nav a:hover,nav button:hover,#plate button:hover,#info button:hover{background:r
 #peelers button:focus-visible{opacity:1}
 #plain{max-width:560px;padding:12vh 24px;height:100%;overflow:auto}#plain .big{font:400 48px/1 Dela,sans-serif;margin-bottom:16px}#plain ul{padding:0;list-style:none;margin-top:16px}#plain a{padding:0;text-decoration:underline}
 .nogl #gl,.nogl #plate,.nogl #acts,.nogl #hint,.nogl #finishes{display:none}
-@media (max-width:760px){
+@media (max-aspect-ratio:9/5){#acts{flex-direction:column}#acts>*{justify-content:center}}
+@media (max-width:760px),(max-aspect-ratio:6/5){
+  #acts{flex-direction:row}
   #acts{left:var(--pad);right:var(--pad);justify-content:space-between;gap:4px}
-  #acts>*{padding:0 14px;flex:1;justify-content:center}
+  #acts>*{padding:0 8px;flex:1 1 auto;justify-content:center;font-size:15px}
   #plate{bottom:auto;top:max(14px,env(safe-area-inset-top));right:var(--pad);max-width:none;display:flex;justify-content:space-between;align-items:center}
   #plate b{font-size:22px}#plate span{font-size:14px}#plate button{margin:0 -14px 0 0;padding:0 14px}
   #hint{top:calc(max(14px,env(safe-area-inset-top)) + 27px);max-width:none;font-size:13px;line-height:1.2}
+  #back{top:calc(max(14px,env(safe-area-inset-top)) + 27px);max-width:none;font-size:13px;line-height:1.2}
+  .behind:not(.tapped) #plate span{visibility:hidden!important}
   #plate span{visibility:hidden}.learned #plate span{visibility:visible}
   #finishes{left:var(--pad);right:var(--pad);bottom:calc(max(24px,env(safe-area-inset-bottom)) + 60px);justify-content:space-between;gap:6px}
   #finishes button{flex:1;width:auto;min-height:44px}
@@ -51,5 +60,6 @@ nav a:hover,nav button:hover,#plate button:hover,#info button:hover{background:r
   #info h2{margin-bottom:8px}#itext{font-size:16px;margin-bottom:16px}#ifinish{margin-bottom:6px}
   @keyframes in{from{opacity:0;transform:translateY(20px)}}
 }
+@media (max-width:380px){#acts{gap:2px}#acts>*{padding:0 6px;font-size:14px}}
 @media (max-height:520px){#plate span{display:none}}
 @media (prefers-reduced-motion:reduce){#info:not([hidden]){animation:none}*{transition:none!important}}

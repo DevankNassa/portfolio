@@ -9,7 +9,7 @@ const URL_ = local ? '/count/visitors.json' : LIVE;
 export async function countVisit() {
   let seen = false; try { seen = !!localStorage.getItem('card-counted'); } catch {}
   try {
-    const ask = o => fetch(URL_, { cache: 'no-store', signal: AbortSignal.timeout(8000), ...o }).then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
+    const ask = o => fetch(URL_, { cache: 'no-store', signal: AbortSignal.timeout(25000), ...o }).then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
     if (!seen) { await ask({ method: 'PUT', body: '{".sv":{"increment":1}}' }); try { localStorage.setItem('card-counted', '1'); } catch {} }
     const total = await ask();
     return Number.isInteger(total) ? { total, isNew: !seen } : null;
