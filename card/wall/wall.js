@@ -9,7 +9,7 @@ import { drawFace, loadSkins, material as foil, readLook } from './face.js';
 import { stage, page, photo, texture, rnd, clamp, mix, smooth, calm, $ } from './kit.js';
 
 const R = 1.3, SW = 1.5, SH = 1, ROW = .93, PER = 5;
-const [visit, up, st] = await Promise.all([countVisit(), signed().catch(() => null), stage({ hdr: 'venice_sunset', blur: .07, light: 1, back: .42, exposure: .95, bloom: .12, turn: 2.2, lit: -2.2 }), loadSkins(),
+const [visit, up, st] = await Promise.all([countVisit(), signed().catch(() => null), stage({ sky: 'sky', lamp: 'light', blur: .07, light: .42, back: .42, exposure: 1, bloom: .14, turn: 2.2, lit: 1.57 }), loadSkins(),
   ...['700 40px Barlow', '400 40px Dela', '600 40px Figtree', '400 40px Marker', '400 40px Caprasimo', '400 40px Knewave'].map(f => document.fonts.load(f).catch(() => {}))]);
 /* who's on it: my five project stickers first, then visitors in the order they were approved */
 const FIRST = 5, people = up || [], own = mySignature(), nextSlot = FIRST + people.reduce((m, p) => Math.max(m, p.spot), 0);
@@ -20,7 +20,7 @@ if (own) { // show my own latest version, even while a change waits for approval
   if (!same) { own.slot = mine ? mine.slot : nextSlot; if (mine) people.splice(people.indexOf(mine), 1); people.push(own); mine = own; }
 }
 people.forEach(p => { p.look = readLook(p.look, p.no); });
-const key = new THREE.DirectionalLight(0xffd9b0, 1.5); key.position.set(-4, 5, 7); st.scene.add(key);
+const key = new THREE.DirectionalLight(0xfff0dc, 1.15); key.position.set(-4, 5, 7); st.scene.add(key);
 const pole = new THREE.Group(); st.scene.add(pole);
 const rep = [2, 16], body = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 60, 96, 1, true), new THREE.MeshStandardMaterial({ map: photo('green_metal_rust', 'diff', rep), normalMap: photo('green_metal_rust', 'nor_gl', rep), roughnessMap: photo('green_metal_rust', 'rough', rep), metalness: .35 }));
 body.position.y = 20; pole.add(body);

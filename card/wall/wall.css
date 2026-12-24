@@ -48,3 +48,10 @@ footer{position:fixed;left:var(--pad);right:var(--pad);bottom:max(20px,env(safe-
 #change{margin-top:12px;width:100%}#err{margin-top:4px}#sheet .row{margin-top:4px}
 @media (min-width:901px){#sheet{margin:auto 24px auto auto}#sheet::backdrop{background:rgba(10,4,2,.12)}}
 @media (max-width:760px){#sheet{padding:14px}.picks{grid-template-columns:repeat(5,1fr)}#sheet .picks button{min-height:36px}.two{gap:12px}#padbox{max-width:100%}}
+#sheet #cancel{width:44px;min-height:44px;padding:0;font-size:24px;background:none}#sheet #shuffle,#sheet #prev{padding:0 16px}#sheet #shuffle{min-height:40px}
+.big{flex:1;min-height:52px}#sheet .row{margin-top:16px}#step2 .opt{align-items:center}#pens{width:200px;margin:0}#designs{grid-template-columns:repeat(5,1fr)}#sheet #designs button{min-height:52px}#sheet #colours button{min-height:40px}
+#sheet #clear{min-height:40px}#padbox{max-width:min(100%,60dvh)}
+#sheet button.d-glitter{background:radial-gradient(circle at 30% 30%,#fff 0 6%,#0000 7%) 0 0/7px 7px,radial-gradient(circle,#7ff 0 8%,#0000 9%) 4px 3px/9px 9px,linear-gradient(#1746d1 30%,#fffdf6 0 70%,#1746d1 0)}
+#sheet button.d-holo{background:linear-gradient(115deg,#4c5c60,#7fe0c0 14%,#e05fa8 24%,#e9e18a 34%,#4c6c70 46%,#6fd3ee 58%,#d56fe0 68%,#8fe58a 80%,#566)}
+#sheet button.d-plain{background:linear-gradient(#ff5fa8 32%,#fffdf6 0)}
+#done label{display:block;font-weight:600;margin-top:16px}#done .row{margin-top:6px}#pending{padding-right:8px}#done h2{padding-right:36px;font-size:26px}

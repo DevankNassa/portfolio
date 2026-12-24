@@ -8,9 +8,9 @@
 <meta property="og:title" content="Sign Devank Nassa’s pole"><meta property="og:description" content="Every visitor gets a number. Sign for yours and leave a sticker on the pole.">
 <meta property="og:url" content="https://www.devank.dev/card/wall/"><meta property="og:image" content="https://www.devank.dev/card/wall/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#17110e">
-<link rel="stylesheet" href="wall.css?v=20261224c">
+<link rel="stylesheet" href="wall.css?v=20261224d">
 <!-- Phones keep old files for 10 minutes. Change every ?v= here and in ../index.html whenever any card file changes. -->
-<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/":"../vendor/addons/","../art.js":"../art.js?v=20261224c","../counter.js":"../counter.js?v=20261224c","../store.js":"../store.js?v=20261224c","../materials.js":"../materials.js?v=20261224c","../data.js":"../data.js?v=20261224c","./kit.js":"./kit.js?v=20261224c","./face.js":"./face.js?v=20261224c"}}</script>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/":"../vendor/addons/","../art.js":"../art.js?v=20261224d","../counter.js":"../counter.js?v=20261224d","../store.js":"../store.js?v=20261224d","../materials.js":"../materials.js?v=20261224d","../data.js":"../data.js?v=20261224d","./kit.js":"./kit.js?v=20261224d","./face.js":"./face.js?v=20261224d"}}</script>
 </head>
 <body>
 <h1 class="sr">Sign Devank Nassa’s pole</h1>
@@ -18,18 +18,20 @@
 <header><a href="../">Back<span class="wide">&nbsp;to the card</span></a>
 <form id="find"><label class="sr" for="q">Find a visitor number</label><input id="q" inputmode="numeric" autocomplete="off" placeholder="Visitor number"><button>Find</button></form></header>
 <footer><p id="say" aria-live="polite"></p><a id="visit" hidden></a><button class="main" id="main" disabled>Loading</button></footer>
-<aside id="done" hidden><button id="close" aria-label="Close">×</button><h2 id="dno"></h2><p>Keep this link. It opens your sticker on any device.</p>
-<div class="row"><input id="url" readonly aria-label="Your link"><button class="main" id="copy">Copy link</button></div><p id="pending" aria-live="polite"></p><button id="change" hidden>Change your sticker</button>
-<form id="mail" novalidate><label for="em">Want to hear when Devank makes something new? Leave your email (optional). Only Devank sees it.</label><div class="row"><input id="em" type="email" required placeholder="you@example.com" autocomplete="email"><button id="send">Leave it</button></div><p id="mailnote" aria-live="polite"></p></form></aside>
+<aside id="done" hidden><button id="close" aria-label="Close">×</button><h2 id="dno"></h2><p id="pending" aria-live="polite"></p>
+<label for="url">Your link</label><div class="row"><input id="url" readonly><button class="main" id="copy">Copy</button></div>
+<form id="mail" novalidate><label for="em">Hear when I make something new (optional)</label><div class="row"><input id="em" type="email" required placeholder="you@example.com" autocomplete="email"><button id="send">Add me</button></div><p id="mailnote" aria-live="polite"></p></form>
+<button id="change" hidden>Change my sticker</button></aside>
 <dialog id="sheet" aria-labelledby="sno"><form id="form" novalidate>
-<div class="top"><h2 id="sno"></h2><button type="button" id="shuffle">Surprise me</button></div>
+<div class="top"><h2 id="sno"></h2><button type="button" id="cancel" aria-label="Close">×</button></div>
 <div id="padbox"><canvas id="face"></canvas><canvas id="pad" role="img" aria-label="Sign on the sticker"></canvas><span id="padhint">Sign here</span></div>
-<div class="opt"><span id="designs-l"></span><button type="button" id="clear">Clear signature</button></div><div id="designs" class="picks" role="group" aria-labelledby="designs-l"></div>
-<div class="two"><div><div class="opt"><span id="colours-l"></span></div><div id="colours" class="picks" role="group" aria-labelledby="colours-l"></div></div>
-<div><div class="opt"><span id="pens-l"></span></div><div id="pens" class="picks" role="group" aria-labelledby="pens-l"></div></div></div>
+<div id="step1"><div class="opt"><span id="designs-l"></span><button type="button" id="shuffle">Surprise me</button></div><div id="designs" class="picks" role="group" aria-labelledby="designs-l"></div>
+<div class="opt"><span id="colours-l"></span></div><div id="colours" class="picks" role="group" aria-labelledby="colours-l"></div>
+<div class="row"><button type="button" class="main big" id="next">Next: sign it</button></div></div>
+<div id="step2" hidden><div class="opt"><div id="pens" class="picks" role="group" aria-label="Pen colour"></div><button type="button" id="clear">Clear</button></div>
 <label for="name">Your name</label><input id="name" maxlength="24" autocomplete="given-name">
-<p id="err" role="alert"></p><div class="row end"><button type="button" id="cancel">Cancel</button><button class="main" id="go">Stick it on</button></div></form></dialog>
+<p id="err" role="alert"></p><div class="row"><button type="button" id="prev">Back</button><button class="main big" id="go">Stick it on</button></div></div></form></dialog>
 <p id="plain" hidden>This browser can’t draw the 3D pole.<a href="../">Back to the card</a></p>
-<script type="module" src="wall.js?v=20261224c"></script>
+<script type="module" src="wall.js?v=20261224d"></script>
 </body>
 </html>
