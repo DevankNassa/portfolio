@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TakeHound: find out while you're still recording</title>
+    <meta name="description" content="An idea for a desktop app that would warn you while you're still recording if the sound cuts out, the picture freezes, the disk fills up or the recording stops. Not built yet. Join the free beta list.">
+    <!-- Kept out of search while it's only a concept; people arrive from an email. -->
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://www.devank.dev/takehound/">
+    <link rel="icon" type="image/svg+xml" href="/takehound/icon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Devank Nassa">
+    <meta property="og:title" content="TakeHound: find out while you're still recording">
+    <meta property="og:description" content="An idea for a desktop app that would warn you if a recording is going wrong. Not built yet. Join the free beta list.">
+    <meta property="og:url" content="https://www.devank.dev/takehound/">
+    <meta property="og:image" content="https://www.devank.dev/takehound/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="TakeHound, a dog wearing red headphones. Find out while you're still recording.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#14483a">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Colours come from the TakeHound icon. */
+        :root {
+            --green: #14483a;
+            --bone: #f2efe6;
+            --soft: #c6d5cb;
+            --red: #e5392b;
+            --black: #111111;
+            color-scheme: light;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bone);
+            color: var(--green);
+            font-family: 'Familjen Grotesk', system-ui, sans-serif;
+            font-size: 1.125rem;
+            line-height: 1.5;
+        }
+
+        a { color: inherit; text-underline-offset: 0.18em; }
+        h1, h2, h3, p, ul, figure { margin: 0; }
+        :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+        .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+        .hero { background: var(--green); color: var(--bone); padding-bottom: 48px; }
+        .hero :focus-visible { outline-color: var(--bone); }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 0;
+        }
+
+        .brand { display: flex; align-items: center; gap: 8px; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+        /* The icon's own tile is the page green, so only the dog shows here. */
+        .brand img { display: block; width: 48px; height: 48px; }
+        .by { font-size: 1rem; white-space: nowrap; }
+
+        .stage { display: grid; gap: 28px; }
+
+        .video {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: var(--black);
+            display: grid;
+            place-items: center;
+        }
+
+        .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        figcaption { margin-top: 10px; color: var(--soft); font-size: 1rem; }
+
+        h1 {
+            font-size: clamp(2.375rem, 4vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.02;
+            letter-spacing: -0.035em;
+            text-wrap: balance;
+        }
+
+        .pitch p { margin-top: 18px; max-width: 32em; }
+
+        .join {
+            display: inline-block;
+            margin-top: 26px;
+            padding: 15px 26px;
+            border-radius: 999px;
+            background: var(--bone);
+            color: var(--green);
+            font-size: 1.1875rem;
+            font-weight: 700;
+            line-height: 1.2;
+            text-decoration: none;
+        }
+
+        .join:hover { background: #ffffff; }
+        .end .join { background: var(--green); color: var(--bone); }
+        .end .join:hover { background: var(--black); }
+
+        .warns { padding-top: 56px; }
+        h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; }
+
+        .warns ul {
+            margin-top: 18px;
+            padding: 0 0 0 0.85em;
+            list-style: disc;
+            font-size: clamp(1.75rem, 5.2vw, 4rem);
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: -0.035em;
+        }
+
+        .warns li { text-wrap: balance; }
+        .warns li::marker { color: var(--red); }
+        .warns li + li { margin-top: 0.28em; }
+
+        .facts { display: grid; gap: 32px; padding-top: 64px; }
+        .facts p { margin-top: 8px; max-width: 34em; }
+
+        .facts ol { margin: 8px 0 0; padding-left: 1.4em; max-width: 34em; }
+        .facts li { padding-left: 0.2em; }
+        .facts li + li { margin-top: 4px; }
+        .facts li::marker { font-weight: 700; }
+
+        .end { padding-top: 24px; padding-bottom: 64px; }
+
+        @media (max-width: 359px) {
+            .brand { font-size: 1.1875rem; }
+            .brand img { width: 40px; height: 40px; }
+        }
+
+        @media (min-width: 900px) {
+            .wrap { padding: 0 40px; }
+            .top { padding: 24px 0; }
+            .brand img { width: 60px; height: 60px; }
+            .hero { padding-bottom: 72px; }
+            .stage { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+            .warns { padding-top: 80px; }
+            .facts { grid-template-columns: 1fr 1fr; gap: 44px 64px; padding-top: 88px; }
+            .end { padding-top: 32px; padding-bottom: 96px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="wrap">
+            <header class="top">
+                <span class="brand"><img src="/takehound/icon.svg" alt="" width="48" height="48">TakeHound</span>
+                <a class="by" href="/">by Devank Nassa</a>
+            </header>
+
+            <main class="stage" id="top">
+                <figure>
+                    <div class="video">
+                        <iframe src="https://www.youtube-nocookie.com/embed/GXrh7vPWKkY?rel=0" title="TakeHound concept video" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                    </div>
+                    <figcaption>Concept video, made with AI. 37 seconds.</figcaption>
+                </figure>
+
+                <div class="pitch">
+                    <h1>Find out while you’re still recording</h1>
+                    <p>TakeHound is an idea for a small desktop app. It would watch your recording as it’s being made, and warn you if something goes wrong.</p>
+                    <p>It isn’t built yet. If you’d use it, join the list and I’ll email you if there’s a beta to try. The beta would be free.</p>
+                    <a class="join" href="https://docs.google.com/forms/d/e/1FAIpQLSe9mbt039A4FNv-R7ThbehmCC2VdK-AVs5z4X7XJsrM-guEwg/viewform?usp=pp_url&amp;entry.1604462732=A">Join the free beta list</a>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <section class="wrap warns" aria-labelledby="warns">
+        <h2 id="warns">It would warn you if</h2>
+        <ul>
+            <li>the sound cuts out</li>
+            <li>the picture freezes or goes black</li>
+            <li>the disk is filling up</li>
+            <li>the recording stops</li>
+        </ul>
+    </section>
+
+    <section class="wrap facts" aria-label="Good to know">
+        <div>
+            <h2>Who it’s for</h2>
+            <ol>
+                <li>First, people who teach or make tutorials alone in OBS, with nobody else watching the levels.</li>
+                <li>After that, video podcasters.</li>
+            </ol>
+        </div>
+        <div>
+            <h2>Will it work with my software?</h2>
+            <p>I’d start with OBS. The goal is to cover most recording software, but I haven’t proven that yet. The form asks what you use, so I know what to try next.</p>
+        </div>
+        <div>
+            <h2>How joining works</h2>
+            <ol>
+                <li>You fill in a short Google form: your email and a few questions about how you record.</li>
+                <li>I read the answers and decide whether to build it.</li>
+                <li>If there’s a beta, I email you how to try it.</li>
+            </ol>
+            <p>I’ll only email you about TakeHound, and I’ll delete your details if you ask.</p>
+        </div>
+        <div>
+            <h2>Who’s asking</h2>
+            <p>I’m Devank Nassa, a software engineer in Delhi. I want to know if people need this before I build it. Questions are welcome at <a href="mailto:devanknassa@gmail.com?subject=TakeHound">devanknassa@gmail.com</a>.</p>
+        </div>
+    </section>
+
+    <div class="wrap end">
+        <a class="join" href="https://docs.google.com/forms/d/e/1FAIpQLSe9mbt039A4FNv-R7ThbehmCC2VdK-AVs5z4X7XJsrM-guEwg/viewform?usp=pp_url&amp;entry.1604462732=A">Join the free beta list</a>
+    </div>
+</body>
+</html>
