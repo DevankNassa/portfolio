@@ -5,7 +5,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RGBELoader } from 'three/addons/RGBELoader.js';
-import { sign, leaveEmail } from '../store.js';
+import { sign, leaveEmail, canChange } from '../store.js';
+import { DESIGNS, COLOURS, PENS, BOX, drawFace, firstLook, writeLook, penFor } from './face.js';
 
 export const $ = id => document.getElementById(id);
 export const params = new URLSearchParams(location.search);
@@ -25,15 +26,9 @@ function trace(x, line, limit) {
   x.stroke();
 }
 // passes: [[width, colour], ...] painted one over the other, so a groove can be built from wide to narrow
-export function drawSig(x, p, X, Y, W, H, passes, upto = 1) {
-  x.save(); x.lineCap = x.lineJoin = 'round';
-  if (p.sig) {
-    let a = 1e9, b = 1e9, c = -1e9, d = -1e9, total = 0;
-    for (const l of p.sig) { total += l.length / 2; for (let i = 0; i < l.length; i += 2) { a = Math.min(a, l[i]); c = Math.max(c, l[i]); b = Math.min(b, l[i + 1]); d = Math.max(d, l[i + 1]); } }
-    const s = Math.min(W / Math.max(c - a, 120), H / Math.max(d - b, 90));
-    x.translate(X + W / 2, Y + H / 2); x.scale(s, s); x.translate(-(a + c) / 2, -(b + d) / 2);
-    for (const [w, col] of passes) { x.lineWidth = w / s; x.strokeStyle = col; let left = total * upto; for (const l of p.sig) { if (left <= 0) break; trace(x, l, left); left -= l.length / 2; } }
-  }
+export function drawSig(x, p, X, Y, W, H, passes) {
+  x.save(); x.lineCap = x.lineJoin = 'round'; x.translate(X, Y); x.scale(W / 1000, H / 400);
+  for (const [w, col] of passes) { x.lineWidth = w * 1000 / W; x.strokeStyle = col; for (const l of p.sig) trace(x, l, 1e9); }
   x.restore();
 }
 // Code 39, so a barcode reader really does read the number
@@ -73,15 +68,16 @@ export async function stage({ hdr, blur = .2, light = 1, back = 1, exposure = 1,
 export const photo = (name, kind, rep) => { const t = new THREE.TextureLoader().load(`img/${name}_${kind}.jpg`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.anisotropy = 8; if (kind === 'diff') t.colorSpace = THREE.SRGBColorSpace; return t; };
 
 /* ---- the page around it. show(person) moves to a sticker; add(person) slaps a new one on ---- */
-export function page({ visit, people, failed, mine, show, add }) {
+export function page({ visit, people, failed, mine, show, add, preview }) {
   const say = (t, hello) => { $('say').textContent = t; if (hello) $('say').dataset.hello = 1; else delete $('say').dataset.hello; };
   const link = no => `${/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname) ? location.origin : 'https://www.devank.dev'}/card/wall/?no=${no}`;
   const main = $('main'); let me = mine;
   const about = p => p.link ? p.name : `No. ${p.no}, ${p.name}. Signed ${niceDate(p.date)}.`;
   const select = p => { show(p); $('done').hidden = true; say(about(p)); $('visit').hidden = !p.link; if (p.link) { $('visit').href = p.link; $('visit').textContent = p.go; } if (p === me) offer(); };
   const refresh = () => { main.disabled = !me && !visit; main.textContent = me ? 'See your sticker' : visit ? `Sign as No. ${visit.no}` : 'Can’t get a number right now'; };
-  const offer = () => { $('done').hidden = false; $('dno').textContent = `You’re No. ${me.no}`; $('url').value = link(me.no); $('pending').textContent = me.waiting ? 'You can see your sticker now. Everyone else can once Devank has approved it.' : 'It’s on the pole for everyone to see.'; let left = false; try { left = !!localStorage.getItem('card-emailed'); } catch {} $('mail').hidden = left; };
-  main.onclick = () => { if (me) select(me); else { $('sheet').showModal(); fit(); $('name').focus(); } };
+  const offer = () => { $('done').hidden = false; $('dno').textContent = `You’re No. ${me.no}`; $('url').value = link(me.no); $('pending').textContent = me.waiting ? 'You can see your sticker now. Everyone else can once Devank has approved it.' : 'It’s on the pole for everyone to see.'; let left = false; try { left = !!localStorage.getItem('card-emailed'); } catch {} $('mail').hidden = left; $('change').hidden = !canChange(me.no); };
+  main.onclick = () => { if (me) select(me); else open(); };
+  $('change').onclick = () => { $('done').hidden = true; open(); };
   $('find').onsubmit = e => { e.preventDefault(); const n = parseInt($('q').value), p = people.find(p => p.no === n); $('q').blur(); p ? select(p) : say(n ? `No. ${n} isn’t on the pole.` : 'Type a visitor number.'); };
   $('close').onclick = () => { $('done').hidden = true; main.focus(); };
   $('copy').onclick = async () => { const u = $('url'); let ok = false; try { await navigator.clipboard.writeText(u.value); ok = true; } catch { u.select(); ok = document.execCommand('copy'); } $('copy').textContent = ok ? 'Copied' : 'Hold to copy'; setTimeout(() => { $('copy').textContent = 'Copy link'; }, 2000); };
@@ -93,26 +89,42 @@ export function page({ visit, people, failed, mine, show, add }) {
     catch (x) { note.textContent = x.refused ? `There’s already an email for No. ${me.no}.` : 'That didn’t save. Try again.'; } b.disabled = false;
   };
 
-  /* signing sheet */
-  const pad = $('pad'), x = pad.getContext('2d'); let sig = [], line = null, points = 0;
-  const paint = () => { x.setTransform(pad.width / 1000, 0, 0, pad.height / 400, 0, 0); x.clearRect(0, 0, 1000, 400); x.lineCap = x.lineJoin = 'round'; x.lineWidth = 13; x.strokeStyle = '#141414'; for (const l of sig) trace(x, l, 1e9); $('padhint').hidden = sig.length > 0; };
-  const fit = () => { const r = pad.getBoundingClientRect(), d = Math.min(devicePixelRatio, 2); pad.width = r.width * d; pad.height = r.height * d; paint(); };
+  /* signing sheet: they sign straight on the sticker, and the one on the pole behind it changes with them */
+  const pad = $('pad'), face = $('face'); let sig = [], line = null, points = 0, look = visit ? firstLook(visit.no) : null, pickedPen = false, later = 0;
+  const no = () => me?.no ?? visit.no, today = new Date().toISOString().slice(0, 10), draft = () => ({ no: no(), name: $('name').value.trim().slice(0, 24), date: me?.date || today, sig, look });
+  const paint = () => { const f = drawFace(draft(), face.width, true).c, x = face.getContext('2d'); x.clearRect(0, 0, face.width, face.height); x.drawImage(f, 0, 0); $('padhint').hidden = sig.length > 0; };
+  const soon = () => { clearTimeout(later); later = setTimeout(() => { if ($('sheet').open) preview({ ...draft(), sig: sig.map(l => [...l]), look: { ...look } }); }, 160); };
+  const fit = () => { const d = Math.min(devicePixelRatio, 2); face.width = Math.round(face.clientWidth * d); face.height = Math.round(face.width * 2 / 3); paint(); };
+  pad.style.cssText = `left:${BOX[0] / 7.68}%;top:${BOX[1] / 5.12}%;width:${BOX[2] / 7.68}%;height:${BOX[3] / 5.12}%`;
   const at = e => { const r = pad.getBoundingClientRect(); return [clamp(Math.round((e.clientX - r.left) / r.width * 1000), 0, 1000), clamp(Math.round((e.clientY - r.top) / r.height * 400), 0, 400)]; };
   pad.onpointerdown = e => { if (points > 1500 || sig.length > 100) return; e.preventDefault(); pad.setPointerCapture(e.pointerId); line = at(e); sig.push(line); points++; paint(); };
   pad.onpointermove = e => { if (!line) return; for (const c of e.getCoalescedEvents?.() || [e]) { const [a, b] = at(c), n = line.length; if (points < 1500 && Math.hypot(a - line[n - 2], b - line[n - 1]) > 5) { line.push(a, b); points++; } } paint(); };
-  pad.onpointerup = pad.onpointercancel = () => { line = null; };
-  $('clear').onclick = () => { sig = []; points = 0; paint(); };
+  pad.onpointerup = pad.onpointercancel = () => { if (line) soon(); line = null; };
+  $('clear').onclick = () => { sig = []; points = 0; paint(); soon(); };
+  $('name').oninput = () => { paint(); soon(); };
+
+  const rows = [['designs', DESIGNS, 'd', 'Sticker'], ['colours', COLOURS, 'c', 'Top'], ['pens', PENS, 'p', 'Pen']];
+  const mark = () => rows.forEach(([id, list, k, label]) => { [...$(id).children].forEach((b, i) => b.setAttribute('aria-pressed', k === 'd' ? list[i][0] === look.d : i === look[k])); $(id + '-l').textContent = `${label}: ${(k === 'd' ? list.find(x => x[0] === look.d) : list[look[k]])[1]}`; });
+  const pick = (k, v) => { look = { ...look, [k]: v }; if (k === 'p') pickedPen = true; if (k === 'd' && !pickedPen) look.p = penFor(v); mark(); paint(); soon(); };
+  rows.forEach(([id, list, k]) => list.forEach(([v, name], i) => { const b = document.createElement('button'); b.type = 'button'; b.title = name; b.setAttribute('aria-label', name); b.className = k === 'd' ? 'd-' + v : ''; if (k !== 'd') b.style.background = v; b.onclick = () => pick(k, k === 'd' ? v : i); $(id).append(b); }));
+  $('shuffle').onclick = () => { const others = DESIGNS.filter(x => x[0] !== look.d), d = others[Math.floor(Math.random() * others.length)][0]; look = { d, c: Math.floor(Math.random() * 7), p: pickedPen ? look.p : penFor(d) }; mark(); paint(); soon(); };
+
+  function open() {
+    if (me) { sig = me.sig.map(l => [...l]); points = sig.reduce((n, l) => n + l.length / 2, 0); look = { ...me.look }; pickedPen = true; $('name').value = me.name; }
+    $('sno').textContent = `Visitor No. ${no()}`; $('go').textContent = me ? 'Save the change' : 'Stick it on'; $('go').disabled = false; $('err').textContent = ''; say(''); $('visit').hidden = true;
+    $('sheet').showModal(); mark(); fit(); soon();
+  }
   $('cancel').onclick = () => $('sheet').close();
-  $('sheet').addEventListener('close', () => main.focus()); addEventListener('resize', () => { if ($('sheet').open) fit(); });
+  $('sheet').addEventListener('close', () => { clearTimeout(later); preview(null); main.focus(); }); addEventListener('resize', () => { if ($('sheet').open) fit(); });
   $('form').onsubmit = async e => {
     e.preventDefault(); const name = $('name').value.trim().slice(0, 24), err = $('err'); err.textContent = '';
-    if (!name) { err.textContent = 'Add your name.'; $('name').focus(); return; } if (points < 5) { err.textContent = 'Sign in the box first.'; return; }
-    $('go').disabled = true; let p;
-    try { p = await sign(visit.no, name, sig); }
-    catch (x) { err.textContent = x.refused ? `No. ${visit.no} has already signed.` : 'That didn’t save. Try again.'; $('go').disabled = false; return; }
-    me = p; people.push(me); $('sheet').close(); refresh(); say(''); $('visit').hidden = true; await add(me); say(`No. ${me.no}, ${me.name}. It’s on the pole.`); offer();
+    if (points < 5) { err.textContent = 'Sign on the sticker first.'; return; } if (!name) { err.textContent = 'Add your name.'; $('name').focus(); return; }
+    $('go').disabled = true; const old = me, l = { ...look }; let p;
+    try { p = await sign(no(), name, sig.map(l => [...l]), writeLook(l)); }
+    catch (x) { err.textContent = x.refused ? `No. ${no()} has already signed.` : 'That didn’t save. Try again.'; $('go').disabled = false; return; }
+    p.look = l; me = p; if (old) people.splice(people.indexOf(old), 1); people.push(me); $('sheet').close(); refresh(); say(''); await add(me, old); say(`No. ${me.no}, ${me.name}. It’s on the pole.`); offer();
   };
-  $('sno').textContent = visit ? `Visitor No. ${visit.no}` : ''; refresh();
+  refresh();
   const q = parseInt(params.get('no')), p = people.find(p => p.no === q);
   if (p) select(p); else if (failed) say('The signatures didn’t load. Reload to try again.'); else if (q) say(`No. ${q} isn’t on the pole yet. New signatures wait for Devank’s OK.`); else say('Drag to turn the pole and climb it.', true);
   return { select, focused: !!p };

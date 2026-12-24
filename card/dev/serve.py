@@ -45,8 +45,10 @@ class H(http.server.SimpleHTTPRequestHandler):
                 store.write_text(str(data)); return self.reply(data)
             if spot and isinstance(data, dict):  # the main checks of database.rules.json
                 name, no = spot[1].split('/')[-1], spot[2]; have = load(name)
-                if no in have or int(no) > self.count(): return denied()
-                if name == 'waiting' and no in load('signed'): return denied()
+                if int(no) > self.count() or (no in have and name != 'waiting'): return denied()
+                if name == 'waiting':
+                    key = have[no].get('key') if no in have else load('keys').get(no)
+                    if key != data.get('key') if key else no in load('signed'): return denied()
                 if name == 'emails' and no not in load('waiting') and no not in load('signed'): return denied()
                 have[no] = data; save(name, have); return self.reply(data)
         self.send_error(400)

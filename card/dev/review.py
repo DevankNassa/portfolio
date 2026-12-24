@@ -36,16 +36,16 @@ button{font:600 16px system-ui;min-height:44px;padding:0 16px;border:0;border-ra
 const $=i=>document.getElementById(i),el=(t,s)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;return e};
 const post=(what,no)=>fetch('/'+what,{method:'POST',headers:{'X-Review':'1'},body:no}).then(async r=>{if(!r.ok)throw Error(await r.text())});
 async function load(){try{const r=await fetch('/data');if(!r.ok)throw Error(await r.text());const d=await r.json(),w=Object.entries(d.waiting),s=Object.entries(d.signed),m=Object.entries(d.emails);
- $('msg').textContent=w.length?w.length+' waiting':'Nothing waiting.';$('list').replaceChildren(...w.map(([no,p])=>card(no,p,true)));
+ $('msg').textContent=w.length?w.length+' waiting':'Nothing waiting.';$('list').replaceChildren(...w.map(([no,p])=>card(no,p,no in d.signed)));
  $('on').replaceChildren(...(s.length?s.map(([no,p])=>{const b=el('button','Take down No. '+no+', '+p.name);b.style.margin='0 8px 8px 0';b.onclick=()=>act('remove',no,b);return b}):[el('p','Nobody yet.')]));
  $('mail').replaceChildren(...(m.length?m.map(([no,e])=>{const t=el('tr');t.append(el('td','No. '+no),el('td',e.email));return t}):[el('tr','No emails yet.')]));
  $('copy').hidden=!m.length;$('copy').onclick=()=>navigator.clipboard.writeText(m.map(x=>x[1].email).join(', ')).then(()=>$('copy').textContent='Copied');
 }catch(e){$('msg').textContent='Could not load: '+e.message}}
 async function act(what,no,b){b.disabled=true;$('msg').textContent='Saving';try{await post(what,no);await load()}catch(e){$('msg').textContent='That did not work: '+e.message;b.disabled=false}}
-function card(no,p){const a=el('article'),c=el('canvas');c.width=1000;c.height=400;const x=c.getContext('2d');x.lineWidth=13;x.lineCap=x.lineJoin='round';
+function card(no,p,change){const a=el('article'),c=el('canvas');c.width=1000;c.height=400;const x=c.getContext('2d');x.lineWidth=13;x.lineCap=x.lineJoin='round';
  for(const l of String(p.sig).split(';')){const n=l.split(',').map(Number);x.beginPath();x.moveTo(n[0],n[1]);for(let i=0;i<n.length;i+=2)x.lineTo(n[i],n[i+1]+.1);x.stroke()}
  const r=el('div');r.className='row';const y=el('button','Approve'),z=el('button','Reject');y.className='yes';y.onclick=()=>act('approve',no,y);z.onclick=()=>act('reject',no,z);r.append(y,z);
- a.append(c,el('strong','No. '+no+', '+p.name),el('div',p.date),r);return a}
+ a.append(c,el('strong','No. '+no+', '+p.name),el('div',p.date+', '+String(p.look).split(',')[0]+(change?'. Changing the one on the pole':'')),r);return a}
 load()</script></html>'''
 
 class H(http.server.BaseHTTPRequestHandler):
@@ -67,9 +67,9 @@ class H(http.server.BaseHTTPRequestHandler):
             with lock:
                 if self.path == '/approve':
                     p, up = read('waiting')[no], read('signed')
-                    spot = 1 + max((int(q.get('spot', 0)) for q in up.values()), default=0)  # next free place, and it keeps it
-                    write({f'signed/{no}': {k: p[k] for k in ('name', 'date', 'sig')} | {'spot': spot}, f'waiting/{no}': None})
-                elif self.path == '/reject': write({f'waiting/{no}': None, f'emails/{no}': None})
+                    spot = up[no]['spot'] if no in up else 1 + max((int(q.get('spot', 0)) for q in up.values()), default=0)  # next free place, kept when a sticker is changed
+                    write({f'signed/{no}': {k: p[k] for k in ('name', 'date', 'sig', 'look')} | {'spot': spot}, f'keys/{no}': p['key'], f'waiting/{no}': None})
+                elif self.path == '/reject': write({f'waiting/{no}': None} | ({} if no in read('signed') else {f'emails/{no}': None}))
                 elif self.path == '/remove': write({f'signed/{no}': None})
                 else: return self.out(404, 'not found')
             self.out(200, 'ok')

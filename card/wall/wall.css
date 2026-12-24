@@ -26,9 +26,6 @@ footer{position:fixed;left:var(--pad);right:var(--pad);bottom:max(20px,env(safe-
 .row{display:flex;gap:8px;margin-top:12px}.row input{flex:1}.end{justify-content:flex-end}#mail{margin-top:18px}#mail .row{margin-top:6px}#mailnote{font-size:14px;margin-top:6px}
 #sheet{margin:auto;border:0;width:min(620px,calc(100vw - 24px));max-width:none;background:#210604;color:var(--bone);padding:24px;border-radius:12px}#sheet::backdrop{background:rgba(10,4,2,.6)}
 #sheet label,#padlabel{display:block;margin:10px 0 6px;font-weight:600}#name{width:100%;background:#ffffff1f}#sheet button:not(.main){background:#ffffff1f}
-.padtop{display:flex;justify-content:space-between;align-items:end}.padtop button{min-height:44px;margin-top:10px}
-#padbox{position:relative;margin-top:6px;border-radius:8px;overflow:hidden;background:#f7f4ec;background-size:cover}#pad{display:block;width:100%;aspect-ratio:5/2;touch-action:none;cursor:crosshair}
-#padhint{position:absolute;inset:0;display:grid;place-content:center;pointer-events:none;color:#5c4d44}
 #err{min-height:24px;color:#ffb49a;margin-top:8px}
 @media (max-width:760px){#done{top:auto;translate:none;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;width:auto}#q{width:140px;padding:0 10px}#sheet{padding:18px}}
 #visit{pointer-events:auto;font-weight:600;color:var(--bone);background:var(--shade);min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:6px}
@@ -36,3 +33,18 @@ footer{position:fixed;left:var(--pad);right:var(--pad);bottom:max(20px,env(safe-
 #plain{position:fixed;inset:0;display:grid;place-content:center;gap:12px;padding:24px;text-align:center}#plain a{color:inherit}.nogl #gl,.nogl footer,.nogl header{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:760px){.wide{display:none}body:has(#done:not([hidden])) footer{display:none}}
+#sheet{width:min(520px,calc(100vw - 16px));max-height:calc(100dvh - 16px);padding:18px 20px}
+.top,.opt{display:flex;justify-content:space-between;align-items:center;gap:8px}#sheet h2{font-size:24px;margin:0}
+#padbox{position:relative;margin:12px auto 0;max-width:min(100%,54dvh)}#face{display:block;width:100%;aspect-ratio:3/2;filter:drop-shadow(0 4px 10px #0008)}
+#pad{position:absolute;touch-action:none;cursor:crosshair}
+#padhint{position:absolute;left:0;right:0;top:49.4%;translate:0 -50%;text-align:center;pointer-events:none;font-weight:600}#padhint::before{content:"";position:absolute;inset:-6px calc(50% - 52px);background:#fffdf6;border-radius:6px;z-index:-1}#padhint{color:#210604;z-index:0}
+.opt{margin-top:10px;min-height:28px;font-weight:600}#sheet #clear{min-height:36px;padding:0 12px;font-size:14px}
+.picks{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:6px}#sheet .picks button{min-height:44px;padding:0;border-radius:6px;background-size:cover;box-shadow:inset 0 0 0 1px #fff3}
+.picks [aria-pressed=true]{outline:3px solid var(--bone);outline-offset:2px}
+.two{display:grid;grid-template-columns:7fr 4fr;gap:18px}#colours{grid-template-columns:repeat(7,1fr)}#pens{grid-template-columns:repeat(4,1fr)}#sheet .two .picks button{min-height:36px}
+#sheet button.d-holo{background:linear-gradient(120deg,#c9b8f0,#a9e3f5,#c6f5c4,#fbeaa0,#f9b8c8,#bdb6f5)}#sheet button.d-gold{background:linear-gradient(120deg,#c98d1d,#f6d57c,#d49a28,#f3cd6b)}
+#sheet button.d-glitter{background:radial-gradient(circle at 30% 30%,#fff 0 6%,#0000 7%) 0 0/9px 9px,radial-gradient(circle,#ffd21f 0 8%,#0000 9%) 4px 3px/11px 11px,#7a35c9}#sheet button.d-plain{background:#fffdf6}
+#sheet button.d-fade{background-image:url(img/skins/fade.jpg)}#sheet button.d-heat{background-image:url(img/skins/heat.jpg)}#sheet button.d-doppler{background-image:url(img/skins/doppler.jpg)}#sheet button.d-marble{background-image:url(img/skins/marble.jpg)}#sheet button.d-tiger{background-image:url(img/skins/tiger.jpg)}#sheet button.d-damascus{background-image:url(img/skins/damascus.jpg)}
+#change{margin-top:12px;width:100%}#err{margin-top:4px}#sheet .row{margin-top:4px}
+@media (min-width:901px){#sheet{margin:auto 24px auto auto}#sheet::backdrop{background:rgba(10,4,2,.12)}}
+@media (max-width:760px){#sheet{padding:14px}.picks{grid-template-columns:repeat(5,1fr)}#sheet .picks button{min-height:36px}.two{gap:12px}#padbox{max-width:100%}}
