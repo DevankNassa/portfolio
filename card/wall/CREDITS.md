@@ -1,0 +1,3 @@
+- Sky and pole paint: Poly Haven (CC0), venice_sunset (sky), vignaioli_night (light on the stickers) and green_metal_rust.
+- Dela Gothic One: Google Fonts (OFL).
+- RGBELoader: three.js r170 examples (MIT).

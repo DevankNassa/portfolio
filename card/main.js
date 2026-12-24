@@ -7,6 +7,7 @@ import { GLYPHS } from './glyphs.js';
 import { makeArt } from './art.js';
 import { Steel, FINISHES } from './steel.js';
 import { countVisit } from './counter.js';
+import { mySignature } from './store.js';
 import { stickerMaterial, plateMaterial } from './materials.js';
 import { STICKERS, QR, VCARD, LINES } from './data.js';
 import { spray, SPRAY } from './spray.js';
@@ -151,7 +152,8 @@ async function start() {
   }
   // it waits one short of the total, then ticks over for you once the last sticker is on
   const tally = { n: null, isNew: false, t: 0, flash: 0 };
-  countVisit().then(v => { if (v) { tally.n = v.total; tally.isNew = v.isNew; $('visitors').textContent = v.total + ' people have opened this card.'; } });
+  const signed = mySignature(); if (signed) { $('sign').textContent = 'See your sticker'; $('sign').href = 'wall/?no=' + signed.no; }
+  countVisit().then(v => { if (v && !signed) $('sign').innerHTML = `<span class="wide">You’re visitor No. ${v.no}. Leave your sticker</span><span class="slim">Leave your sticker</span>`; if (v) { tally.n = v.total; tally.isNew = v.isNew; $('visitors').textContent = v.total + ' people have opened this card.'; } });
 
   /* ---- the back is a wall: every flip or tap wipes the old line off and sprays the next one ---- */
   const wall = { i: clamp(parseInt(new URLSearchParams(location.search).get('say')) || 1, 1, LINES.length) - 1, next: null, sprayed: calm ? 1.2 : 0, wiped: 0, seen: false, tex: [] };
