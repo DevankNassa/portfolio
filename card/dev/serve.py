@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Preview server: the site plus a stand-in for the live database (visitor counter, signatures, emails).
-Usage: serve.py PORT COUNT_FILE   (run from anywhere; signed.json, waiting.json and emails.json go next to COUNT_FILE)"""
+Usage: serve.py PORT COUNT_FILE   (run from anywhere; signed.json, keys.json and emails.json go next to COUNT_FILE)"""
 import http.server, json, pathlib, re, sys, threading
 port, store = int(sys.argv[1]), pathlib.Path(sys.argv[2])
 site = pathlib.Path(__file__).resolve().parents[2]
@@ -33,7 +33,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def do_PUT(self):
         size = int(self.headers.get('Content-Length', 0)); path = self.path.split('?')[0]
         if size > 60000: return self.send_error(413)
-        body = self.rfile.read(size); spot = re.fullmatch(r'/(wall|store/waiting|store/emails)/([1-9]\d{0,8})\.json', path)
+        body = self.rfile.read(size); spot = re.fullmatch(r'/(wall|store/emails)/([1-9]\d{0,8})\.json', path)
         try: data = json.loads(body)
         except ValueError: return self.send_error(400)
         denied = lambda: self.reply({'error': 'Permission denied'}, 401)
@@ -45,12 +45,21 @@ class H(http.server.SimpleHTTPRequestHandler):
                 store.write_text(str(data)); return self.reply(data)
             if spot and isinstance(data, dict):  # the main checks of database.rules.json
                 name, no = spot[1].split('/')[-1], spot[2]; have = load(name)
-                if int(no) > self.count() or (no in have and name != 'waiting'): return denied()
-                if name == 'waiting':
-                    key = have[no].get('key') if no in have else load('keys').get(no)
-                    if key != data.get('key') if key else no in load('signed'): return denied()
-                if name == 'emails' and no not in load('waiting') and no not in load('signed'): return denied()
+                if int(no) > self.count() or no in have: return denied()
+                if name == 'emails' and no not in load('signed'): return denied()
                 have[no] = data; save(name, have); return self.reply(data)
         self.send_error(400)
+
+    def do_PATCH(self):  # a sticker and its key, saved together
+        size = int(self.headers.get('Content-Length', 0))
+        if size > 60000 or self.path.split('?')[0] != '/store.json': return self.send_error(400)
+        try: data = json.loads(self.rfile.read(size)); [no] = [k[7:] for k in data if k.startswith('signed/')]; p, k = data[f'signed/{no}'], data[f'keys/{no}']
+        except (ValueError, KeyError): return self.send_error(400)
+        with lock:
+            up, keys, old = load('signed'), load('keys'), load('keys').get(no)
+            ok = no.isdigit() and 0 < int(no) <= self.count() and not load('closed') and p['at'] == k['at'] and (old['key'] == k['key'] if old else no not in up)
+            if not ok: return self.reply({'error': 'Permission denied'}, 401)
+            up[no], keys[no] = p, k; save('signed', up); save('keys', keys)
+        self.reply(data)
 
 http.server.ThreadingHTTPServer(('0.0.0.0', port), H).serve_forever()

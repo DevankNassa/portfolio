@@ -4,21 +4,18 @@ import { stickerMaterial } from '../materials.js';
 import { makeArt } from '../art.js';
 import { STICKERS } from '../data.js';
 import { countVisit } from '../counter.js';
-import { signed, mySignature, packSig } from '../store.js';
-import { drawFace, loadSkins, material as foil, readLook } from './face.js';
+import { signed, mySignature, forget } from '../store.js';
+import { drawFace, loadSkins, ready, material as foil, readLook } from './face.js';
 import { stage, page, photo, texture, rnd, clamp, mix, smooth, calm, $ } from './kit.js';
 
-const R = 1.3, SW = 1.5, SH = 1, ROW = .93, PER = 5;
-const [visit, up, st] = await Promise.all([countVisit(), signed().catch(() => null), stage({ sky: 'sky', lamp: 'light', blur: .07, light: .42, back: .42, exposure: 1, bloom: .14, turn: 2.2, lit: 1.57 }), loadSkins(),
-  ...['700 40px Barlow', '400 40px Dela', '600 40px Figtree', '400 40px Marker', '400 40px Caprasimo', '400 40px Knewave'].map(f => document.fonts.load(f).catch(() => {}))]);
-/* who's on it: my five project stickers first, then visitors in the order they were approved */
-const FIRST = 5, people = up || [], own = mySignature(), nextSlot = FIRST + people.reduce((m, p) => Math.max(m, p.spot), 0);
-people.forEach(p => { p.slot = FIRST + Math.max(p.spot, 1) - 1; });
-let mine = people.find(p => p.no === (own?.no ?? visit?.no)) || null;
-if (own) { // show my own latest version, even while a change waits for approval
-  const same = mine && ['name', 'look'].every(k => mine[k] === own[k]) && packSig(mine.sig) === packSig(own.sig);
-  if (!same) { own.slot = mine ? mine.slot : nextSlot; if (mine) people.splice(people.indexOf(mine), 1); people.push(own); mine = own; }
-}
+const R = 1.3, SW = 1.5, SH = 1, ROW = 1.06, PER = 5;
+const [visit, up, st] = await Promise.all([countVisit(), signed().catch(() => null), stage({ sky: 'sky', lamp: 'light', blur: .07, light: .42, back: .42, exposure: 1, bloom: .14, turn: 2.2, lit: 1.57 }), loadSkins(), ready(),
+  ...['400 40px Dela', '600 40px Figtree', '400 40px Marker', '400 40px Caprasimo', '400 40px Knewave'].map(f => document.fonts.load(f).catch(() => {}))]);
+/* who's on it: my five project stickers first, then visitors in the order they signed */
+const FIRST = 5, own = mySignature(), people = up || (own ? [own] : []), nextSlot = FIRST + people.length;
+if (up && own && !up.some(p => p.no === own.no)) forget();
+people.forEach((p, i) => { p.slot = FIRST + i; });
+const mine = people.find(p => p.no === (own?.no ?? visit?.no)) || null;
 people.forEach(p => { p.look = readLook(p.look, p.no); });
 const key = new THREE.DirectionalLight(0xfff0dc, 1.15); key.position.set(-4, 5, 7); st.scene.add(key);
 const pole = new THREE.Group(); st.scene.add(pole);
@@ -40,7 +37,7 @@ const kind = p => p.blank ? 'paper' : p.kind || foil(p.look);
 const mineArt = makeArt(), projects = STICKERS.map((d, i) => ({ project: d.id, kind: d.kind, name: d.name, link: d.link.replace(/^\.\.\//, '/'), go: d.go, slot: [0, 1, 2, 4, 3][i] }));
 function art(p, w) {
   if (p.project) { const a = mineArt[p.project], t = {}; for (const k in a) t[k] = texture(a[k], !k.startsWith('data')); return t; }
-  const f = drawFace(p.blank ? { ...p, look: { d: 'plain', c: p.no % 7, p: 0 } } : p, w); return { color: texture(f.c, true), data: texture(f.d) };
+  const f = drawFace(p.blank ? { ...p, look: { d: 'plain', c: p.no % 7, p: 1 } } : p, w); return { color: texture(f.c, true), data: texture(f.d) };
 }
 const PS = 1.5, geo = new THREE.PlaneGeometry(SW, SH, 28, 16), square = new THREE.PlaneGeometry(PS, PS, 28, 28);
 function material(p, w) {
