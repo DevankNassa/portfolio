@@ -6,6 +6,28 @@
       "visitors": {
         ".read": true,
         ".write": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+      },
+      "signed": { ".read": true },
+      "waiting": {
+        "$no": {
+          ".write": "!data.exists() && newData.exists() && !root.child('card/signed').child($no).exists() && newData.child('no').val() <= root.child('card/visitors').val()",
+          ".validate": "newData.hasChildren(['no','name','date','at','sig'])",
+          "no": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() + '' === $no" },
+          "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 24" },
+          "date": { ".validate": "newData.isString() && newData.val().matches(/^20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]$/)" },
+          "at": { ".validate": "newData.isNumber() && newData.val() > now - 86400000 && newData.val() < now + 86400000" },
+          "sig": { ".validate": "newData.isString() && newData.val().length <= 14000 && newData.val().matches(/^[0-9,;]+$/)" },
+          "$other": { ".validate": false }
+        }
+      },
+      "emails": {
+        "$no": {
+          ".write": "!data.exists() && newData.exists() && (root.child('card/waiting').child($no).exists() || root.child('card/signed').child($no).exists())",
+          ".validate": "newData.hasChildren(['email','at'])",
+          "email": { ".validate": "newData.isString() && newData.val().length <= 200 && newData.val().matches(/^[^@ ]+@[^@ ]+[.][^@ ]+$/)" },
+          "at": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
       }
     }
   }

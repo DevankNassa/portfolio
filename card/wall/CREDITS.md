@@ -1,0 +1,3 @@
+- Sky and pole paint: Poly Haven (CC0), venice_sunset and green_metal_rust.
+- Barlow Condensed: Google Fonts (OFL).
+- RGBELoader: three.js r170 examples (MIT).
